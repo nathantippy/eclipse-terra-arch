@@ -4,7 +4,7 @@ import java.util.EnumMap;
 
 import org.eclipse.swt.graphics.RGB;
 
-import net.terraarch.tf.parse.doc.TypeColors;
+import com.javanut.terraform.parse.doc.TypeColors;
 
 public class LocalRGB {
 

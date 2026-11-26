@@ -12,11 +12,11 @@ import org.eclipse.core.runtime.ICoreRunnable;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.core.runtime.jobs.Job;
 
-import net.terraarch.util.TrieParserReader;
-import net.terraarch.util.TrieParserVisitor;
-import net.terraarch.tf.parse.BlockType;
-import net.terraarch.tf.structure.SDRPosition;
-import net.terraarch.tf.structure.StructureDataModule;
+import com.javanut.pronghorn.util.TrieParserReader;
+import com.javanut.pronghorn.util.TrieParserVisitor;
+import com.javanut.terraform.parse.BlockType;
+import com.javanut.terraform.structure.SDRPosition;
+import com.javanut.terraform.structure.StructureDataModule;
 
 import net.terraarch.index.DynamicMarkerSet;
 import net.terraarch.quickfix.QuickFixerProviderVersion;

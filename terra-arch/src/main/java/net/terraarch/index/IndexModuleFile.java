@@ -21,9 +21,9 @@ import org.eclipse.ui.IEditorPart;
 import org.eclipse.ui.IFileEditorInput;
 import org.eclipse.ui.texteditor.ITextEditor;
 
-import net.terraarch.tf.structure.StructureDataModule;
-import net.terraarch.tf.parse.doc.DocumentTokenMap;
-import net.terraarch.tf.structure.StructureDataFile;
+import com.javanut.terraform.structure.StructureDataModule;
+import com.javanut.terraform.parse.doc.DocumentTokenMap;
+import com.javanut.terraform.structure.StructureDataFile;
 
 import net.terraarch.DeepReview;
 import net.terraarch.TerraArchActivator;

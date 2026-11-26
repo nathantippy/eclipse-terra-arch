@@ -31,13 +31,13 @@ import org.osgi.framework.BundleContext;
 
 import net.terraarch.outline.TerraArchOutlineView;
 import net.terraarch.preferences.TerraPreferences;
-import net.terraarch.tf.parse.ParseState;
-import net.terraarch.tf.structure.StorageCache;
-import net.terraarch.tf.structure.StructureDataFile;
-import net.terraarch.tf.structure.StructureDataModule;
-import net.terraarch.tf.structure.StructureDataModuleManager;
+import com.javanut.terraform.parse.ParseState;
+import com.javanut.terraform.structure.StorageCache;
+import com.javanut.terraform.structure.StructureDataFile;
+import com.javanut.terraform.structure.StructureDataModule;
+import com.javanut.terraform.structure.StructureDataModuleManager;
 import net.terraarch.util.NetworkUtil;
-import net.terraarch.util.TrieParserReader;
+import com.javanut.pronghorn.util.TrieParserReader;
 
 
 // for docs

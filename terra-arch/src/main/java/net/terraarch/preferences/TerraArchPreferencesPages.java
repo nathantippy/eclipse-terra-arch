@@ -30,11 +30,11 @@ import org.eclipse.ui.IEditorPart;
 import org.eclipse.ui.IFileEditorInput;
 import org.eclipse.ui.texteditor.ITextEditor;
 
-import net.terraarch.tf.parse.ParseState;
+import com.javanut.terraform.parse.ParseState;
 import net.terraarch.TerraArchActivator;
 import net.terraarch.util.FileUtils;
-import net.terraarch.tf.parse.ParseState;
-import net.terraarch.tf.parse.doc.ThemeColors;
+import com.javanut.terraform.parse.ParseState;
+import com.javanut.terraform.parse.doc.ThemeColors;
 import net.terraarch.TerraArchActivator;
 import net.terraarch.util.BrowserUtils;
 

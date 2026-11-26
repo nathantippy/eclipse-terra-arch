@@ -34,7 +34,8 @@ Require-Bundle: org.eclipse.ui,
  org.eclipse.osgi.services
 Import-Package: org.slf4j;version="1.7.0"
 Automatic-Module-Name: net.TerraArch.editor
-Bundle-ClassPath: editor.jar
+Bundle-ClassPath: .,
+ lib/terraform-parser.jar
 Bundle-ActivationPolicy: lazy
 
 

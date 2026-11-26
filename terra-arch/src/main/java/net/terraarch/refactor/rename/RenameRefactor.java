@@ -21,16 +21,16 @@ import org.eclipse.text.edits.ReplaceEdit;
 import org.eclipse.ui.IFileEditorInput;
 import org.eclipse.ui.texteditor.ITextEditor;
 
-import net.terraarch.util.AppendableBuilder;
-import net.terraarch.tf.parse.ParseBuffer;
-import net.terraarch.tf.structure.StructureDataModule;
-import net.terraarch.tf.structure.walker.GatherProposalsAdapterData;
-import net.terraarch.tf.structure.walker.GatherSelection;
+import com.javanut.pronghorn.util.AppendableBuilder;
+import com.javanut.terraform.parse.ParseBuffer;
+import com.javanut.terraform.structure.StructureDataModule;
+import com.javanut.terraform.structure.walker.GatherProposalsAdapterData;
+import com.javanut.terraform.structure.walker.GatherSelection;
 
 import net.terraarch.TerraArchActivator;
 import net.terraarch.util.FileUtils;
 
-import net.terraarch.tf.structure.GatheredFieldType;
+import com.javanut.terraform.structure.GatheredFieldType;
 
 public class RenameRefactor extends Refactoring {
 

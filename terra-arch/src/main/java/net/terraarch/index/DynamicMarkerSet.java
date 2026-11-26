@@ -15,14 +15,14 @@ import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Shell;
 import org.eclipse.ui.IMarkerResolutionGenerator;
 
-import net.terraarch.util.AppendableBuilder;
+import com.javanut.pronghorn.util.AppendableBuilder;
 
-import net.terraarch.tf.parse.ParseBuffer;
-import net.terraarch.tf.parse.doc.DocumentTokenMap;
-import net.terraarch.tf.parse.doc.ProviderConstraintImpl;
-import net.terraarch.tf.structure.IndexNodeUsage;
-import net.terraarch.tf.structure.StructureDataFile;
-import net.terraarch.tf.structure.StructureDataModule;
+import com.javanut.terraform.parse.ParseBuffer;
+import com.javanut.terraform.parse.doc.DocumentTokenMap;
+import com.javanut.terraform.parse.doc.ProviderConstraintImpl;
+import com.javanut.terraform.structure.IndexNodeUsage;
+import com.javanut.terraform.structure.StructureDataFile;
+import com.javanut.terraform.structure.StructureDataModule;
 
 import net.terraarch.TerraArchActivator;
 import net.terraarch.preferences.TerraPreferences;
