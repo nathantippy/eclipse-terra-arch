@@ -16,3 +16,6 @@ buildNumber.properties
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
 /.settings/
+
+# Local Maven repo sometimes created under the plugin module
+terra-arch/.m2/

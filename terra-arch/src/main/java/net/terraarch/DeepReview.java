@@ -257,13 +257,15 @@ public class DeepReview {
 			
 			if (!module.hasTerraformVersionConstraints() && null!=TerraArchActivator.terraformTargetFile) {
 			
-				DynamicMarkerSet.newMarker(TerraArchActivator.getIFile(TerraArchActivator.terraformTargetFile),
+				IFile terraformFile = TerraArchActivator.getIFile(TerraArchActivator.terraformTargetFile);
+				if (null!=terraformFile) {
+					DynamicMarkerSet.newMarker(terraformFile,
 						                    "Terraform version definition missing", 
 											0, 1, 0, markerRev,
 											true, IMarker.SEVERITY_ERROR, 
 											new QuickFixerTerraformVersion());
-					
-			} 
+				}
+			}
 					
 			
 			if (!TerraArchActivator.missingProviderVersions.isEmpty()) {
@@ -275,12 +277,13 @@ public class DeepReview {
 					//v.forEach(c-> {
 						//System.out.println("message: "+message);
 						if (null!=c.sdr) { 
-								
 							IFile iFile = TerraArchActivator.getIFile(c.sdr);
-							String message = k+" provider version definition missing";	
-							DynamicMarkerSet.newMarker(iFile, message, 
-								0, 1, 0, markerRev, true, IMarker.SEVERITY_ERROR, 
-								new QuickFixerProviderVersion(module, k));
+							if (null!=iFile) {
+								String message = k+" provider version definition missing";	
+								DynamicMarkerSet.newMarker(iFile, message, 
+									0, 1, 0, markerRev, true, IMarker.SEVERITY_ERROR, 
+									new QuickFixerProviderVersion(module, k));
+							}
 						}
 					//});
 				});

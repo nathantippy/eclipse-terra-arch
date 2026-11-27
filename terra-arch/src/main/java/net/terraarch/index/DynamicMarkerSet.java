@@ -32,6 +32,9 @@ public class DynamicMarkerSet {
 	private static final ILog logger = Platform.getLog(DynamicMarkerSet.class);
 
 	public static void deleteOtherMarkers(IFile file, int keepRevision) {
+		if (file == null) {
+			return;
+		}
 
 		try {
 			IMarker[] markers = file.findMarkers("net.terraarch.problemmarker", true, IResource.DEPTH_INFINITE);
@@ -63,6 +66,11 @@ public class DynamicMarkerSet {
 			            int charStart, int charEnd, int lineNumber, int revision,
 			            boolean addNew, int severity, IMarkerResolutionGenerator qfg) {
 		
+		// No workspace IFile when the .tf is opened outside a project; skip markers.
+		if (file == null) {
+			return;
+		}
+
 		//Critical: newMarker is called from different threads and we must prevent deadlock so we sync.
 		synchronized (markerLock) {
 			try {
