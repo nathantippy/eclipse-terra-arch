@@ -19,3 +19,7 @@ buildNumber.properties
 
 # Local Maven repo sometimes created under the plugin module
 terra-arch/.m2/
+
+# Local signing material must never be committed
+*.p12
+*.jks

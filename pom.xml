@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>net.terraarch</groupId>
     <artifactId>terra-architect</artifactId>
-    <version>1.1.23</version>
+    <version>1.2.0</version>
     <packaging>pom</packaging>
 
     <!-- Maven version prerequisite (updated to 3.9.0 for Tycho 4.0.13 compatibility) -->
@@ -14,6 +14,11 @@
 
     <!-- Repositories for dependencies -->
     <repositories>
+        <repository>
+            <id>2025-03</id>
+            <layout>p2</layout>
+            <url>https://download.eclipse.org/releases/2025-03/</url>
+        </repository>
         <repository>
             <id>2025-09</id>
             <layout>p2</layout>
@@ -37,8 +42,8 @@
         <!--
             HOW TO UPDATE THE VERSION:
             
-            mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.1.23-SNAPSHOT
-            mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.1.23
+            mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.2.0-SNAPSHOT
+            mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.2.0
        -->            
 
     
@@ -102,7 +107,7 @@
                     <artifactId>maven-jarsigner-plugin</artifactId>
                     <version>1.2</version>
                     <configuration>
-                        <keystore>${project.basedir}/${env.KEYSTORE_RELATIVE_PATH}</keystore>
+                        <keystore>${env.KEYSTORE_FILE}</keystore>
                         <alias>${env.KEYSTORE_ALIASNAME}</alias>
                         <storepass>${env.KEYSTORE_STOREPASS}</storepass>
                         <keypass>${env.KEYSTORE_KEYPASS}</keypass>
@@ -198,6 +203,29 @@
 
         <profile>
             <id>new-build</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.eclipse.tycho</groupId>
+                        <artifactId>tycho-maven-plugin</artifactId>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.eclipse.tycho</groupId>
+                        <artifactId>tycho-source-plugin</artifactId>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-jarsigner-plugin</artifactId>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.eclipse.tycho</groupId>
+                        <artifactId>target-platform-configuration</artifactId>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <id>image-updates-and-lts</id>
             <build>
                 <plugins>
                     <plugin>

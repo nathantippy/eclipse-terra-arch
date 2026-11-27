@@ -9,7 +9,7 @@
   <parent>
   	<artifactId>terra-architect</artifactId>
   	<groupId>net.terraarch</groupId>
-   <version>1.1.23</version>
+   <version>1.2.0</version>
   </parent>
   <prerequisites>
     <maven>3.0</maven>
@@ -165,6 +165,60 @@
 		</profile>   
 		 
       
+   		<profile>
+	      <id>image-updates-and-lts</id>
+	      <build>
+	  		<plugins>
+			<plugin>
+						  <artifactId>maven-assembly-plugin</artifactId>
+						  <version>2.6</version>
+						  <configuration>
+						    <finalName>terra-architect</finalName>
+						    <descriptors>
+						      <descriptor>linux-64.xml</descriptor>
+						      <descriptor>win-64.xml</descriptor>
+						      <descriptor>mac-64.xml</descriptor>
+						    </descriptors>
+						  </configuration>
+						  <executions>
+						    <execution>
+						      <id>make-assembly</id>
+						      <phase>package</phase>
+						      <goals><goal>single</goal></goals>
+						    </execution>
+						  </executions>
+			</plugin>
+			  <plugin>
+				    <groupId>com.github.davidmoten</groupId>
+				    <artifactId>aws-maven-plugin</artifactId>
+				    <version>0.2.24</version>
+				    <executions>
+		                <execution>
+	   						 <id>deploy-update-image</id>
+	   						 <phase>install</phase>
+		                    <goals><goal>deployS3</goal></goals>
+				            <configuration>
+				                <outputBasePath>update-image</outputBasePath>
+				            </configuration>
+		                </execution>
+		                <execution>
+	   						 <id>deploy-update-image-lts</id>
+	   						 <phase>install</phase>
+		                    <goals><goal>deployS3</goal></goals>
+				            <configuration>
+				                <outputBasePath>update-image-lts</outputBasePath>
+				            </configuration>
+		                </execution>
+			        </executions>
+				    <configuration>
+				        <region>us-east-2</region>
+				        <inputDirectory>upload-image/target</inputDirectory>
+				        <bucketName>terraarch.net</bucketName>
+				    </configuration>
+				</plugin>
+			 </plugins>
+		   </build>
+		</profile>
 </profiles>
   
 </project>  

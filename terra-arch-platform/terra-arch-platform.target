@@ -19,7 +19,10 @@
     <targetJRE path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-21"/>
     <locations>
         <location includeAllPlatforms="true" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-            <!-- Eclipse 2025-03 Release (base) -->
+            <!-- Supported install range: Eclipse 2025-03 through 2026-12.
+            Built against 2025-03 (base) and 2025-09 so newer clients remain compatible.
+            Do not add later simrel repos to this location; version 0.0.0 would resolve to the newest.
+            Eclipse 2025-03 Release (base) -->
             <repository location="https://download.eclipse.org/releases/2025-03/"/>
             <!-- Eclipse 2025-03 EPP (packages like SDK) -->
             <repository location="https://download.eclipse.org/technology/epp/packages/2025-03/"/>
