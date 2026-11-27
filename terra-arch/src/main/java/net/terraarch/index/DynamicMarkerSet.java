@@ -20,6 +20,7 @@ import com.javanut.pronghorn.util.AppendableBuilder;
 import com.javanut.terraform.parse.ParseBuffer;
 import com.javanut.terraform.parse.doc.DocumentTokenMap;
 import com.javanut.terraform.parse.doc.ProviderConstraintImpl;
+import com.javanut.terraform.parse.doc.TokenSelector;
 import com.javanut.terraform.structure.IndexNodeUsage;
 import com.javanut.terraform.structure.StructureDataFile;
 import com.javanut.terraform.structure.StructureDataModule;
@@ -159,7 +160,7 @@ public class DynamicMarkerSet {
 		 
 		ParseBuffer marksBuffer = new ParseBuffer();	
 		
-		marksBuffer.tokenizeDocument(data, tokenMap);
+		final boolean parsedToEnd = marksBuffer.tokenizeDocument(data, tokenMap);
 	
 		
 		IEclipsePreferences node = InstanceScope.INSTANCE.getNode(TerraArchActivator.PLUGIN_ID);			
@@ -171,6 +172,27 @@ public class DynamicMarkerSet {
 				   DynamicMarkerSet.newMarker(ifile,tb.selectedErrorMessage(),tb.start,tb.stop,tb.lineNumber,markerRev, true, IMarker.SEVERITY_ERROR,null);
 				}}
 				);
+
+		// The parse stopped before the end of the file but gave no marker (for example an extra '}').
+		// Show one marker where the parse stopped, so the file does not look clean.
+		if (!parsedToEnd) {
+			boolean anyVisible = false;
+			TokenSelector last = null;
+			for (TokenSelector tb : tokenMap.tc.tokenBlocks()) {
+				last = tb;
+				if (tb.hasErrorMessages() && null != tb.selectedErrorMessage()) {
+					anyVisible = true;
+					break;
+				}
+			}
+			if (!anyVisible) {
+				int start = (null == last) ? 0 : Math.min(last.stop, Math.max(0, data.length-1));
+				int stop = Math.min(start+1, data.length);
+				int line = (null == last) ? 1 : last.lineNumber;
+				DynamicMarkerSet.newMarker(ifile, "Syntax error after this point: check for an extra or missing brace, bracket or quote",
+						start, stop, line, markerRev, true, IMarker.SEVERITY_ERROR, null);
+			}
+		}
 		
 		looped.forEach(ind->{
 			assert(ifile.equals( TerraArchActivator.getIFile(ind.sdr()) ));
