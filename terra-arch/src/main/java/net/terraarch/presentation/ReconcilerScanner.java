@@ -1,5 +1,6 @@
 package net.terraarch.presentation;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -39,6 +40,13 @@ public final class ReconcilerScanner implements ITokenScanner {
 		private IndexModuleFile activeFileServce;
 		private Object lock = new Object();
 		private final AtomicBoolean adjustBounds = new AtomicBoolean();
+		// Last token list from a parse that ran to the end of the file, and the document size then.
+		// While the user types an open string or block, the parse stops early. The text after that
+		// point then keeps its last good colors (moved by the size change) and does not go plain.
+		private List<TokenSelector> lastGoodTokens;
+		private int lastGoodSize;
+		private IDocument lastGoodDoc; // the tail is used only for the same document
+		private boolean lastParseClean;
 
 		@Override
 		public int getTokenLength() {
@@ -152,13 +160,22 @@ public final class ReconcilerScanner implements ITokenScanner {
 						
 						//System.out.println("repaint "+off+"->"+end+" size: "+size);
 						
+						List<TokenSelector> blocks = results.tokenBlocks();
+						if (lastParseClean) {
+							lastGoodTokens = blocks; // a new list for each parse, so no copy is needed
+							lastGoodSize = dataSize;
+							lastGoodDoc = doc;
+						} else if (null != lastGoodTokens && lastGoodDoc == doc) {
+							blocks = withLastGoodTail(blocks, dataSize);
+						}
+
 						int i = 0;
-						while (i<results.tokenBlocks().size() && (results.tokenBlocks().get(i)).stop<start) {
+						while (i<blocks.size() && (blocks.get(i)).stop<start) {
 							i++;			
 						}
 						
 						pos = i;
-						tokenList = results.tokenBlocks();					
+						tokenList = blocks;					
 						
 					}
 				
@@ -182,8 +199,31 @@ public final class ReconcilerScanner implements ITokenScanner {
 			}						
 			
 			final boolean isClean = buffer.tokenizeDocument(data, dtm);
+			lastParseClean = isClean;
 			//System.out.println("start paint "+activeFileServce.file+" module "+activeFileServce.module.toString());
 			TokenCollector results = null!=dtm ? dtm.tc : null;
 			return results;
+		}
+
+		/**
+		 * Adds the last good tokens after the end of a parse that stopped early.
+		 * The old tokens move by the change in document size. Only tokens that
+		 * start after the last new token and end inside the document are added.
+		 */
+		private List<TokenSelector> withLastGoodTail(List<TokenSelector> blocks, int dataSize) {
+			final int delta = dataSize - lastGoodSize;
+			final int newStop = blocks.isEmpty() ? 0 : blocks.get(blocks.size()-1).stop;
+			List<TokenSelector> merged = null;
+			for (TokenSelector t : lastGoodTokens) {
+				int s = t.start + delta;
+				int e = t.stop + delta;
+				if (s >= newStop && s >= 0 && e <= dataSize) {
+					if (null == merged) {
+						merged = new ArrayList<>(blocks);
+					}
+					merged.add(new TokenSelector(t.lineNumber-1, s, e, t.getTokenId()));
+				}
+			}
+			return null == merged ? blocks : merged;
 		}
 	}
