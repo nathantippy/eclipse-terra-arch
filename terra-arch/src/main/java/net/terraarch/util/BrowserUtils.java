@@ -21,7 +21,8 @@ public class BrowserUtils {
 	        }
 	    }else{
 	        try {
-	            Runtime.getRuntime().exec("xdg-open " + url);
+	            // argument array: the URL is one argument and is never split or read by a shell
+	            new ProcessBuilder("xdg-open", url).start();
 	        } catch (IOException e) {
 	        	logger.error("unable to use xdg-open "+url+" "+e);
 	        }
