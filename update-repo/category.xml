@@ -6,15 +6,13 @@
   
    <category-def name="terra_architect_category_id" label="Terra Architect"/>
 
-   <!-- Supported Eclipse range: 2025-03 through 2026-12. The plugin is built
-        against 2025-03/2025-09 so it remains installable on newer releases. -->
+   <!-- One reference only: the oldest supported release (2025-03).
+        Why: every Eclipse IDE package in the supported range (2025-03 to 2026-12)
+        already has all the bundles TerraArch needs. This reference only helps a
+        minimal install that lacks a bundle such as org.eclipse.jgit.
+        Because 2025-03 is the oldest supported release, it has no newer
+        versions, so "Check for Updates" cannot offer an Eclipse upgrade from it.
+        Never add a newer release or a milestone repository here. -->
    <repository-reference location="https://download.eclipse.org/releases/2025-03/" enabled="true"/>
-   <repository-reference location="https://download.eclipse.org/releases/2025-06/" enabled="true"/>
-   <repository-reference location="https://download.eclipse.org/releases/2025-09/" enabled="true"/>
-   <repository-reference location="https://download.eclipse.org/releases/2025-12/" enabled="true"/>
-   <repository-reference location="https://download.eclipse.org/releases/2026-03/" enabled="true"/>
-   <repository-reference location="https://download.eclipse.org/releases/2026-06/" enabled="true"/>
-   <repository-reference location="https://download.eclipse.org/releases/2026-09/" enabled="true"/>
-   <repository-reference location="https://download.eclipse.org/releases/2026-12/" enabled="true"/>
 
 </site>
