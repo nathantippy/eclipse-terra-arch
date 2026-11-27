@@ -24,17 +24,17 @@ import org.eclipse.ui.internal.genericeditor.GenericEditorPlugin;
 import org.eclipse.ui.texteditor.IDocumentProvider;
 import org.eclipse.ui.texteditor.ITextEditor;
 
-import net.terraarch.util.AppendableBuilderReader;
+import com.javanut.pronghorn.util.AppendableBuilderReader;
 
-import net.terraarch.tf.parse.ParseBuffer;
-import net.terraarch.tf.structure.GatherProposals;
-import net.terraarch.tf.structure.GatheredFieldType;
-import net.terraarch.tf.structure.IndexNodeDefinition;
-import net.terraarch.tf.structure.IndexNodeUsage;
-import net.terraarch.tf.structure.RecordVisitor;
-import net.terraarch.tf.structure.StructureDataFile;
-import net.terraarch.tf.structure.walker.GatherInBoundProposals;
-import net.terraarch.tf.structure.walker.GatherSelection;
+import com.javanut.terraform.parse.ParseBuffer;
+import com.javanut.terraform.structure.GatherProposals;
+import com.javanut.terraform.structure.GatheredFieldType;
+import com.javanut.terraform.structure.IndexNodeDefinition;
+import com.javanut.terraform.structure.IndexNodeUsage;
+import com.javanut.terraform.structure.RecordVisitor;
+import com.javanut.terraform.structure.StructureDataFile;
+import com.javanut.terraform.structure.walker.GatherInBoundProposals;
+import com.javanut.terraform.structure.walker.GatherSelection;
 
 import net.terraarch.TerraArchActivator;
 import net.terraarch.index.IndexModuleFile;

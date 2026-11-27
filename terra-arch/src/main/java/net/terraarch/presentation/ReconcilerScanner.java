@@ -14,14 +14,14 @@ import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.widgets.Display;
 
 
-import net.terraarch.tf.parse.ParseBuffer;
-import net.terraarch.tf.parse.doc.DocumentTokenMap;
-import net.terraarch.tf.parse.doc.ProviderConstraintImpl;
-import net.terraarch.tf.parse.doc.ThemeColors;
-import net.terraarch.tf.parse.doc.TokenCollector;
-import net.terraarch.tf.parse.doc.TokenSelector;
-import net.terraarch.tf.parse.doc.TypeColors;
-import net.terraarch.tf.structure.StructureDataModule;
+import com.javanut.terraform.parse.ParseBuffer;
+import com.javanut.terraform.parse.doc.DocumentTokenMap;
+import com.javanut.terraform.parse.doc.ProviderConstraintImpl;
+import com.javanut.terraform.parse.doc.ThemeColors;
+import com.javanut.terraform.parse.doc.TokenCollector;
+import com.javanut.terraform.parse.doc.TokenSelector;
+import com.javanut.terraform.parse.doc.TypeColors;
+import com.javanut.terraform.structure.StructureDataModule;
 
 import net.terraarch.TerraArchActivator;
 import net.terraarch.index.IndexModuleFile;

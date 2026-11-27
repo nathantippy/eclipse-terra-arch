@@ -10,14 +10,14 @@ import org.eclipse.jface.text.contentassist.ICompletionProposal;
 import org.eclipse.jface.text.contentassist.IContextInformation;
 import org.eclipse.swt.graphics.Image;
 
-import net.terraarch.util.AppendableBuilderReader;
+import com.javanut.pronghorn.util.AppendableBuilderReader;
 
-import net.terraarch.tf.parse.FieldNamesParse;
-import net.terraarch.tf.structure.GatherProposals;
-import net.terraarch.tf.structure.GatherProposalsVisitor;
-import net.terraarch.tf.structure.StructureDataFile;
-import net.terraarch.tf.structure.walker.GatherInBoundProposals;
-import net.terraarch.tf.structure.walker.GatherProposalsAdapter;
+import com.javanut.terraform.parse.FieldNamesParse;
+import com.javanut.terraform.structure.GatherProposals;
+import com.javanut.terraform.structure.GatherProposalsVisitor;
+import com.javanut.terraform.structure.StructureDataFile;
+import com.javanut.terraform.structure.walker.GatherInBoundProposals;
+import com.javanut.terraform.structure.walker.GatherProposalsAdapter;
 
 import net.terraarch.TerraArchActivator;
 

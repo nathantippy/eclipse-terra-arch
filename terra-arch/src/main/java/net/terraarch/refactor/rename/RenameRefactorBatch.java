@@ -21,10 +21,10 @@ import org.eclipse.text.edits.ReplaceEdit;
 import org.eclipse.ui.IFileEditorInput;
 import org.eclipse.ui.texteditor.ITextEditor;
 
-import net.terraarch.util.AppendableBuilder;
+import com.javanut.pronghorn.util.AppendableBuilder;
 
-import net.terraarch.tf.parse.ParseBuffer;
-import net.terraarch.tf.structure.StructureDataModule;
+import com.javanut.terraform.parse.ParseBuffer;
+import com.javanut.terraform.structure.StructureDataModule;
 
 import net.terraarch.TerraArchActivator;
 import net.terraarch.util.FileUtils;

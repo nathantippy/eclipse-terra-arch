@@ -21,9 +21,9 @@ import org.eclipse.swt.widgets.Group;
 import org.eclipse.swt.widgets.Label;
 import org.eclipse.swt.widgets.Text;
 
-import net.terraarch.tf.structure.GatheredFieldType;
-import net.terraarch.tf.structure.walker.GatherProposalsAdapterData;
-import net.terraarch.tf.structure.walker.GatherSelection;
+import com.javanut.terraform.structure.GatheredFieldType;
+import com.javanut.terraform.structure.walker.GatherProposalsAdapterData;
+import com.javanut.terraform.structure.walker.GatherSelection;
 
 public class RenameWizardPageBatch extends UserInputWizardPage {
 

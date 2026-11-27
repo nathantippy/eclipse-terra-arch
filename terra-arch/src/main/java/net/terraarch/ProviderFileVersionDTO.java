@@ -1,6 +1,6 @@
 package net.terraarch;
 
-import net.terraarch.tf.structure.StructureDataFile;
+import com.javanut.terraform.structure.StructureDataFile;
 
 public class ProviderFileVersionDTO implements Comparable<ProviderFileVersionDTO>{
 

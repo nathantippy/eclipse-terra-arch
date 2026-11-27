@@ -16,11 +16,11 @@ import org.eclipse.ui.texteditor.IDocumentProvider;
 import org.eclipse.ui.texteditor.ITextEditor;
 
 
-import net.terraarch.tf.parse.ParseBuffer;
-import net.terraarch.tf.structure.GatheredFieldType;
-import net.terraarch.tf.structure.StructureDataModule;
-import net.terraarch.tf.structure.walker.GatherInBoundProposals;
-import net.terraarch.tf.structure.walker.GatherSelection;
+import com.javanut.terraform.parse.ParseBuffer;
+import com.javanut.terraform.structure.GatheredFieldType;
+import com.javanut.terraform.structure.StructureDataModule;
+import com.javanut.terraform.structure.walker.GatherInBoundProposals;
+import com.javanut.terraform.structure.walker.GatherSelection;
 
 import net.terraarch.TerraArchActivator;
 import net.terraarch.index.IndexModuleFile;

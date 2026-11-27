@@ -4,12 +4,12 @@ import java.util.Arrays;
 
 import org.eclipse.core.resources.IFile;
 
-import net.terraarch.util.Appendables;
-import net.terraarch.tf.parse.BlockType;
-import net.terraarch.tf.structure.IndexNode;
-import net.terraarch.tf.structure.IndexNodeDefinition;
-import net.terraarch.tf.structure.IndexNodeUsage;
-import net.terraarch.tf.structure.StructureDataModule;
+import com.javanut.pronghorn.util.Appendables;
+import com.javanut.terraform.parse.BlockType;
+import com.javanut.terraform.structure.IndexNode;
+import com.javanut.terraform.structure.IndexNodeDefinition;
+import com.javanut.terraform.structure.IndexNodeUsage;
+import com.javanut.terraform.structure.StructureDataModule;
 
 import net.terraarch.TerraArchActivator;
 

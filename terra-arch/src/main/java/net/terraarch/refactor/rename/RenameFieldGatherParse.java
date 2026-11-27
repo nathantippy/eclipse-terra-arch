@@ -1,7 +1,7 @@
 package net.terraarch.refactor.rename;
 
-import net.terraarch.util.AppendableBuilderReader;
-import net.terraarch.tf.parse.FieldNamesParse;
+import com.javanut.pronghorn.util.AppendableBuilderReader;
+import com.javanut.terraform.parse.FieldNamesParse;
 
 public class RenameFieldGatherParse extends FieldNamesParse{
 

@@ -70,7 +70,9 @@ public final class CursorPartListener implements IPartListener {
 					    						    	
 					    	
 						    String ext = file.getFullPath().getFileExtension();					    
-						    if ("tf".equals(ext) || "tpl".equals(ext) || "tfvars".equals(ext)) {
+						    boolean testHcl = "hcl".equals(ext) && file.getName() != null
+						    		&& (file.getName().endsWith(".tftest.hcl") || file.getName().endsWith(".tofutest.hcl"));
+						    if ("tf".equals(ext) || "tpl".equals(ext) || "tfvars".equals(ext) || "tofu".equals(ext) || testHcl) {
 					    	
 						    	
 							    	//when we have focus then update the outline if the outline is open
