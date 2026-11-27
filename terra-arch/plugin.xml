@@ -10,15 +10,15 @@
           point="org.eclipse.core.contenttype.contentTypes">
 	      <content-type 
 	       base-type="org.eclipse.core.runtime.text"
-	            file-extensions="tf,tpl,tfvars"
+	            file-extensions="tf,tpl,tfvars,tofu,hcl"
 	            id="terraarch.tf"
-	            name="Terraform"
+	            name="Terraform and OpenTofu"
 				priority="high"				
 				default-charset="UTF-8">
 	      </content-type>
    </extension>
 
-   <extension id="net.terraarch.problemmarker" name="Terraform" 
+   <extension id="net.terraarch.problemmarker" name="Terraform and OpenTofu" 
               point="org.eclipse.core.resources.markers">
            <persistent value="false"/>
            

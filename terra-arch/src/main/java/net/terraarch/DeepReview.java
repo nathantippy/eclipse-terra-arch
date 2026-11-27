@@ -170,7 +170,7 @@ public class DeepReview {
 				///////////////////////////////////////////////////////////////////
 				if (!sdr.hasTerraformVersionConstraints()) {
 					String name = sdr.getFile().getName();
-					if (name.endsWith(".tf")) {
+					if (name.endsWith(".tf") || name.endsWith(".tofu")) {
 						//if no file keep this one
 						if (null == TerraArchActivator.terraformTargetFile) {
 							TerraArchActivator.terraformTargetFile = sdr;

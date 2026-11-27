@@ -300,7 +300,7 @@ public class TerraArchActivator extends AbstractUIPlugin implements BundleActiva
 
 	
 	static StructureDataFile terraformTargetFile = null;
-	private static String[] preferredTerraformVersionFiles = new String[] {"terraform.tf","main.tf","variables.tf"};
+	private static String[] preferredTerraformVersionFiles = new String[] {"terraform.tofu","main.tofu","variables.tofu","terraform.tf","main.tf","variables.tf"};
 	static Map<String, List<ProviderFileVersionDTO>> missingProviderVersions = new HashMap<>();
 	
 	
