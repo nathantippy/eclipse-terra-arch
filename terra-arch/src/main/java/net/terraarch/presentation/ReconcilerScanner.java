@@ -165,8 +165,8 @@ public final class ReconcilerScanner implements ITokenScanner {
 							lastGoodTokens = blocks; // a new list for each parse, so no copy is needed
 							lastGoodSize = dataSize;
 							lastGoodDoc = doc;
-						} else if (null != lastGoodTokens && lastGoodDoc == doc) {
-							blocks = withLastGoodTail(blocks, dataSize);
+						} else {
+							blocks = withLastGoodTail(blocks, dataSize, null != lastGoodTokens && lastGoodDoc == doc);
 						}
 
 						int i = 0;
@@ -206,24 +206,40 @@ public final class ReconcilerScanner implements ITokenScanner {
 		}
 
 		/**
-		 * Adds the last good tokens after the end of a parse that stopped early.
+		 * Puts the tokens of a parse that stopped early in order with no overlap. When addTail is
+		 * true (same document), also adds the last good tokens after the end of the new tokens.
 		 * The old tokens move by the change in document size. Only tokens that
 		 * start after the last new token and end inside the document are added.
 		 */
-		private List<TokenSelector> withLastGoodTail(List<TokenSelector> blocks, int dataSize) {
+		private List<TokenSelector> withLastGoodTail(List<TokenSelector> blocks, int dataSize, boolean addTail) {
 			final int delta = dataSize - lastGoodSize;
-			final int newStop = blocks.isEmpty() ? 0 : blocks.get(blocks.size()-1).stop;
-			List<TokenSelector> merged = null;
+			// After an early stop, closing tokens can be added out of order (for example a
+			// rainbow token for an open brace at the end). The text viewer needs tokens in
+			// order with no overlap, else it paints nothing. So sort by start and drop overlaps.
+			List<TokenSelector> merged = new ArrayList<>(blocks);
+			merged.sort((x, y) -> Integer.compare(x.start, y.start)); // stable: the first token of a range stays
+			int w = 0;
+			int newStop = 0;
+			for (TokenSelector t : merged) {
+				if (t.start >= newStop) {
+					merged.set(w++, t);
+					newStop = t.stop;
+				}
+			}
+			while (merged.size() > w) {
+				merged.remove(merged.size()-1);
+			}
+			if (!addTail) {
+				return merged;
+			}
 			for (TokenSelector t : lastGoodTokens) {
 				int s = t.start + delta;
 				int e = t.stop + delta;
 				if (s >= newStop && s >= 0 && e <= dataSize) {
-					if (null == merged) {
-						merged = new ArrayList<>(blocks);
-					}
 					merged.add(new TokenSelector(t.lineNumber-1, s, e, t.getTokenId()));
+					newStop = e;
 				}
 			}
-			return null == merged ? blocks : merged;
+			return merged;
 		}
 	}
