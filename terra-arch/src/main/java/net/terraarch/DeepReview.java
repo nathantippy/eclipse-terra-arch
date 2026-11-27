@@ -260,9 +260,9 @@ public class DeepReview {
 				IFile terraformFile = TerraArchActivator.getIFile(TerraArchActivator.terraformTargetFile);
 				if (null!=terraformFile) {
 					DynamicMarkerSet.newMarker(terraformFile,
-						                    "Terraform version definition missing", 
+						                    "Version constraint missing: add required_version to the terraform block (OpenTofu or Terraform)", 
 											0, 1, 0, markerRev,
-											true, IMarker.SEVERITY_ERROR, 
+											true, IMarker.SEVERITY_WARNING, // best practice, not an error: OpenTofu and Terraform accept the file
 											new QuickFixerTerraformVersion());
 				}
 			}
@@ -279,9 +279,10 @@ public class DeepReview {
 						if (null!=c.sdr) { 
 							IFile iFile = TerraArchActivator.getIFile(c.sdr);
 							if (null!=iFile) {
-								String message = k+" provider version definition missing";	
+								String message = "Provider version constraint missing for '"+k+"': add a version to required_providers";
+								// best practice, not an error: OpenTofu and Terraform accept the file
 								DynamicMarkerSet.newMarker(iFile, message, 
-									0, 1, 0, markerRev, true, IMarker.SEVERITY_ERROR, 
+									0, 1, 0, markerRev, true, IMarker.SEVERITY_WARNING, 
 									new QuickFixerProviderVersion(module, k));
 							}
 						}
