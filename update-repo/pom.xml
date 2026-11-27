@@ -58,7 +58,12 @@
 					  <artifactId>tycho-p2-repository-plugin</artifactId>
 					  <version>${tycho.version}</version>
 					   <configuration> 
-				        <includeAllDependencies>true</includeAllDependencies>
+				        <!-- false: the update site holds only TerraArch (feature and plugin).
+				             Eclipse bundles come from the user's Eclipse. With true, Tycho copies
+				             every dependency that the referenced repos in category.xml do not
+				             provide, so with one reference it would ship ~100 Eclipse 2025-09
+				             platform bundles, which could partly upgrade an older Eclipse. -->
+				        <includeAllDependencies>false</includeAllDependencies>
 				       </configuration>
 				</plugin>
 				    </plugins>
