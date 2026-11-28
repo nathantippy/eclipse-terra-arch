@@ -92,6 +92,41 @@ class SchemaTest {
 		assertTrue(cr.texts().contains("input") && cr.texts().contains("output") && cr.texts().contains("id"), cr.texts().toString());
 	}
 
+	/**
+	 * Regression: the schema command used to run in the project folder, where it also opens the backend
+	 * (S3, ...) and reads the state. That needs credentials and the network and can stall. It must run in a
+	 * private folder instead. Here a backend that would fail if it were opened is added after init.
+	 */
+	@Test
+	void schemaNeverOpensTheBackendOfTheProject() throws Exception {
+		File cli = TofuSchemaSource.findCli(null);
+		Assumptions.assumeTrue(cli != null, "tofu or terraform not installed");
+		ProjectFixture f = new ProjectFixture();
+		f.write("builtin.tf", "resource \"terraform_data\" \"x\" {\n  input = 1\n}\n");
+		ProcessBuilder pb = new ProcessBuilder(cli.getAbsolutePath(), "init", "-input=false", "-no-color");
+		pb.directory(f.dir);
+		pb.redirectErrorStream(true);
+		Process p = pb.start();
+		byte[] out = p.getInputStream().readAllBytes();
+		assertEquals(0, p.waitFor(), new String(out));
+		// a backend that is not initialized: running the command in the project folder fails with "Backend initialization required"
+		f.write("backend.tf", "terraform {\n  backend \"s3\" {\n    bucket = \"no-such-bucket-ta-test\"\n    key    = \"k\"\n    region = \"us-east-1\"\n  }\n}\n");
+		ProcessBuilder direct = new ProcessBuilder(cli.getAbsolutePath(), "providers", "schema", "-json");
+		direct.directory(f.dir);
+		direct.redirectErrorStream(true);
+		Process dp = direct.start();
+		dp.getOutputStream().close();
+		dp.getInputStream().readAllBytes();
+		assertTrue(dp.waitFor() != 0, "the direct command is expected to fail here, which proves the backend is read");
+		File cache = Files.createTempDirectory("ta-schema-cache2").toFile();
+		TofuSchemaSource src = new TofuSchemaSource(cache, null, 120);
+		SchemaSource.Result r = src.await(f.dir, 60000);
+		assertEquals(SchemaSource.State.READY, r.state, r.message);
+		assertNotNull(r.schema.resource("terraform_data"));
+		// the project folder was not touched: only the files the test wrote and init made
+		assertTrue(!new File(f.dir, "probe.tf").exists());
+	}
+
 	@Test
 	void missingCliOrFolderIsReportedNotThrown() {
 		TofuSchemaSource src = new TofuSchemaSource(null, () -> "/nonexistent/tofu", 5);

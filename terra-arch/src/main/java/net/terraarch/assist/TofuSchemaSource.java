@@ -26,8 +26,10 @@ import java.util.function.Supplier;
  * Reads the provider schema with "tofu providers schema -json" (or terraform when tofu is
  * not installed). Rules:
  * <ul>
- * <li>It never runs "init" and never uses the network. If the project has no .terraform
- *     folder, it does not run anything and reports NOT_INITIALIZED.</li>
+ * <li>It never runs "init". It runs in a private probe folder (a link to the installed providers, a copy of
+ *     the lock file, and a file that requires the locked providers), so it never opens the backend or the
+ *     state and needs no credentials or network. If the project has no .terraform folder, it does not run
+ *     anything and reports NOT_INITIALIZED.</li>
  * <li>It runs in a background thread. The caller always gets an answer at once.</li>
  * <li>The result is cached in memory and on disk, keyed by the lock file and the
  *     installed providers folder, so a new run happens only after "init" changed them.</li>
@@ -225,9 +227,75 @@ public final class TofuSchemaSource implements SchemaSource {
 		}
 	}
 
+	/**
+	 * Builds (or refreshes) a folder with only what the schema needs: a link to the installed providers, a
+	 * copy of the lock file and a file that requires the locked providers. No backend, no modules, no state.
+	 * Returns null when the folder cannot be built (for example no link permission); the caller then runs in
+	 * the project folder as before.
+	 */
+	File probeFolder(File project) {
+		try {
+			File base = cacheDir != null ? cacheDir : new File(System.getProperty("java.io.tmpdir"), "terraarch-schema-probe");
+			File providers = new File(project, ".terraform/providers");
+			File lock = new File(project, ".terraform.lock.hcl");
+			MessageDigest md = MessageDigest.getInstance("SHA-256");
+			byte[] h = md.digest(project.getCanonicalPath().getBytes(StandardCharsets.UTF_8));
+			StringBuilder sb = new StringBuilder("probe-");
+			for (int i = 0; i < 8; i++) {
+				sb.append(String.format("%02x", h[i]));
+			}
+			File work = new File(base, sb.toString());
+			File tfDir = new File(work, ".terraform");
+			tfDir.mkdirs();
+			java.nio.file.Path link = new File(tfDir, "providers").toPath();
+			if (!providers.isDirectory()) {
+				// nothing installed (only built-in providers): no link, remove an old one
+				if (Files.isSymbolicLink(link)) {
+					Files.delete(link);
+				}
+			} else if (Files.isSymbolicLink(link)) {
+				java.nio.file.Path target = providers.getCanonicalFile().toPath();
+				if (!Files.readSymbolicLink(link).equals(target)) {
+					Files.delete(link);
+					Files.createSymbolicLink(link, target);
+				}
+			} else if (!Files.exists(link)) {
+				Files.createSymbolicLink(link, providers.getCanonicalFile().toPath());
+			} else {
+				return null;
+			}
+			StringBuilder cfg = new StringBuilder("terraform {\n  required_providers {\n");
+			cfg.append("    terraform = { source = \"terraform.io/builtin/terraform\" }\n");
+			if (lock.isFile()) {
+				Files.copy(lock.toPath(), new File(work, ".terraform.lock.hcl").toPath(), StandardCopyOption.REPLACE_EXISTING);
+				java.util.Set<String> seen = new java.util.LinkedHashSet<>();
+				java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?m)^provider\\s+\"([^\"]+)\"").matcher(new String(Files.readAllBytes(lock.toPath()), StandardCharsets.UTF_8));
+				int n = 0;
+				while (m.find()) {
+					String src = m.group(1);
+					if (src.endsWith("/terraform") && src.contains("builtin") || !seen.add(src)) {
+						continue;
+					}
+					String local = src.substring(src.lastIndexOf('/') + 1).replaceAll("[^A-Za-z0-9]", "-");
+					cfg.append("    p").append(n++).append("-").append(local).append(" = { source = \"").append(src).append("\" }\n");
+				}
+			} else {
+				Files.deleteIfExists(new File(work, ".terraform.lock.hcl").toPath());
+			}
+			cfg.append("  }\n}\n");
+			Files.write(new File(work, "probe.tf").toPath(), cfg.toString().getBytes(StandardCharsets.UTF_8));
+			return work;
+		} catch (Throwable t) {
+			return null;
+		}
+	}
+
 	private Schema runCli(File folder, File cli) throws Exception {
+		// Run in a private probe folder, not in the project: in the project the command would also open the
+		// backend (for example S3) and read the state, which needs credentials and the network.
+		File work = probeFolder(folder);
 		ProcessBuilder pb = new ProcessBuilder(cli.getAbsolutePath(), "providers", "schema", "-json");
-		pb.directory(folder);
+		pb.directory(work != null ? work : folder);
 		pb.environment().put("TF_IN_AUTOMATION", "1");
 		pb.environment().put("TF_INPUT", "0");
 		pb.environment().put("CHECKPOINT_DISABLE", "1");
