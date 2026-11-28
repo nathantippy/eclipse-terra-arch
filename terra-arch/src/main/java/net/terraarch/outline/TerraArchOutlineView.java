@@ -14,6 +14,7 @@ import org.eclipse.jface.resource.JFaceResources;
 import org.eclipse.jface.resource.LocalResourceManager;
 import org.eclipse.jface.text.IDocument;
 import org.eclipse.jface.util.SafeRunnable;
+import org.eclipse.jface.viewers.DelegatingStyledCellLabelProvider;
 import org.eclipse.jface.viewers.ISelection;
 import org.eclipse.jface.viewers.ISelectionChangedListener;
 import org.eclipse.jface.viewers.IStructuredSelection;
@@ -284,7 +285,9 @@ public class TerraArchOutlineView extends Page implements IContentOutlinePage, I
      });
 		
      OutlineLabelProvider outlineLabelProvider = new OutlineLabelProvider(ir, imf.module);
-	 primaryViewer.setLabelProvider(outlineLabelProvider);
+	 outlineLabelProvider.attach(primaryViewer.getControl());
+	 // styled (owner draw) so the trail rows can be bold and underlined
+	 primaryViewer.setLabelProvider(new DelegatingStyledCellLabelProvider(outlineLabelProvider));
 	 return outlineLabelProvider;
 	}
 
@@ -298,6 +301,9 @@ public class TerraArchOutlineView extends Page implements IContentOutlinePage, I
 					ContentProviderTopDown contentProvider = (ContentProviderTopDown)treeViewer.getContentProvider();
 					if (null!=contentProvider) {
 											
+						if (null!=labelProvider) {
+							labelProvider.refreshPathMarks(); //the module was parsed again
+						}
 						Object[] elements = contentProvider.getElements(null);
 						tv.setInput(elements );
 						tv.refresh(true); //looking for loops...

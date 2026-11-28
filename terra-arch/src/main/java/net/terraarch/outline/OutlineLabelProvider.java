@@ -6,8 +6,17 @@ import java.util.concurrent.atomic.AtomicLong;
 import org.eclipse.core.runtime.ILog;
 import org.eclipse.core.runtime.Platform;
 import org.eclipse.jface.resource.ImageRegistry;
+import org.eclipse.jface.resource.FontDescriptor;
+import org.eclipse.jface.resource.LocalResourceManager;
+import org.eclipse.jface.viewers.DelegatingStyledCellLabelProvider.IStyledLabelProvider;
 import org.eclipse.jface.viewers.IColorProvider;
 import org.eclipse.jface.viewers.LabelProvider;
+import org.eclipse.jface.viewers.StyledString;
+import org.eclipse.jface.viewers.StyledString.Styler;
+import org.eclipse.swt.SWT;
+import org.eclipse.swt.graphics.Font;
+import org.eclipse.swt.graphics.TextStyle;
+import org.eclipse.swt.widgets.Control;
 import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.graphics.GC;
 import org.eclipse.swt.graphics.Image;
@@ -23,7 +32,7 @@ import com.javanut.terraform.structure.StructureDataModule;
 
 import net.terraarch.TerraArchActivator;
 
-public class OutlineLabelProvider extends LabelProvider implements IColorProvider {
+public class OutlineLabelProvider extends LabelProvider implements IColorProvider, IStyledLabelProvider {
 	
 	private static final Color FOUND_IN_COLOR   = new Color(191, 42, 106);
 	private static final Color DEFINITION_COLOR = new Color(102, 102, 102);
@@ -163,12 +172,101 @@ public class OutlineLabelProvider extends LabelProvider implements IColorProvide
 		return null;//Display.getDefault().getSystemColor(SWT.COLOR_WHITE);
 	}
 
+	/////////////////////////////////////////////////////////////////
+	// Trail marks. The purple top-level mark (above) tells which top-level
+	// rows hold the active item. These marks follow the trail down inside
+	// an expanded row: PATH rows are bold and the MATCH row is bold and underlined.
+	/////////////////////////////////////////////////////////////////
+
+	private volatile OutlinePathMarks pathMarks = OutlinePathMarks.EMPTY;
+	private Font boldFont; //set once by attach, null until then
+	private LocalResourceManager fontManager;
+
+	private final Styler pathStyler = new Styler() {
+		@Override
+		public void applyStyles(TextStyle textStyle) {
+			if (null != boldFont) {
+				textStyle.font = boldFont;
+			}
+		}
+	};
+
+	private final Styler matchStyler = new Styler() {
+		@Override
+		public void applyStyles(TextStyle textStyle) {
+			if (null != boldFont) {
+				textStyle.font = boldFont;
+			}
+			textStyle.underline = true;
+			textStyle.underlineStyle = SWT.UNDERLINE_SINGLE;
+		}
+	};
+
+	/** Call once with the tree. The bold font is made from the font of the tree and freed with the tree. */
+	public void attach(Control tree) {
+		try {
+			fontManager = new LocalResourceManager(org.eclipse.jface.resource.JFaceResources.getResources(), tree);
+			boldFont = fontManager.create(FontDescriptor.createFrom(tree.getFont()).setStyle(SWT.BOLD));
+		} catch (Throwable t) {
+			logger.error("unable to make the bold outline font", t);
+			boldFont = null;
+		}
+	}
+
+	/** Finds the rows to mark for this active item. Cheap: it only follows usages upward. */
+	public void setActiveItem(IndexNode item) {
+		try {
+			pathMarks = OutlinePathMarks.compute(sdm, item);
+		} catch (Throwable t) {
+			logger.error("setActiveItem",t);
+			pathMarks = OutlinePathMarks.EMPTY;
+		}
+	}
+
+	/** Redo the marks for the same item after the module was parsed again. */
+	public void refreshPathMarks() {
+		try {
+			OutlinePathMarks old = pathMarks;
+			if (!old.isEmpty()) {
+				pathMarks = OutlinePathMarks.compute(sdm, old.activeKey(), OutlinePathMarks.DEFAULT_BUDGET_NANOS);
+			}
+		} catch (Throwable t) {
+			logger.error("refreshPathMarks",t);
+		}
+	}
+
+	public OutlinePathMarks pathMarks() {
+		return pathMarks;
+	}
+
+	public OutlinePathMarks.Mark markOf(Object element) {
+		if (element instanceof OutlineNode) {
+			OutlineNode node = (OutlineNode) element;
+			return pathMarks.markFor(node.type, node.category, node.name, null == node.parent, node.isLooped);
+		}
+		return OutlinePathMarks.Mark.NONE;
+	}
+
+	@Override
+	public StyledString getStyledText(Object element) {
+		String text = getText(element);
+		switch (markOf(element)) {
+			case MATCH:
+				return new StyledString(text, matchStyler);
+			case PATH:
+				return new StyledString(text, pathStyler);
+			default:
+				return new StyledString(text);
+		}
+	}
+
 	//////////////////////////
 	
 	private final AtomicLong parentRev = new AtomicLong();
 	private IndexNode activeItem;
 	public long nextParentRev(IndexNode activeItem) {
 		this.activeItem = activeItem;
+		setActiveItem(activeItem);
 		return parentRev.incrementAndGet();
 	}
 	private boolean isParentMatch(IndexNodeDefinition def) {
