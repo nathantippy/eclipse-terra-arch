@@ -108,9 +108,7 @@ t 'resource "terraform_data" "z" {'; xdotool key Return; t 'provisioner "local-e
 xdotool keyup ctrl shift alt; sleep 1; focusmain; xdotool mousemove 500 300 click 1; sleep 1; xdotool key --clearmodifiers ctrl+s; sleep 3; shot c12-saved
 cp $P/new.tf $O/new.tf.result
 # preferences page
-xdotool keyup ctrl shift alt; focusmain; xdotool key --clearmodifiers ctrl+3; sleep 3; xdotool type --delay 70 'Preferences'; sleep 4; xdotool key Return; sleep 5
-W=$(xdotool search --onlyvisible --name 'Preferences' 2>/dev/null | head -1); [ -n "$W" ] && xdotool windowfocus --sync $W 2>/dev/null; sleep 1
-xdotool type --delay 70 'Terra'; sleep 3; xdotool key Down; sleep 1; xdotool key Return; sleep 3; shot c13-preferences
+xdotool keyup ctrl shift alt; focusmain; xdotool key --clearmodifiers ctrl+3; sleep 3; xdotool type --delay 70 'Terra Architect'; sleep 4; shot c13a-quickaccess-prefs; xdotool key Return; sleep 5; shot c13-preferences
 xdotool key Escape; sleep 2
 cp $WS/.metadata/.log $O/workspace.log 2>/dev/null
 kill $EP 2>/dev/null; sleep 5; pkill -f "data $WS" 2>/dev/null; sleep 2; pkill -9 -f "data $WS" 2>/dev/null; kill -9 $EP 2>/dev/null
