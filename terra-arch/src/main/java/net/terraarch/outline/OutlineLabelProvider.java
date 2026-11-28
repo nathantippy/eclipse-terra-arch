@@ -152,6 +152,11 @@ public class OutlineLabelProvider extends LabelProvider implements IColorProvide
 		if (node.node instanceof IndexNodeDefinition) { //only at the top
 			isParent = isParentMatch((IndexNodeDefinition)node.node);
 		} 
+		//every row on the trail down to the active item is a container of it, so it is purple too
+		if (!isParent && pathMarks.containsActive(node.type, node.category, node.name, node.isLooped)) {
+			isParent = true;
+		}
+
 		if (isParent) {
 			
 			int colorId = TerraArchActivator.getDefault().getTextColorsId();

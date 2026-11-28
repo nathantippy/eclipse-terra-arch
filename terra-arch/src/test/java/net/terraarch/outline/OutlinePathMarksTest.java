@@ -138,6 +138,21 @@ public class OutlinePathMarksTest {
 	}
 
 	@Test
+	public void everyPathRowIsAContainer() {
+		OutlinePathMarks m = OutlinePathMarks.compute(module, key(BlockType.VARIABLE, null, "x"), Long.MAX_VALUE);
+		byte[] a = "a".getBytes();
+		// local.a is on the path, as a top-level row and as a nested row: purple in both places
+		assertTrue(m.containsActive(BlockType.LOCALS, null, a, false));
+		// chain-only container
+		assertTrue(m.containsActive(BlockType.RESOURCE, "aws_s3_bucket".getBytes(), "r1".getBytes(), false));
+		// the match row (var.x) and unrelated rows are not containers
+		assertFalse(m.containsActive(BlockType.VARIABLE, null, "x".getBytes(), false));
+		assertFalse(m.containsActive(BlockType.RESOURCE, "aws_s3_bucket".getBytes(), "r3".getBytes(), false));
+		// looped rows have no children
+		assertFalse(m.containsActive(BlockType.LOCALS, null, a, true));
+	}
+
+	@Test
 	public void emptyMarksNeverMark() {
 		assertEquals(Mark.NONE, mark(OutlinePathMarks.EMPTY, BlockType.VARIABLE, null, "x", false));
 		assertTrue(OutlinePathMarks.EMPTY.isEmpty());

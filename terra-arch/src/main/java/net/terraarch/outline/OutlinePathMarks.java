@@ -126,6 +126,17 @@ public final class OutlinePathMarks {
 		return pathDefs.contains(probe) ? Mark.PATH : Mark.NONE;
 	}
 
+	/**
+	 * true if the row has the active item somewhere below it (PATH), including a MATCH row that is
+	 * also a container of the item (a loop). Looped rows have no children, so they are never containers.
+	 */
+	public boolean containsActive(BlockType type, byte[] category, byte[] name, boolean looped) {
+		if (null == active || null == type || null == name || looped) {
+			return false;
+		}
+		return pathDefs.contains(Key.probe(type, category, name));
+	}
+
 	/** Identity of a definition or a use of it: type, category (only if the type has one) and name. */
 	public static final class Key {
 		final BlockType type;
