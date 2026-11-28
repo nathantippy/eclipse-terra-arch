@@ -93,6 +93,7 @@ public class IndexModuleFile implements IDocumentListener {
 		
 			deepReviewJobState.bumpJob();
 			//TerraArchActivator.deepReview(module, null);
+			net.terraarch.proposals.AssistService.warm(myFolder);
 			
 			TerraArchPreferencesPages.invalidateAllTextInAllEditors(); //repaint so we can avoid any red lines
 			
@@ -119,6 +120,7 @@ public class IndexModuleFile implements IDocumentListener {
 			this.file = null;
 			//TerraArchActivator.deepReview(module, null);
 			deepReviewJobState.bumpJob();
+			net.terraarch.proposals.AssistService.warm(folderOutsideWorkspace);
 			
 			TerraArchPreferencesPages.invalidateAllTextInAllEditors(); //repaint so we can avoid any red lines
 			

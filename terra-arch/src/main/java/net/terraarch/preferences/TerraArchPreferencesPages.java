@@ -46,6 +46,8 @@ public class TerraArchPreferencesPages extends PreferencePage implements IWorkbe
 	public static final String KEY_TEXT_COLORS       = "TextColors";
 
 	private Button[] textColorButtons;
+	private Button assistAutoButton;
+	private Text assistCliText;
 	
 	public TerraArchPreferencesPages() {
 		super();
@@ -63,6 +65,7 @@ public class TerraArchPreferencesPages extends PreferencePage implements IWorkbe
 	    if (saveTextColors(node)) {	    
 	    	TerraPreferences.invalidateAllTextInAllEditors();
 	    }
+	    saveAssist(node);
 		try {
 			node.flush();
 		} catch (BackingStoreException e) {
@@ -79,6 +82,7 @@ public class TerraArchPreferencesPages extends PreferencePage implements IWorkbe
 		if (saveTextColors(node)) {
 			TerraPreferences.invalidateAllTextInAllEditors();
 		}
+		saveAssist(node);
 		try {
 			node.flush();
 			
@@ -104,6 +108,10 @@ public class TerraArchPreferencesPages extends PreferencePage implements IWorkbe
 	protected void performDefaults() {
 		//licenseKey.setText(InstanceScope.INSTANCE.getNode(TerraArchActivator.PLUGIN_ID).get(TerraPreferences.KEY_LICENSE_KEY,TerraPreferences.DEMO_KEY));
 		colorRadioToDefault(); 
+		if (assistAutoButton != null) {
+			assistAutoButton.setSelection(true);
+			assistCliText.setText("");
+		}
 		super.performDefaults();
 	}
 
@@ -120,6 +128,7 @@ public class TerraArchPreferencesPages extends PreferencePage implements IWorkbe
 		
 		boolean isValid = true;
 		isValid |= textColorFields(sourceControlGroup);
+		assistFields(sourceControlGroup);
 		versionBuildFields(sourceControlGroup, true);
 				
 		this.setValid(isValid);
@@ -128,6 +137,33 @@ public class TerraArchPreferencesPages extends PreferencePage implements IWorkbe
 	
 	//public final static String[] buttonTexts = new String[] { "Donate at https://TerraArch.net", "Subscribe later"};
 	
+	private void saveAssist(IEclipsePreferences node) {
+		if (assistAutoButton != null) {
+			node.putBoolean(TerraPreferences.KEY_ASSIST_AUTO, assistAutoButton.getSelection());
+			node.put(TerraPreferences.KEY_ASSIST_CLI, assistCliText.getText().trim());
+		}
+	}
+
+	private void assistFields(Composite parent) {
+		Group g = new Group(parent, SWT.NONE);
+		g.setText("Content Assist (Ctrl+Space)");
+		g.setLayout(new GridLayout(2, false));
+		GridData gd = new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1);
+		gd.widthHint = 450;
+		g.setLayoutData(gd);
+		IEclipsePreferences node = InstanceScope.INSTANCE.getNode(TerraArchActivator.PLUGIN_ID);
+		assistAutoButton = new Button(g, SWT.CHECK);
+		assistAutoButton.setText("Open content assist after a dot or an underscore");
+		assistAutoButton.setSelection(node.getBoolean(TerraPreferences.KEY_ASSIST_AUTO, true));
+		assistAutoButton.setLayoutData(new GridData(SWT.LEFT, SWT.CENTER, false, false, 2, 1));
+		Label l = new Label(g, SWT.NONE);
+		l.setText("tofu or terraform program:");
+		assistCliText = new Text(g, SWT.BORDER);
+		assistCliText.setText(node.get(TerraPreferences.KEY_ASSIST_CLI, ""));
+		assistCliText.setToolTipText("Full path. Leave empty to find tofu or terraform automatically. It is used only to read provider schemas (tofu providers schema -json) of projects that are already initialized. TerraArch never runs init.");
+		assistCliText.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false));
+	}
+
 	private boolean textColorFields(Composite sourceControlGroup) {
 		
 		Group titleGroup = new Group(sourceControlGroup, SWT.NONE);
