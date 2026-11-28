@@ -39,6 +39,11 @@ import net.terraarch.index.IndexModuleFile;
 public class ContentAssistProcessor implements IContentAssistProcessor {
 
 	private static final ILog logger = Platform.getLog(ContentAssistProcessor.class);
+
+	/** The most the UI thread waits for proposals. */
+	static final long LIMIT_MS = 250;
+	private static final net.terraarch.assist.BoundedRunner RUNNER = new net.terraarch.assist.BoundedRunner("TerraArch-assist");
+	private static volatile long lastTimeoutLog = 0;
 	private ParseBuffer parseBuffer = new ParseBuffer();
 
 	private GatherInBoundProposals<GatherUniqueVisitor> gp;
@@ -53,9 +58,21 @@ public class ContentAssistProcessor implements IContentAssistProcessor {
 		try {
 			addCaretFix(viewer);
 			IDocument document = viewer.getDocument();
+			final String text = document.get();
+			final File file = fileOf(document);
+			final int cursor = cursorPosition;
 			long t0 = System.nanoTime();
-			CompletionEngine.Result r = AssistService.engine().compute(document.get(), cursorPosition, fileOf(document));
+			// never block typing: the work runs on a helper thread and the UI waits at most LIMIT_MS
+			CompletionEngine.Result r = RUNNER.call(() -> AssistService.engine().compute(text, cursor, file), LIMIT_MS, null);
 			lastMicros = (System.nanoTime() - t0) / 1000;
+			if (r == null) { // too slow or still busy: skip, the editor keeps working
+				long now = System.currentTimeMillis();
+				if (now - lastTimeoutLog > 5000) {
+					lastTimeoutLog = now;
+					logger.warn("content assist took more than " + LIMIT_MS + " ms and was skipped");
+				}
+				return new ICompletionProposal[0];
+			}
 			trace(cursorPosition, r);
 			if (r.recognized) {
 				lastMessage = r.items.isEmpty() ? r.note : null;
@@ -124,16 +141,24 @@ public class ContentAssistProcessor implements IContentAssistProcessor {
 	}
 
 	private ICompletionProposal[] legacyProposals(IDocument document, int cursorPosition) {
-		IndexModuleFile extractModuleFileService = IndexModuleFile.extractModuleFileService(document);
+		final IndexModuleFile extractModuleFileService = IndexModuleFile.extractModuleFileService(document);
 		if (null != extractModuleFileService) {
-			gp = new GatherInBoundProposals<GatherUniqueVisitor>(
-					extractModuleFileService.module,
-					cursorPosition,
-					new GatherUniqueVisitor(cursorPosition),
-					false, TerraArchActivator.getDefault().sdmm);
-			parseBuffer.tokenizeDocument(document.get().getBytes(), gp);
-			int count = gp.guv().proposals.size();
-			return gp.guv().proposals.toArray(new ICompletionProposal[count]);
+			final byte[] bytes = document.get().getBytes();
+			// the older proposals parse the whole text, so they also run under the time limit
+			ICompletionProposal[] found = RUNNER.call(() -> {
+				GatherInBoundProposals<GatherUniqueVisitor> g = new GatherInBoundProposals<GatherUniqueVisitor>(
+						extractModuleFileService.module,
+						cursorPosition,
+						new GatherUniqueVisitor(cursorPosition),
+						false, TerraArchActivator.getDefault().sdmm);
+				new ParseBuffer().tokenizeDocument(bytes, g);
+				gp = g;
+				int count = g.guv().proposals.size();
+				return g.guv().proposals.toArray(new ICompletionProposal[count]);
+			}, LIMIT_MS, null);
+			if (found != null) {
+				return found;
+			}
 		}
 		return new ICompletionProposal[0];
 	}
