@@ -98,13 +98,13 @@ t '# var.'; sleep 3; shot c8-comment-no-popup; xdotool key Escape; xdotool key E
 # case 9: interpolation inside a string
 t 'v9 = "pre-${var.'; sleep 3; pop c9; shot c9-interp; xdotool key Return; sleep 1; xdotool key End Return; sleep 1
 # case 10: heredoc text: no proposals expected
-t 'v10 = <<EOT'; xdotool key Return; t 'text var.'; sleep 3; shot c10-heredoc-no-popup; xdotool key Escape; xdotool key Return; t 'EOT'; xdotool key Return; sleep 1
+t 'v10 = <<EOT'; xdotool key Return; t 'text var.'; sleep 3; shot c10-heredoc-no-popup; xdotool key Escape; sleep 1; xdotool key End; sleep 1; xdotool key Return; sleep 1; xdotool key Home; t 'EOT'; sleep 1; xdotool key End; xdotool key Return; sleep 1
 # case 11: self. inside a provisioner
 t 'resource "terraform_data" "z" {'; xdotool key Return; t 'provisioner "local-exec" {'; xdotool key Return; t 'command = self.'; sleep 3; pop c11; shot c11-self; xdotool key Escape; sleep 1
-focusmain; xdotool key --clearmodifiers ctrl+s; sleep 3; shot c12-saved
+xdotool keyup ctrl shift alt; sleep 1; focusmain; xdotool mousemove 500 300 click 1; sleep 1; xdotool key --clearmodifiers ctrl+s; sleep 3; shot c12-saved
 cp $P/new.tf $O/new.tf.result
 # preferences page
-xdotool key --clearmodifiers ctrl+3; sleep 3; xdotool type --delay 70 'Preferences'; sleep 4; xdotool key Return; sleep 5
+xdotool keyup ctrl shift alt; focusmain; xdotool key --clearmodifiers ctrl+3; sleep 3; xdotool type --delay 70 'Preferences'; sleep 4; xdotool key Return; sleep 5
 W=$(xdotool search --onlyvisible --name 'Preferences' 2>/dev/null | head -1); [ -n "$W" ] && xdotool windowfocus --sync $W 2>/dev/null; sleep 1
 xdotool type --delay 70 'Terra'; sleep 3; xdotool key Down; sleep 1; xdotool key Return; sleep 3; shot c13-preferences
 xdotool key Escape; sleep 2
