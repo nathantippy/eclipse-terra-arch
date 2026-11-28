@@ -102,7 +102,7 @@ t '# var.'; sleep 3; shot c8-comment-no-popup; xdotool key Escape; xdotool key E
 # case 9: interpolation inside a string
 t 'v9 = "pre-${var.'; sleep 3; pop c9; shot c9-interp; xdotool key Return; sleep 1; xdotool key End Return; sleep 1
 # case 10: heredoc text: no proposals expected
-t 'v10 = <<EOT'; xdotool key Return; t 'text var.'; sleep 3; shot c10-heredoc-no-popup; xdotool key Escape; sleep 1; xdotool key End; sleep 1; xdotool key Return; sleep 1; xdotool key Home; t 'EOT'; sleep 1; xdotool key End; xdotool key Return; sleep 1
+t 'v10 = <<EOT'; xdotool key End Return; sleep 1; t 'text var.'; sleep 3; shot c10-heredoc-no-popup; xdotool key End Return; sleep 1; t 'EOT'; sleep 1; xdotool key End Return; sleep 1
 # case 11: self. inside a provisioner
 t 'resource "terraform_data" "z" {'; xdotool key Return; t 'provisioner "local-exec" {'; xdotool key Return; t 'command = self.'; sleep 3; pop c11; shot c11-self; xdotool key Escape; sleep 1
 xdotool keyup ctrl shift alt; sleep 1; focusmain; xdotool mousemove 500 300 click 1; sleep 1; xdotool key --clearmodifiers ctrl+s; sleep 3; shot c12-saved
