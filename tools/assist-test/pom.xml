@@ -22,15 +22,13 @@
   </dependencies>
   <build>
     <sourceDirectory>../../terra-arch/src/main/java</sourceDirectory>
-    <testSourceDirectory>../../terra-arch/src/test/java</testSourceDirectory>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
         <configuration>
           <includes><include>net/terraarch/assist/**</include></includes>
-          <testIncludes><testInclude>net/terraarch/assist/**</testInclude></testIncludes>
-        </configuration>
+                  </configuration>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
