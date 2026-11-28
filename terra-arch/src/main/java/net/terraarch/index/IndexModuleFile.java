@@ -58,6 +58,7 @@ public class IndexModuleFile implements IDocumentListener {
 	    private final IFile file; //this field will only be populated when this was inside the worksapce project
 		public final StructureDataModule module;
 		public final File rawAbsoluteFile;		
+		private boolean testFile = false; // test files are colored with the configuration of the folder above, but are not part of it
 	
 		public final DeepThought deepReviewJobState = new DeepThought("DeepReview", 421);
 		
@@ -75,7 +76,9 @@ public class IndexModuleFile implements IDocumentListener {
 			if (null==file2) {
 				logger.error("unable to find file: "+f);
 			}
-			File myFolder = file2.getParentFile();
+			// a test file in tests/ refers to the configuration in the folder above it
+			File myFolder = net.terraarch.assist.ModuleFolders.configFolderFor(file2);
+			this.testFile = net.terraarch.assist.ModuleFolders.isTestFile(file2);
 			this.file = f;
 						
 			TerraArchActivator.getDefault();
@@ -135,8 +138,10 @@ public class IndexModuleFile implements IDocumentListener {
 				//always update and modify last update to in-memory
 				//////////////////
 				//just parse this single file/document for new index data
-				StructureDataFile sdr = module.indexInMemoryData(event.getDocument().get().getBytes(), rawAbsoluteFile,
+				if (!testFile) { // a test file is not part of the configuration it refers to
+					module.indexInMemoryData(event.getDocument().get().getBytes(), rawAbsoluteFile,
 						                   TerraArchActivator.getDefault().storageCache());
+				}
 				
 				//now that we have indexed this document and its changes we much check the open ediors for related issues.
 				deepReviewJobState.setDoneEditors(processOpenEditors(e-> {
@@ -160,14 +165,14 @@ public class IndexModuleFile implements IDocumentListener {
 			final Set<String> shortFileNamesDone = new HashSet<String>();				
 			try {
 				//invalidate all the paint on the open editors
-				final File targetFolder = rawAbsoluteFile.getParentFile();
+				final File targetFolder = net.terraarch.assist.ModuleFolders.configFolderFor(rawAbsoluteFile);
 				
 				FileUtils.visitEditors(p-> {
 					//all editors even outside project
 					if ((p instanceof ITextEditor) && (p.getEditorInput() instanceof IFileEditorInput)) {
 							IFileEditorInput input = (IFileEditorInput)p.getEditorInput();																						
 							final IFile inputFile = input.getFile();
-							final File thisEditorsParentFolder = inputFile.getRawLocation().toFile().getAbsoluteFile().getParentFile();
+							final File thisEditorsParentFolder = net.terraarch.assist.ModuleFolders.configFolderFor(inputFile.getRawLocation().toFile().getAbsoluteFile());
 							// Appendables.appendEpochTime(System.out.append(" AA: "), System.currentTimeMillis()).append("\n");
 											
 							//only process those in the same module.
@@ -203,6 +208,12 @@ public class IndexModuleFile implements IDocumentListener {
 					IFile iFile = iFileEditorInput.getFile();
 					
 					StructureDataFile sdr = module.getSDR(iFile.getLocation().toFile());
+					if (null == sdr) {
+						if (null != this.file && !((IFileEditorInput)iTextEditor.getEditorInput()).getFile().equals(file)) {
+							forceRepaint(iTextEditor); // a test file is repainted when its configuration changes
+						}
+						return; // not part of this module, for example a test file
+					}
 					
 					try {
 						IDocument document = iTextEditor.getDocumentProvider().getDocument(iFileEditorInput);
