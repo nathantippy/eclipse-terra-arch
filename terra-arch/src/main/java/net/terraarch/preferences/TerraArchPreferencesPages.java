@@ -46,7 +46,6 @@ public class TerraArchPreferencesPages extends PreferencePage implements IWorkbe
 	public static final String KEY_TEXT_COLORS       = "TextColors";
 
 	private Button[] textColorButtons;
-	private Button assistAutoButton;
 	private Text assistCliText;
 	
 	public TerraArchPreferencesPages() {
@@ -108,8 +107,7 @@ public class TerraArchPreferencesPages extends PreferencePage implements IWorkbe
 	protected void performDefaults() {
 		//licenseKey.setText(InstanceScope.INSTANCE.getNode(TerraArchActivator.PLUGIN_ID).get(TerraPreferences.KEY_LICENSE_KEY,TerraPreferences.DEMO_KEY));
 		colorRadioToDefault(); 
-		if (assistAutoButton != null) {
-			assistAutoButton.setSelection(true);
+		if (assistCliText != null) {
 			assistCliText.setText("");
 		}
 		super.performDefaults();
@@ -138,8 +136,7 @@ public class TerraArchPreferencesPages extends PreferencePage implements IWorkbe
 	//public final static String[] buttonTexts = new String[] { "Donate at https://TerraArch.net", "Subscribe later"};
 	
 	private void saveAssist(IEclipsePreferences node) {
-		if (assistAutoButton != null) {
-			node.putBoolean(TerraPreferences.KEY_ASSIST_AUTO, assistAutoButton.getSelection());
+		if (assistCliText != null) {
 			node.put(TerraPreferences.KEY_ASSIST_CLI, assistCliText.getText().trim());
 		}
 	}
@@ -152,10 +149,11 @@ public class TerraArchPreferencesPages extends PreferencePage implements IWorkbe
 		gd.widthHint = 450;
 		g.setLayoutData(gd);
 		IEclipsePreferences node = InstanceScope.INSTANCE.getNode(TerraArchActivator.PLUGIN_ID);
-		assistAutoButton = new Button(g, SWT.CHECK);
-		assistAutoButton.setText("Open content assist after a dot or an underscore");
-		assistAutoButton.setSelection(node.getBoolean(TerraPreferences.KEY_ASSIST_AUTO, true));
-		assistAutoButton.setLayoutData(new GridData(SWT.LEFT, SWT.CENTER, false, false, 2, 1));
+		Label auto = new Label(g, SWT.WRAP);
+		auto.setText("Ctrl+Space works in .tf and .tofu files. To change auto activation, use Preferences > General > Editors > Text Editors > Generic Editor > Content Assist.");
+		GridData ad = new GridData(SWT.FILL, SWT.CENTER, true, false, 2, 1);
+		ad.widthHint = 430;
+		auto.setLayoutData(ad);
 		Label l = new Label(g, SWT.NONE);
 		l.setText("tofu or terraform program:");
 		assistCliText = new Text(g, SWT.BORDER);

@@ -167,8 +167,8 @@ public class ContentAssistProcessor implements IContentAssistProcessor {
 
 	@Override
 	public char[] getCompletionProposalAutoActivationCharacters() {
-		// eg  var. local. aws_s3_bucket.  The preference "Open content assist after a dot" turns this off.
-		return AssistService.autoActivate() ? new char[] { '.', '_' } : null;
+		// eg  var. local. aws_s3_bucket. 
+		return new char[] { '.', '_' };
 	}
 
 	@Override

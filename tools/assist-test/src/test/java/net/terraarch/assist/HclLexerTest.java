@@ -91,6 +91,29 @@ class HclLexerTest {
 		assertEquals("locals", l.currentBlock().type);
 	}
 
+
+	@Test
+	void unterminatedInterpolationRecoversOnTheNextLine() {
+		HclLexer l = at("v9 = \"pre-${var.alpha\nresource \"t\" \"z\" {\n  provisioner \"p\" {\n    c = self.§");
+		assertEquals(2, l.blockStack().size());
+		assertEquals("provisioner", l.currentBlock().type);
+		assertEquals("z", l.currentBlock().parent.labels.get(1));
+	}
+
+	@Test
+	void aTopLevelBlockInColumnZeroClosesBlocksLeftOpenWhileTyping() {
+		HclLexer l = at("resource \"a\" \"b\" {\n  x = 1\nresource \"t\" \"z\" {\n  c = self.§");
+		assertEquals(1, l.blockStack().size());
+		assertEquals("z", l.currentBlock().labels.get(1));
+		assertEquals(0, l.currentBlock().depth);
+	}
+
+	@Test
+	void indentedKeywordsDoNotCloseBlocks() {
+		HclLexer l = at("resource \"a\" \"b\" {\n  data \"x\" {\n    c = §");
+		assertEquals(2, l.blockStack().size());
+	}
+
 	@Test
 	void lexerNeverThrowsOnGarbage() {
 		String junk = "}}}{{ \"\"\" ${ ${ <<< <<A\n  /* # // \\ \" ] ) [ ( = == => $${ %{ ";

@@ -1,6 +1,6 @@
 # Content assist (Ctrl+Space)
 
-Press Ctrl+Space in a `.tf` or `.tofu` file, or type a dot, to get names for a reference.
+Press Ctrl+Space in a `.tf` or `.tofu` file, or type a dot (the popup also opens while you type), to get names for a reference.
 
 ## What it shows
 
@@ -45,10 +45,12 @@ nothing to read, and the status line says so.
 
 ## Preferences
 
-Window > Preferences > Terra Architect > Content Assist:
-
-- "Open content assist after a dot or an underscore" (default on). Ctrl+Space always works.
-- "tofu or terraform program" (default empty: look in PATH, `~/.local/bin`, `/usr/local/bin`, `/usr/bin`).
+- Window > Preferences > Terra Architect > Content Assist: "tofu or terraform program" (default empty: look in PATH,
+  `~/.local/bin`, `/usr/local/bin`, `/usr/bin`). It is used only to read provider schemas.
+- Auto activation is the normal Eclipse setting for generic editors: Window > Preferences > General > Editors >
+  Text Editors > Generic Editor > Content Assist. "Enable auto activation" off means Ctrl+Space only.
+  "Enable auto activation on typing" off means the popup opens only after `.` or `_`. The defaults are on, so the
+  popup opens while you type.
 
 ## Speed and design
 
@@ -63,7 +65,7 @@ text in front of the cursor and reads names from small cached indexes. Measured:
 - `net.terraarch.proposals.ContentAssistProcessor` turns the result into proposals. Positions that the engine does not own
   (names in provider blocks and so on) still use the older tokenizer based proposals.
 - Unit tests: `mvn -B -o -f tools/assist-test/pom.xml test` (no Eclipse needed).
-- UI test: `tools/ui-test/ta-assist-ui-test.sh TAG LAUNCHER DISPLAY [auto|noauto]` (private Xvfb only).
+- UI test: `tools/ui-test/ta-assist-ui-test.sh TAG LAUNCHER DISPLAY [auto|dotonly|manual]` (private Xvfb only).
 - Debug: start Eclipse with `-vmargs -Dterraarch.assist.trace=/path/file.log` to log every call (offset, time, count).
 
 ## Limits

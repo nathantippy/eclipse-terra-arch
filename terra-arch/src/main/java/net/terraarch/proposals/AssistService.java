@@ -51,14 +51,6 @@ public final class AssistService {
 		}
 	}
 
-	public static boolean autoActivate() {
-		try {
-			return InstanceScope.INSTANCE.getNode(TerraArchActivator.PLUGIN_ID).getBoolean(TerraPreferences.KEY_ASSIST_AUTO, true);
-		} catch (Throwable t) {
-			return true;
-		}
-	}
-
 	/**
 	 * Called when a file is opened: reads the other files of the folder once and, when the project
 	 * is initialized, starts the provider schema load in the background. Never runs "init".

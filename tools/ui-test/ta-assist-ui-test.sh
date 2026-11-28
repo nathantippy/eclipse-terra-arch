@@ -1,6 +1,6 @@
 #!/bin/bash
 # Content assist (Ctrl+Space) UI test. One launch tests every prefix case.
-# usage: ta-assist-ui-test.sh TAG LAUNCHER DISPLAYNUM [auto|noauto]
+# usage: ta-assist-ui-test.sh TAG LAUNCHER DISPLAYNUM [auto|dotonly|manual]
 # Runs only on a private Xvfb that this script starts and stops. It never uses the real display.
 # The test project is initialized by this script with "tofu init" in the TEST folder (terraform_data and
 # terraform_remote_state are built in, so no download is needed). The plugin itself never runs init.
@@ -10,8 +10,12 @@ unset WAYLAND_DISPLAY; export GDK_BACKEND=x11; export DISPLAY=:$N
 export PATH=/usr/lib/jvm/java-21-openjdk-amd64/bin:$PATH
 HERE=$(cd "$(dirname "$0")" && pwd)
 O=$R/ui/$TAG-$MODE; rm -rf $O; mkdir -p $O; WS=$O/ws; P=$O/assistproj; mkdir -p $WS/.metadata/.plugins/org.eclipse.core.runtime/.settings $P/modules/net
-if [ "$MODE" = noauto ]; then
-  printf 'eclipse.preferences.version=1\nAssistAutoActivate=false\n' > $WS/.metadata/.plugins/org.eclipse.core.runtime/.settings/net.TerraArch.editor.prefs
+GE=$WS/.metadata/.plugins/org.eclipse.core.runtime/.settings/org.eclipse.ui.genericeditor.prefs
+# modes: auto = Eclipse defaults; dotonly = no activation on typing (trigger chars . and _ only); manual = no auto activation at all
+if [ "$MODE" = manual ]; then
+  printf 'eclipse.preferences.version=1\ncontentAssistant.autoActivation=false\n' > $GE
+elif [ "$MODE" = dotonly ]; then
+  printf 'eclipse.preferences.version=1\ncontentAssistant.autoActivationOnType=false\n' > $GE
 fi
 cat > $P/.project <<'X'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -76,7 +80,7 @@ openres main.tf; shot 02-main-open
 openres new.tf; shot 03-new-open
 focusmain
 # case 1: var.  (auto popup when mode=auto, else ctrl+space)
-pop(){ if [ "$MODE" = noauto ]; then shot "$1-before-ctrlspace-noauto"; xdotool key --clearmodifiers ctrl+space; sleep 3; fi; }
+pop(){ if [ "$MODE" = manual ]; then shot "$1-before-ctrlspace-manual"; xdotool key --clearmodifiers ctrl+space; sleep 3; fi; }
 t 'v1 = var.'; sleep 3; pop c1; shot c1-var; xdotool key Return; sleep 1; xdotool key End Return; sleep 1
 # case 2: local.
 t 'v2 = local.'; sleep 3; pop c2; shot c2-local; xdotool key Return; sleep 1; xdotool key End Return; sleep 1

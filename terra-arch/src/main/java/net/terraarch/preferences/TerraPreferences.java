@@ -52,8 +52,6 @@ public final class TerraPreferences {
 	public static final String KEY_SIGNED_COPYRIGHT  = ("SignedCopyright_"+Integer.toString(TerraArchActivator.COPYRIGHT_VERSION));
 	public static final String KEY_LICENSE_KEY       = "LicenseKey";
 	public static final String KEY_TEXT_COLORS       = "TextColors";
-	/** Auto-open content assist after a dot (boolean, default true). */
-	public static final String KEY_ASSIST_AUTO       = "AssistAutoActivate";
 	/** Path of the tofu or terraform program used to read provider schemas (empty = find it). */
 	public static final String KEY_ASSIST_CLI        = "AssistCliPath";
 

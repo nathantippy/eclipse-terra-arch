@@ -211,6 +211,12 @@ class CompletionEngineTest {
 	}
 
 	@Test
+	void namesAfterAnUnclosedBlockAreStillFound() {
+		assertEquals(Arrays.asList("env", "newvar", "region"),
+				noSchema("resource \"a\" \"b\" {\n  x = 1\nvariable \"newvar\" {}\ny = var.§"));
+	}
+
+	@Test
 	void replaceRangeIsThePrefix() {
 		Pos p = new Pos("x = var.reg§");
 		CompletionEngine.Result r = new CompletionEngine(SchemaSource.NONE).compute(p.text, p.offset, fx.file("new.tf"));

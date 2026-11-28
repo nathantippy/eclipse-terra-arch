@@ -263,6 +263,24 @@ public final class HclLexer {
 			}
 
 			// CODE mode
+			if (c == '\n' && unwindUnterminatedString()) {
+				endLine();
+				lineStart = true;
+				i++;
+				continue;
+			}
+			if (lineStart && identStart(c) && braces.size() > 1 && topLevelKeywordAt(i, limit)) {
+				// a top-level block starts in column 0: close every block that was left open while typing
+				while (braces.size() > 1) {
+					Block ob = braces.pop();
+					if (ob.isReal()) {
+						handler.blockClose(ob, i);
+					}
+				}
+				suspended.clear();
+				exprPosition = false;
+				resetStatement();
+			}
 			if (c == '\n') {
 				endLine();
 				lineStart = true;
@@ -433,6 +451,42 @@ public final class HclLexer {
 	}
 
 	private boolean blockComment;
+
+	/** A newline inside an interpolation of a quoted string: the string was never closed, so go back to code. */
+	private boolean unwindUnterminatedString() {
+		Block tr = braces.peek();
+		if (tr == null || !tr.interp || suspended.isEmpty() || suspended.peek()[0] != Mode.STRING) {
+			return false;
+		}
+		while (braces.size() > 1) {
+			Block b = braces.pop();
+			if (b.interp) {
+				break;
+			}
+		}
+		suspended.pop();
+		mode = Mode.CODE;
+		toks.add(new Tok(true, ""));
+		return true;
+	}
+
+	private static final java.util.Set<String> TOP_KEYWORDS = new java.util.HashSet<>(java.util.Arrays.asList(
+			"resource", "data", "variable", "output", "module", "locals", "provider", "terraform", "moved", "import", "removed", "check"));
+
+	/** True when a top-level block header (resource "x", locals {, ...) starts at text position i. */
+	private boolean topLevelKeywordAt(int i, int limit) {
+		int e = i;
+		while (e < text.length() && identPart(text.charAt(e))) {
+			e++;
+		}
+		if (!TOP_KEYWORDS.contains(text.subSequence(i, e).toString())) {
+			return false;
+		}
+		while (e < text.length() && (text.charAt(e) == ' ' || text.charAt(e) == '\t')) {
+			e++;
+		}
+		return e < text.length() && (text.charAt(e) == '"' || text.charAt(e) == '{');
+	}
 
 	private boolean insideInterp() {
 		for (Block b : braces) {
