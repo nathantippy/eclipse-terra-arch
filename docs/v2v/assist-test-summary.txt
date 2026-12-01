@@ -1,0 +1,2 @@
+[INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0
+assist lines covered=1232 missed=128

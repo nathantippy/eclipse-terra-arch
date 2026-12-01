@@ -1,0 +1,21 @@
+editor.file-types          no-test  impl=plugin/terra-arch/plugin.xml verify=-
+editor.markers             no-test  impl=plugin/terra-arch/src/main/java/net/terraarch/index/DynamicMarkerSet.java verify=-
+parse.full-run             ok       impl=acc/accumulator/src/main/java/com/javanut/terraform/parse/ParseBuffer.java verify=acc/accumulator/src/test/java/com/javanut/terraform/parse/doc/ParsePropertiesTest.java
+parse.refuse-unclosed      ok       impl=acc/accumulator/src/main/java/com/javanut/terraform/parse/ParseBuffer.java verify=acc/accumulator/src/test/java/com/javanut/terraform/parse/doc/ParsePropertiesTest.java
+parse.deterministic        ok       impl=acc/accumulator/src/main/java/com/javanut/terraform/parse/ParseBuffer.java verify=acc/accumulator/src/test/java/com/javanut/terraform/parse/doc/ParsePropertiesTest.java
+parse.no-throw             ok       impl=acc/accumulator/src/main/java/com/javanut/terraform/parse/ParseBuffer.java verify=acc/accumulator/src/test/java/com/javanut/terraform/parse/doc/ParseFuzzTest.java
+parse.known-names          ok       impl=acc/accumulator/src/main/java/com/javanut/terraform/parse/doc/DocumentTokenMap.java verify=acc/accumulator/src/test/java/com/javanut/terraform/parse/doc/RedTokensTest.java
+assist.time-limit          ok       impl=plugin/terra-arch/src/main/java/net/terraarch/assist/BoundedRunner.java verify=plugin/tools/assist-test/src/test/java/net/terraarch/assist/BoundedRunnerTest.java
+assist.var-names           ok       impl=plugin/terra-arch/src/main/java/net/terraarch/assist/CompletionEngine.java verify=plugin/tools/assist-test/src/test/java/net/terraarch/assist/CompletionEngineTest.java
+assist.code-only           ok       impl=plugin/terra-arch/src/main/java/net/terraarch/assist/CompletionEngine.java verify=plugin/tools/assist-test/src/test/java/net/terraarch/assist/CompletionEngineTest.java
+assist.lexer-no-throw      ok       impl=plugin/terra-arch/src/main/java/net/terraarch/assist/HclLexer.java verify=plugin/tools/assist-test/src/test/java/net/terraarch/assist/HclLexerTest.java
+assist.schema-probe        ok       impl=plugin/terra-arch/src/main/java/net/terraarch/assist/TofuSchemaSource.java verify=plugin/tools/assist-test/src/test/java/net/terraarch/assist/SchemaTest.java
+outline.path-marks         ok       impl=plugin/terra-arch/src/main/java/net/terraarch/outline/OutlinePathMarks.java verify=plugin/tools/outline-test/unit/OutlinePathMarksTest.java
+rename.references          no-test  impl=plugin/terra-arch/src/main/java/net/terraarch/refactor/rename/RenameRefactor.java verify=-
+quickfix.versions          no-test  impl=plugin/terra-arch/src/main/java/net/terraarch/quickfix/QuickFixerProviderVersion.java,plugin/terra-arch/src/main/java/net/terraarch/quickfix/QuickFixerTerraformVersion.java verify=-
+menu.jump-to-def           no-test  impl=plugin/terra-arch/src/main/java/net/terraarch/menu/JumpToDef.java verify=-
+rename.batch               no-test  impl=plugin/terra-arch/src/main/java/net/terraarch/refactor/rename/RenameRefactorBatch.java verify=-
+outline.view               no-test  impl=plugin/terra-arch/src/main/java/net/terraarch/outline/TerraArchOutlineView.java verify=-
+rules=18 implemented=18 verified=11 owner_and_test=11 ratio=0.61
+plugin=68ccbde accumulator=2d48d76
+Next action: add an owner or a behavior test for each rule that is not ok.
