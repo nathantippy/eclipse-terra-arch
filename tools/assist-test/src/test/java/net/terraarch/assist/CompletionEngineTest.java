@@ -71,6 +71,7 @@ class CompletionEngineTest {
 	}
 
 	@Test
+	// r[verify assist.var-names]
 	void varNamesFromWholeProject() {
 		assertEquals(Arrays.asList("env", "region"), noSchema("x = var.§"));
 		assertEquals(Arrays.asList("region"), noSchema("x = var.r§"));
@@ -184,6 +185,7 @@ class CompletionEngineTest {
 	}
 
 	@Test
+	// r[verify assist.code-only]
 	void notInCommentsOrPlainStringsOrArgumentNames() {
 		CompletionEngine e = new CompletionEngine(SchemaSource.NONE);
 		for (String m : new String[] { "# x = var.§", "x = \"plain var.§\"", "x = <<EOT\nvar.§\nEOT\n" }) {

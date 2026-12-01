@@ -12,6 +12,7 @@
 	           terragrunt.hcl, Packer, Nomad) are not this language, so only the
 	           test file names *.tftest.hcl and *.tofutest.hcl are matched.
 	           file-patterns needs Eclipse 4.35 (2025-03) or later. -->
+	      <!-- r[impl editor.file-types] -->
 	      <content-type 
 	       base-type="org.eclipse.core.runtime.text"
 	            file-extensions="tf,tpl,tfvars,tofu"

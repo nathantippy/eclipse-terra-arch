@@ -65,6 +65,7 @@ public class RenameRefactorBatch extends Refactoring {
 	}
 
 	@Override
+	// r[impl rename.batch]
 	public Change createChange(IProgressMonitor arg0) throws CoreException, OperationCanceledException {
 		
 		CompositeChange cc = new CompositeChange("batch rename");

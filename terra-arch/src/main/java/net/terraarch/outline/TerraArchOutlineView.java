@@ -372,6 +372,7 @@ public class TerraArchOutlineView extends Page implements IContentOutlinePage, I
     }
 
     @Override
+    // r[impl outline.view]
     public void selectionChanged(SelectionChangedEvent event) {
         fireSelectionChanged(event.getSelection());
     }

@@ -108,6 +108,7 @@ public class RenameRefactor extends Refactoring {
 	}
 
 	@Override
+	// r[impl rename.references]
 	public Change createChange(IProgressMonitor arg0) throws CoreException, OperationCanceledException {
 		
 		CompositeChange cc = new CompositeChange("rename");

@@ -10,6 +10,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 
 /** Regression test for the editor hang: work for the UI thread must never make it wait for long. */
+// r[verify assist.time-limit]
 class BoundedRunnerTest {
 
 	@Test

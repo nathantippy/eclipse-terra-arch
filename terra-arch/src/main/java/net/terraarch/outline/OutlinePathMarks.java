@@ -77,6 +77,7 @@ public final class OutlinePathMarks {
 		return compute(sdm, Key.of(item.type(), item.category(), item.name()), DEFAULT_BUDGET_NANOS);
 	}
 
+	// r[impl outline.path-marks]
 	public static OutlinePathMarks compute(StructureDataModule sdm, Key activeKey, long budgetNanos) {
 		if (null == sdm || null == activeKey) {
 			return EMPTY;

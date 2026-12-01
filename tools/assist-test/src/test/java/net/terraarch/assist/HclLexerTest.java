@@ -115,6 +115,7 @@ class HclLexerTest {
 	}
 
 	@Test
+	// r[verify assist.lexer-no-throw]
 	void lexerNeverThrowsOnGarbage() {
 		String junk = "}}}{{ \"\"\" ${ ${ <<< <<A\n  /* # // \\ \" ] ) [ ( = == => $${ %{ ";
 		for (int i = 0; i <= junk.length(); i++) {

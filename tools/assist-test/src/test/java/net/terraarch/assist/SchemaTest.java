@@ -98,6 +98,7 @@ class SchemaTest {
 	 * private folder instead. Here a backend that would fail if it were opened is added after init.
 	 */
 	@Test
+	// r[verify assist.schema-probe]
 	void schemaNeverOpensTheBackendOfTheProject() throws Exception {
 		File cli = TofuSchemaSource.findCli(null);
 		Assumptions.assumeTrue(cli != null, "tofu or terraform not installed");

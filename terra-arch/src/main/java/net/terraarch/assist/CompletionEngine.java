@@ -87,6 +87,7 @@ public final class CompletionEngine {
 	 * @param offset       the cursor offset
 	 * @param currentFile  the open file on disk (gives the project folder); may be null
 	 */
+	// r[impl assist.var-names] r[impl assist.code-only]
 	public Result compute(String text, int offset, File currentFile) {
 		if (text == null) {
 			return none(false, 0, null);

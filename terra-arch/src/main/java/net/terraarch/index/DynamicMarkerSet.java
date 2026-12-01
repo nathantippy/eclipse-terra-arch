@@ -109,6 +109,7 @@ public class DynamicMarkerSet {
 						Display.getDefault().asyncExec(new Runnable() {
 							public void run() {	
 								try {
+									// r[impl editor.markers]
 									IMarker marker = file.createMarker("net.terraarch.problemmarker"); //will show up in problems
 									
 									if (marker.exists()) {

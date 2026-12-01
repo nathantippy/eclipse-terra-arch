@@ -70,6 +70,7 @@ public class JumpToDef extends AbstractHandler {
 	}
 	
 	@Override
+	// r[impl menu.jump-to-def]
 	public Object execute(ExecutionEvent event) throws ExecutionException {
 		
 		

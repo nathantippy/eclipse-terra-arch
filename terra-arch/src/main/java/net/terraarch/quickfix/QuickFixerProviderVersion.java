@@ -55,6 +55,7 @@ public class QuickFixerProviderVersion implements IMarkerResolutionGenerator {
 		}
 
 		@Override
+		// r[impl quickfix.versions]
 		public void run(IMarker marker) {
 
 			

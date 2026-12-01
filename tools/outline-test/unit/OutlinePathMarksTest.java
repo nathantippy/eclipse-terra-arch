@@ -121,6 +121,7 @@ public class OutlinePathMarksTest {
 	}
 
 	@Test
+	// r[verify outline.path-marks]
 	public void loopInTheDataDoesNotHangTheSearch() {
 		OutlinePathMarks m = OutlinePathMarks.compute(module, key(BlockType.LOCALS, null, "p"), 2_000_000_000L);
 		assertFalse(m.isTruncated());

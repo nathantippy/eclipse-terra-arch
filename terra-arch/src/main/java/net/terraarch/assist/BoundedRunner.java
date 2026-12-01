@@ -33,6 +33,7 @@ public final class BoundedRunner {
 		return timeouts;
 	}
 
+	// r[impl assist.time-limit]
 	public <T> T call(Callable<T> work, long limitMillis, T fallback) {
 		Future<?> late = running;
 		if (late != null && !late.isDone()) {

@@ -233,6 +233,7 @@ public final class TofuSchemaSource implements SchemaSource {
 	 * Returns null when the folder cannot be built (for example no link permission); the caller then runs in
 	 * the project folder as before.
 	 */
+	// r[impl assist.schema-probe]
 	File probeFolder(File project) {
 		try {
 			File base = cacheDir != null ? cacheDir : new File(System.getProperty("java.io.tmpdir"), "terraarch-schema-probe");

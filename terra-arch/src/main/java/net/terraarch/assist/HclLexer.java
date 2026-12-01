@@ -84,6 +84,7 @@ public final class HclLexer {
 		this.handler = handler == null ? NONE : handler;
 	}
 
+	// r[impl assist.lexer-no-throw]
 	public static HclLexer scan(CharSequence text, int limit, Handler handler) {
 		HclLexer lx = new HclLexer(text, handler);
 		lx.run(Math.max(0, Math.min(limit, text.length())));
