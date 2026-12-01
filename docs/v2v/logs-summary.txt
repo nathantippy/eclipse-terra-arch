@@ -1,0 +1,10 @@
+V2V wave 1 run summary, 2026-12-01 America/Chicago. Full logs stay on enoch under /home/nate/tmp/ta-v2v-wave1/logs/. Crash dumps (hs_err) are not in git.
+
+- acc-verify: mvn -B clean verify, Tests run: 278, Failures: 0, BUILD SUCCESS. JaCoCo 3473/9483 lines (0.366).
+- props2: ParsePropertiesTest, 3 properties, 100-200 tries each, all pass.
+- fuzz-regress: ParseFuzzTest regression mode, Tests run: 7, Failures: 0.
+- fuzz 60s (JAZZER_FUZZ=1): reaches parse branches (cov about 1315-1320) then JVM SIGSEGV in jni_GetArrayLength / Jazzer TraceCmpHooks.arraysEquals / ParseState.finishIdentifierTerm. Same crash with JaCoCo off, and after putting jazzer.disabled_hooks in junit-platform.properties (Jazzer ignored it).
+- acc-pit: Generated 5391 mutations, Killed 713 (13%), NO_COVERAGE 3592, SURVIVED 1086, TIMED_OUT 3. Mutants score 3.0.
+- assist-test: Tests run: 51, Failures: 0. JaCoCo assist package 1232/1360 (0.906).
+- outline-unit: OK (10 tests).
+- plugin-package: mvn -B package, EXIT=0.
