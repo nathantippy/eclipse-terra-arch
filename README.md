@@ -12,3 +12,17 @@ Plugin in the eclipse marketplace for editing TF files.
 * Usage finder to know where something is used or if something is never used.
 
 https://terraarch.net/
+
+## Build and run on your computer
+
+Build, test, and start the standalone product (Linux x86_64, JDK 21, Maven 3.9):
+
+    ./scripts/local-run.sh
+
+Build and test only: `./scripts/local-run.sh --build-only`.
+
+## Design and quality documents
+
+* Behavior spec: `docs/spec/terraarch.md`. Rule status: `tools/spec-status.sh ../terraform-accumulator`.
+* Threat model (DRAFT): `docs/security/threat-model.md`.
+* V2V score evidence: `docs/v2v/`.
