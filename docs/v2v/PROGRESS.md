@@ -199,3 +199,206 @@ Action: work
 6. Heavy-choices DRAFT 2 (`381b726`): confirm the legacy wording. For `no_local_run`, say whether it is a real gap, and if so whether the fix is a README line the section 9.6 pattern matches, or a `Heavy choice:` record with a measured need.
 7. The 18 spec rules in `docs/spec/terraarch.md`, still DRAFT. Step 8 has not started. No merge to main until Nathan approves the drafts.
 8. Confirm the test-scope libraries already on the branch: JUnit 5.11 bom, jqwik, jazzer-junit, JaCoCo, PIT. HANDOFF still lists that confirmation as open.
+
+## Tracey round 2026-12-02 (CT)
+
+Local only. Nothing pushed. No commit was written in this round. This section records what `60f7226` did to the Tracey cell, re-runs the Tracey formula, and re-runs `docs/v2v/score.sh` with only the Tracey cell changed.
+
+### What `60f7226` added
+
+`60f7226` adds `tools/rename-test/`: 9 headless JUnit 4 tests on Java 21. "Headless" means no Eclipse workbench and no display. The run needs only the cached jars in `~/.m2` and `terra-arch/lib/terraform-parser.jar`.
+
+I ran `tools/rename-test/run-unit-tests.sh`. Last lines:
+
+```
+JUnit version 4.13.2
+.........
+Time: 0.227
+
+OK (9 tests)
+```
+
+Tag counts, from `rg -n 'r\[verify' tools/rename-test/unit/`:
+
+| Rule | Tagged test methods | Where |
+|---|---|---|
+| `rename.references` | 5 | `RenameReferencesTest.java:56, 68, 106, 121, 155` |
+| `rename.batch` | 3 | `RenameBatchTest.java:206, 214, 225` |
+
+`RenameReferencesTest.java` holds 6 `@Test` methods. The sixth, `missingNameChangesNothing()` at line 196, has no tag, because the rule says nothing about a missing name.
+
+**What the tests really run.** `run-unit-tests.sh` lines 16 to 18 compile three product classes into the test classpath:
+
+- `terra-arch/src/main/java/net/terraarch/refactor/rename/FileChangeVisitor.java`
+- `terra-arch/src/main/java/net/terraarch/refactor/rename/RenameRequests.java`
+- `terra-arch/src/main/java/net/terraarch/refactor/rename/RenameFieldGatherParse.java`
+
+Each test tokenizes a file with `ParseBuffer.tokenizeDocument`, applies the gathered offset edits from the end of the file, and asserts the result text. So the tests do run the real gather code that owns the rule, and they assert the effect (the edited text), not a copy of the source. That makes them behavior tests under skill section 2: they run the owner and assert its effect.
+
+**What the tests do not run.** `run-unit-tests.sh` does not compile these two files, and no test names them:
+
+- `RenameRefactor.createChange` (`RenameRefactor.java:112`, owner tag `r[impl rename.references]` at line 111)
+- `RenameRefactorBatch.createChange` (`RenameRefactorBatch.java:69`, owner tag `r[impl rename.batch]` at line 68)
+
+"LTK" means the Eclipse Language Toolkit (`org.eclipse.ltk.core.refactoring`). `createChange` builds an LTK `Change` and walks the workspace folder for files. Both steps need a running Eclipse workspace. So the tagged tests prove the offset decision on one file, but not the folder walk and not the LTK hand-off.
+
+**Mutation check.** A mutation check by review was done after the hardening, with two changes: a prefix match in the usage and definition guards, and a wrong request list. Both changes were caught. This is a review check, not a kept mutation log at the commit id, so it is not evidence for the Mutants cell and it does not move Mutants.
+
+**Module rename is not tested.** This is a product defect, not a gap in the tests:
+
+- `RenameRequests.addModuleReplacement` (`RenameRequests.java:62-64`) calls `moduleReq.add(new Replacement(null, oldText, newText))`. The namespace field is `null`.
+- `RenameFieldGatherParse.usageModule` (`RenameFieldGatherParse.java:40-44`) calls `resource.isEqual(r.namespace)` with that `null`.
+- `AppendableBuilderReader.isEqual` then throws `NullPointerException`.
+
+A module rename test would fail on this defect. The code is unchanged in this round and is for Nathan. Data source alias and provider alias renames do run, because those calls pass a block name, not `null`.
+
+### tools/spec-status.sh now
+
+Command: `bash tools/spec-status.sh`. Last 3 lines:
+
+```
+rules=18 implemented=18 verified=13 owner_and_test=13 ratio=0.72
+plugin=60f7226 accumulator=af92f63
+Next action: add an owner or a behavior test for each rule that is not ok.
+```
+
+Before this round the line was `rules=18 implemented=18 verified=11 owner_and_test=11 ratio=0.61` (kept in `docs/v2v/spec-status-at-commit.txt:19` and `docs/v2v/HANDOFF.md:39`). The two added rules are `rename.references` and `rename.batch`. They were `no-test` before, because nothing carried `r[verify]` for them.
+
+`verified` is 13 and `owner_and_test` is 13. The rule for this cell uses "a rule with an owner and a behavior test", so the count is 13 of 18.
+
+### Tracey formula (skill section 9.1)
+
+The ratio is rules with an owner and a behavior test, divided by rules, at the weakest spec group. There is one spec file, `docs/spec/terraarch.md`, so that file is the one group and the overall count is the group count.
+
+The row is the `formula` row. Below 0.9 the score is `2.0 + 6.0 × ratio / 0.9`, at most 7.9.
+
+**Before, 11 / 18:**
+
+- `11 / 18 = 0.6111`
+- `6.0 × 0.6111 = 3.6667`
+- `3.6667 / 0.9 = 4.0741`
+- `2.0 + 4.0741 = 6.0741`, rounds half up to one decimal: **6.1**. It is below the 7.9 limit, so the limit does not bind.
+
+`6.1` matches the value already in the earlier Wave 1 section, so the earlier run was correct.
+
+**After, 13 / 18:**
+
+- `13 / 18 = 0.7222`
+- `6.0 × 0.7222 = 4.3333`
+- `4.3333 / 0.9 = 4.8148`
+- `2.0 + 4.8148 = 6.8148`, rounds half up to one decimal: **6.8**. It is below the 7.9 limit, so the limit does not bind.
+
+**What 18 / 18 would give:**
+
+- Ratio `1.0` is at or above 0.9, so the other branch applies: `8.0 + 16.0 × (1.0 − 0.9) = 8.0 + 1.6 = 9.6`.
+- The `tracey.not_required_check` cap then pulls it to **9.4**. I confirmed this with `score.sh` at `Tracey=9.6`: the output is identical to `Tracey=9.4`, because the cap sets the cell to 9.4 before the overall is computed.
+- The 10.0 row also needs a kept delete-owner log, where one `r[impl]` tag is deleted in a scratch copy and `tracey query status` then fails. No such log exists at this commit. So 18 / 18 gives 9.4, not 10.0.
+
+**Which caps still bind at 18 / 18:**
+
+1. `tracey.not_required_check` (Tracey at most 9.4). This binds. `.github/workflows/maven.yml` has two steps only: "Build with Maven" (`mvn -B package --file pom.xml`) and "Update dependency graph". `rg -n 'tracey|spec-status' .github/workflows/` returns nothing. So the mapping does not run as a required check. I did not edit the workflow. Adding the step is a Nathan decision, because it changes what blocks a merge to `main`.
+2. `tracey.text_verify` (Tracey at most 9.4). This does not bind now. The section 9.1 scan `grep -rl 'r\[verify' . | while ... read_to_string|include_str!|Files.readString` prints nothing. It is a trap for the `editor.file-types` rule: a "test" that reads `plugin.xml` as text and compares strings would fire this cap. See below.
+3. `tracey.language_owner` (Tracey at most 7.9) and `tracey.duplicate_id` (Tracey at most 5.0): neither applies. All 18 rules have an owner, and `spec-status.sh` exits 0 on load with no duplicate id.
+
+`Tracey` is not a hard cell. It has no entry in the `OVERALL_CAPS` list, so no other cell changes when Tracey changes.
+
+### The 5 rules with no test, and the extraction each one needs
+
+These five stay `no-test` after `60f7226`:
+
+| Rule | Owner | Lines |
+|---|---|---|
+| `editor.file-types` | `terra-arch/plugin.xml` | content-type at lines 16-24 |
+| `editor.markers` | `index/DynamicMarkerSet.java` | 239 |
+| `quickfix.versions` | `quickfix/QuickFixerProviderVersion.java`, `quickfix/QuickFixerTerraformVersion.java` | 214, 118 |
+| `menu.jump-to-def` | `menu/JumpToDef.java` | 312 |
+| `outline.view` | `outline/TerraArchOutlineView.java` | 416 |
+
+Say it plainly: **the logic of all five sits inside Eclipse UI types.** `editor.markers` needs `IFile`, `IMarker` and `Display.getDefault().asyncExec`. `quickfix.versions` needs `IMarker`, `IWorkspaceRoot`, `PlatformUI.getWorkbench()` and `IDocument`. `menu.jump-to-def` needs `ExecutionEvent`, `ITextEditor` and `IDE.openEditor`. `outline.view` needs `TreeViewer`, `Page` and `IWorkbenchPage`. A plain JUnit 4 test cannot construct any of these, so as the code stands today no headless test is possible.
+
+A headless test needs a small pure-function extraction in product code first. "Pure function" means a static method that takes plain values and returns plain values, with no Eclipse object in the signature and no display. **That extraction is a change to product code, so it needs Nathan's yes.**
+
+There is a precedent in this repo, and it is the shape to copy: `net.terraarch.outline.OutlinePathMarks`. Its class comment says it has "no SWT code, so it is easy to unit test", and `tools/outline-test/unit/OutlinePathMarksTest.java` tests it. Note that `outline.path-marks` is the rule that is `ok`, and it became `ok` this way. So the pattern is proven here.
+
+The extraction for each rule, written as input to output:
+
+1. **`editor.markers`** — extract from `DynamicMarkerSet.recordNewMarks`.
+   - Input: `byte[] data`, the `DocumentTokenMap` from the parse, and `boolean parsedToEnd`. No `IFile`.
+   - Output: `List<MarkerSpec>`, where `MarkerSpec` is `{String message, int charStart, int charStop, int lineNumber}`.
+   - Today the method calls `newMarker` directly at three places: line 173 (each token error), lines 191-194 (the synthetic "Syntax error after this point" marker when the parse stops early with no visible error), and lines 209-212 (each looped segment). Those three calls become three `specs.add(...)`. `newMarker` then reads the list.
+   - The test asserts three cases: a valid file gives an empty list; a file with an unclosed brace gives one spec with the token error and the right line; a file with an extra `}` gives the synthetic spec at the stop position.
+   - Why it is a real behavior test: the line number, the offsets and the "no visible error, so add one" decision are all inside the extracted method.
+
+2. **`quickfix.versions`** — extract from `QuickFixerTerraformVersion.run` and `QuickFixerProviderVersion.run`.
+   - Input: `String body`, `String provider` (`null` for the Terraform version fix), `String version`, `boolean useNew`.
+   - Output: `Edit {int offset, int length, String newText}`.
+   - Both `run` methods already compute exactly this shape, then call `doc.replace(offset, length, newText)`. The find of `"terraform {\n"` and `"required_providers {\n"` and the four branch bodies move into the static method; `doc.replace` stays in `run`.
+   - The test asserts the four branches for each fix: no `terraform` block; `terraform` block with no `required_providers`; `terraform` block with `required_providers`; and the old version-12 style. It also asserts the v12 versus v13 provider syntax, which is the `useNew` flag.
+   - This is the strongest of the five, because the whole decision is string surgery and nothing else.
+
+3. **`menu.jump-to-def`** — two extractions from `JumpToDef`.
+   - First, `isFirstPart(byte[], int)` (line 168) and `moveToSecondPart(byte[], int)` (line 210) are already pure and already take and return only plain values. They are `private` and non-static. Change them to `static` with package visibility. The test asserts the sloppy-selection cases: a cursor on `var` in `var.x`, a cursor inside `data.x`, and an identifier that merely ends in "data".
+   - Second, extract the lookup: input `StructureDataModule module`, `byte[] body`, `int cursorPosition`, `boolean collectDefinitions`; output `Hit {String filePath, int start, int length}` or `null`. This runs `GatherInBoundProposals` plus `StructureDataFile.lookupDef`, which is exactly what `execute` does at lines 95-121, and stops before `selectPositionInEditor`.
+   - The editor call is left untested, and that is honest: the rule's "It selects the declaration" half needs the editor. The test proves the "opens the file that declares the name" half and the offsets that are selected.
+
+4. **`outline.view`** — extract from `TerraArchOutlineView`.
+   - Input: `StructureDataModule module`.
+   - Output: `List<Row>`, where `Row` is `{String label, int depth, int blockStart, int blockEnd}`.
+   - Today the tree content comes from `ContentProviderTopDown(imf.module)` set at line 216. The extraction builds the same rows from the module without a `TreeViewer`.
+   - Second small extraction for the selection half: input `OutlineNode node`; output `{int start, int length, boolean enabled}`, which is the three values `selectPositionInEditor` reads at lines 407-409 (`itemLength()`, `itemStart()`, `editorOffsetPosition >= 0`).
+   - The test asserts the row list for a two-block file, and that selecting the second row gives the second block's offsets.
+
+5. **`editor.file-types`** — no extraction is possible, and this one cannot be fixed headless at all.
+   - The owner is `terra-arch/plugin.xml` lines 16-24, a declarative `org.eclipse.core.contenttype.contentTypes` extension. There is no Java to extract. `rg -rn 'tfvars|tftest' --glob '!*.md'` finds no Java file that lists the extensions.
+   - The only machine proof is a test in a running Eclipse: `Platform.getContentTypeManager()` then `getContentType("terraarch.tf")` and check the extensions and file patterns it returns. That is a UI or plugin test, not headless.
+   - A "test" that reads `plugin.xml` as text and compares strings is **not** a behavior test (skill section 2), and it would fire `tracey.text_verify` and hold Tracey at 9.4. Do not take that route.
+   - So the honest options for this rule are: a plugin test in a running workbench, or a declaration by Nathan that this cell keeps one rule proved by a workbench test. The count would then be 17 of 18 for headless purposes.
+
+One consequence to note for Nathan: when a pure function moves out of the Eclipse class, the `r[impl ...]` tag may have to move with it, because the tag marks the code that does the work. For `editor.markers` and `quickfix.versions` the tag would go on the new static method. `spec-status.sh` finds the owner by `grep -rlF 'r[impl <id>]'`, so it still finds one file either way, and the count does not change.
+
+### score.sh, before and after (only the Tracey cell changes)
+
+Both commands use the "after" cells of the earlier Wave 1 section, with the same cap ids. Security is 6 with cap `security.open_finding`, Coverage 6.5, Mutants 5.5, Fuzz 7. Only Tracey changes between the two runs.
+
+**Before, Tracey 6.1 (11 of 18):**
+
+```
+docs/v2v/score.sh Tracey=6.1 Spec=6 Security=6 SubsystemsDesign=6 Properties=6 SystemsDesign=5 Coverage=6.5 Mutants=5.5 DeliveryPipeline=6 Fuzz=7 subsystems.module_comment_none subsystems.hard_file mutants.one_module mutants.manual_run tracey.not_required_check security.open_finding systems.unjustified_heavy
+```
+
+```
+Overall: 6.0
+Tier: D/F
+Caps: subsystems.module_comment_none (SubsystemsDesign at most 6.0); subsystems.hard_file (SubsystemsDesign at most 7.9); mutants.one_module (Mutants at most 6.0); mutants.manual_run (Mutants at most 9.5); tracey.not_required_check (Tracey at most 9.4); security.open_finding (Security at most 5.9); systems.unjustified_heavy (Overall at most 8.9); overall.low_cell (Overall at most 7.9)
+Weakest: Tracey (a raise lifts the overall by up to 0.5)
+Action: work
+```
+
+**After, Tracey 6.8 (13 of 18):**
+
+```
+docs/v2v/score.sh Tracey=6.8 Spec=6 Security=6 SubsystemsDesign=6 Properties=6 SystemsDesign=5 Coverage=6.5 Mutants=5.5 DeliveryPipeline=6 Fuzz=7 subsystems.module_comment_none subsystems.hard_file mutants.one_module mutants.manual_run tracey.not_required_check security.open_finding systems.unjustified_heavy
+```
+
+```
+Overall: 6.1
+Tier: D/F
+Caps: subsystems.module_comment_none (SubsystemsDesign at most 6.0); subsystems.hard_file (SubsystemsDesign at most 7.9); mutants.one_module (Mutants at most 6.0); mutants.manual_run (Mutants at most 9.5); tracey.not_required_check (Tracey at most 9.4); security.open_finding (Security at most 5.9); systems.unjustified_heavy (Overall at most 8.9); overall.low_cell (Overall at most 7.9)
+Weakest: Spec (a raise lifts the overall by up to 0.5)
+Action: ask human
+```
+
+The overall moves from 6.0 to 6.1. Tier stays D/F, and the cap list is word for word the same, because the Tracey cap does not bind at 6.8.
+
+**The change that matters is the weakest cell.** At Tracey 6.1, Tracey was the weakest cell and the action was `work`. At Tracey 6.8, Tracey is no longer the weakest. The weakest is now **Spec**, and Spec is a human cell, so the action is `ask human`. Skill section 3 step 7 says to stop working Tracey when it is no longer the weakest. So more Tracey work is not the next step. The next step is one question about Spec to Nathan.
+
+Sanity check on the arithmetic: the Tracey gain is `14 × (6.8 − 6.1) = 9.8` points of tenths, which is `9.8 / 100 = 0.098`, and `6.0 + 0.098` rounds half up to 6.1. That matches the script.
+
+**Caveat, stated plainly:** `60f7226` is the commit that made the two rules `ok`, and it is the commit this round is scored at for Tracey. The other cells are the earlier Wave 1 numbers and are not re-judged here. Under skill section 5 rule 7 those are stale runs and the report carries `tier.stale_commit`. This section changes no cell other than Tracey.
+
+### Decisions waiting on Nathan (new in this round)
+
+9. Approve a pure-function extraction in product code for `editor.markers`, `quickfix.versions`, `menu.jump-to-def`, and `outline.view`, to make them headless-testable. The extraction shape for each is named above, and `OutlinePathMarks` is the precedent already in this repo.
+10. For `editor.file-types`: accept a workbench test, or accept that this one rule cannot have a headless behavior test. Do not sign off a text-reading test, because it fires `tracey.text_verify` and gains nothing.
+11. Add a spec-status or Tracey step to `.github/workflows/maven.yml` as a required check. This lifts `tracey.not_required_check` and is worth 0.2 on Tracey at 18 of 18 (9.6 becomes allowed), but it changes what blocks a merge to `main`. Not edited in this round.
+12. The module rename defect: `RenameRequests.java:62-64` stores a null namespace, and `RenameFieldGatherParse.java:40-44` throws `NullPointerException` on it. `rename.references` and `rename.batch` say "each reference in the module folder", so a module reference is in scope for both rules. Nathan to decide the fix.
