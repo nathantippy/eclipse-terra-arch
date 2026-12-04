@@ -39,7 +39,10 @@ public class RenameFieldGatherParse extends FieldNamesParse{
 	@Override
 	protected void usageModule(int parts, int resourceEndPos, AppendableBuilderReader resource, int endPos, AppendableBuilderReader value) {
 		requests.vistModuleNameReplacements(r -> {
-			if (value.isEqual(r.oldName) && resource.isEqual(r.namespace)) {
+			// Module replacements store a null namespace. For module.<name>.<output>
+			// the name is parts == 1 (resource is the word "module"). parts == 2 is the
+			// output, so a null namespace must not match that token.
+			if (value.isEqual(r.oldName) && (r.namespace == null ? parts == 1 : resource.isEqual(r.namespace))) {
 				fileChangeVisitor.newChange(endPos-value.byteLength(), value.byteLength(), r.newName);
 			}
 		});
