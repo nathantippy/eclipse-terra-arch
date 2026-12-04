@@ -19,4 +19,5 @@ timeout 120 javac -d "$OUT" -cp "$CP" \
   "$HERE"/tools/rename-test/unit/*.java
 timeout 60 java -Dorg.slf4j.simpleLogger.defaultLogLevel=error -cp "$OUT:$CP" org.junit.runner.JUnitCore \
   net.terraarch.refactor.rename.RenameReferencesTest \
-  net.terraarch.refactor.rename.RenameBatchTest
+  net.terraarch.refactor.rename.RenameBatchTest \
+  net.terraarch.refactor.rename.RenameModuleTest
