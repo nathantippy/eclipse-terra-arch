@@ -75,91 +75,13 @@ public class QuickFixerProviderVersion implements IMarkerResolutionGenerator {
 
 					   
 					   String body = doc.get();
-					   
-					   //for 12 use...
-					   /*
-					   terraform {
-						   required_providers {
-						     aws = "~> 1.0"
-						   }
-						 }
-					   */
-					   
-					   //for 13 and greater we must use this format
-					   /* 
-					    terraform {
-						   required_providers {
-						     mycloud = {
-						       source  = "mycorp/mycloud"  #  "hashicorp/aws"
-						       version = "~> 1.0"
-						     }
-						   }
-						 }
-					   */
 					   //   module. isValidTerraformVersion
 					   //TODO: B REFACTOR THIS INTO THE COMMON LIB
-					   String terraformBlock = "terraform {\n";					   
-					   int terraformPos = body.indexOf(terraformBlock);
-					   
-					   
-					   String newText = "";
-					   int offset = 0;
-					   int length = 0;
-	
-					   if (useNew) {
-						   String src = "hashicorp/"+provider;
-						   
-						   String requiredProvidersBlock = "required_providers {\n";				   
-						   						   
-						   if (-1==terraformPos) {
-							   newText = "terraform {\n  required_providers {\n    "+provider+" = {\n"+
-						                            "      source = \""+src+"\"\n"+
-									                "      version = \"~> "+version+"\"\n"+
-						                            "    }\n  }\n}\n";							   
-						   } else {
-							   
-							   int reqPovPos = body.indexOf(requiredProvidersBlock);
-							   if (-1==reqPovPos) {
-								   
-								   newText = "terraform {\n  required_providers {\n    "+provider+" = {\n"+
-				                            "      source = \""+src+"\"\n"+
-							                "      version = \"~> "+version+"\"\n"+
-				                            "    }\n  }\n";							   
-					   			   offset = terraformPos;
-					   			   length = terraformBlock.length();
-				   			   
-							   } else {
-								   
-								   newText = "required_providers {\n    "+provider+" = {\n"+
-				                            "      source = \""+src+"\"\n"+
-							                "      version = \"~> "+version+"\"\n"+
-				                            "    }\n";							   
-					   			   offset = reqPovPos;
-					   			   length = requiredProvidersBlock.length();
-								   
-							   }
-						   }
-					   } else {
-						   //use old v12 style
-						   if (-1==terraformPos) {
-							   newText = "terraform {\n  required_providers {\n    "+provider+" = "+
-						                                                      "\"~> "+version+"\"\n"+
-			                                         "    }\n  }\n";	
-							   
-							   
-						   } else {
-							   newText = "terraform {\n  required_providers {\n    "+provider+" = "+
-									   										"\"~> "+version+"\"\n"+
-									   										"    }\n";						   
-				   			   offset = terraformPos;
-				   			   length = terraformBlock.length();
-							   							   
-						   }						   
-					   }
+					   VersionQuickFixEdit.Edit edit = VersionQuickFixEdit.editFor(body, provider, version, useNew);
 
 					   try {
-						   doc.replace(offset, length, newText);						   
-						   editor.selectAndReveal(offset, newText.length());
+						   doc.replace(edit.offset, edit.length, edit.newText);
+						   editor.selectAndReveal(edit.offset, edit.newText.length());
 						   dp.changed(doc);
 					   } catch (BadLocationException e) {
 						   throw new RuntimeException(e);

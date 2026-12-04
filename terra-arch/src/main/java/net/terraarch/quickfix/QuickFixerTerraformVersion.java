@@ -55,34 +55,10 @@ public class QuickFixerTerraformVersion implements IMarkerResolutionGenerator  {
 
 					   
 					   String body = doc.get();
-					   
-					   /*
-					   terraform {
-						   required_providers {
-						     aws = ">= 2.52.0"
-						   }
-						   required_version = "~> 0.12.0"
-					   }
-					    */ //if terraform {is found use it else inject the full body.
-
-					   String open = "terraform {\n";					   
-					   int pos = body.indexOf(open);
-					   					   
-					   String newText; 
-					   int offset = 0;
-					   int length = 0;
-					   
-					   if (pos==-1) {
-						   newText = "terraform {\n  required_version = \""+version+"\"\n}\n";
-					   } else {
-						   //we have existing terraform block						   
-						   offset = pos;						   
-						   length = open.length();						   
-						   newText = "terraform {\n  required_version = \""+version+"\"\n";
-					   }
+					   VersionQuickFixEdit.Edit edit = VersionQuickFixEdit.editFor(body, null, version, false);
 					   try {
-						   doc.replace(offset, length, newText);						   
-						   editor.selectAndReveal(offset, newText.length());
+						   doc.replace(edit.offset, edit.length, edit.newText);
+						   editor.selectAndReveal(edit.offset, edit.newText.length());
 						   dp.changed(doc);
 					   } catch (BadLocationException e) {
 						   throw new RuntimeException(e);
