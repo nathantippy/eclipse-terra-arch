@@ -1,0 +1,33 @@
+Clean-clone runs on 2026-12-17 (America/Chicago).
+
+These two runs used a fresh git clone. The path in the logs is /home/user/git/v2v-clean. This file only records the logs. It does not change a score by itself. The score uses docs/v2v/measure-2026-12-17.md.
+
+Plugin
+Repo: eclipse-terra-arch
+Branch: v2v-wave-1
+Commit in the log: 969441d544e90ada675ebd189af9d57272be468b
+Log line 1: commit 969441d544e90ada675ebd189af9d57272be468b date 2026-12-17T08:51:01-06:00
+Operator command: ./scripts/local-run.sh --build-only
+That script runs: mvn -B package --file pom.xml
+Log: /home/user/v2v-logs/oc-plugin-local-run.log
+BUILD line: [INFO] BUILD SUCCESS
+Finish line: Finished at: 2026-12-17T08:56:40-06:00
+Total time: 05:30 min
+Exit line: EXIT=0
+Tests run line: none. The log compiles terra-arch-tests (1 source file) and packages the jar. It does not print "Tests run".
+
+Accumulator
+Repo: terraform-accumulator
+Branch: v2v-wave-1
+Commit in the log: bfde438f088a61ab0df50e2e0afc17e41dfa3ec3
+Log line 1: commit bfde438f088a61ab0df50e2e0afc17e41dfa3ec3 date 2026-12-17T08:56:41-06:00
+Operator command: cd accumulator && mvn -B verify
+The log starts at the Maven scan. It does not repeat the shell line.
+Log: /home/user/v2v-logs/oc-acc-verify.log
+Tests run line 627: Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, in ParseFuzzTest
+Tests run line 2548: Tests run: 286, Failures: 0, Errors: 0, Skipped: 0
+BUILD line: [INFO] BUILD SUCCESS
+Finish line: Finished at: 2026-12-17T08:59:29-06:00
+Total time: 02:45 min
+Exit line: EXIT=0
+JaCoCo: the log loads jacoco.exec and says "Analyzed bundle 'accumulator' with 232 classes". It does not print a covered-line count.
