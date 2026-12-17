@@ -22,9 +22,9 @@ The parser contract stays `ParseBuffer.tokenizeDocument(byte[], ParseState)`. Th
 
 ## Rejected choices
 
-Proposal: parse the file to a JSON tree and pass the tree to the editor. Proposed reason, Nathan to confirm: the callers pass a byte array and a `ParseState`. They do not pass a tree.
+Proposal: parse the file to a JSON tree and pass the tree to the editor. Reason, confirmed by Nathan on 2026-12-17: the callers pass a byte array and a `ParseState`. They do not pass a tree.
 
-Proposal: parse the file only when the user saves. Proposed reason, Nathan to confirm: `ReconcilerScanner.java:201` calls `tokenizeDocument` on the editor bytes during paint.
+Proposal: parse the file only when the user saves. Reason, confirmed by Nathan on 2026-12-17: `ReconcilerScanner.java:201` calls `tokenizeDocument` on the editor bytes during paint.
 
 ## Consequences
 
@@ -32,4 +32,4 @@ Markers, paint, and the old content assist path call this method. A new wire for
 
 ## Date
 
-2026-12-17 (draft).
+2026-12-17 (approved by Nathan on 2026-12-17).

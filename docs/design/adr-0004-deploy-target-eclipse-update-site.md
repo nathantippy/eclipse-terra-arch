@@ -30,9 +30,9 @@ The Marketplace sentence stays a README fact. This repo has no Marketplace listi
 
 ## Rejected choices
 
-Proposal: ship only the standalone product. Proposed reason, Nathan to confirm: `feature.xml:9` sets an update URL, and `update-repo/pom.xml` uploads a p2 repository to the bucket.
+Proposal: ship only the standalone product. Reason, confirmed by Nathan on 2026-12-17: `feature.xml:9` sets an update URL, and `update-repo/pom.xml` uploads a p2 repository to the bucket.
 
-Proposal: ship only the p2 site and drop the product. Proposed reason, Nathan to confirm: `build-product/pom.xml:107` materializes product id `terraarch`, and `scripts/local-run.sh` starts that product.
+Proposal: ship only the p2 site and drop the product. Reason, confirmed by Nathan on 2026-12-17: `build-product/pom.xml:107` materializes product id `terraarch`, and `scripts/local-run.sh` starts that product.
 
 ## Consequences
 
@@ -40,4 +40,4 @@ The feature record points Eclipse at `https://terraarch.net/update`. The product
 
 ## Date
 
-2026-12-17 (draft).
+2026-12-17 (approved by Nathan on 2026-12-17).
