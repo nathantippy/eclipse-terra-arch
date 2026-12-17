@@ -1,6 +1,6 @@
 # Terra Architect - threat model
 
-Status: DRAFT 4, 2026-12-17. Nathan Tippy must approve each boundary and each control.
+Status: DRAFT 4, 2026-12-17. Nathan accepted the B1 to B6 controls on 2026-12-17.
 A tool wrote this draft from the code. It does not choose a control. Nathan does.
 Scope: Terra Architect 1.2.0 (Eclipse plugin and standalone product) and the parser library terraform-parser.jar.
 
@@ -11,9 +11,9 @@ It reads and writes only the local files of that user. It stores no data for ano
 
 ## Boundaries and controls
 
-The column "Control (DRAFT)" is the DRAFT 3 text. The column "PROPOSED, waits for Nathan" is new text from the code and tests read on 2026-12-17. No control in either column is approved. No control is chosen.
+The column "Control (DRAFT)" is the DRAFT 3 text. It is history. Nathan accepted the B1 to B6 controls on 2026-12-17. The column "ACCEPTED by Nathan on 2026-12-17" is the chosen control for each of those boundaries.
 
-| Id | Boundary | Data that crosses | Control (DRAFT) | PROPOSED, waits for Nathan | Test |
+| Id | Boundary | Data that crosses | Control (DRAFT) | ACCEPTED by Nathan on 2026-12-17 | Test |
 |----|----------|-------------------|-----------------|----------------------------|------|
 | B1 | Local files: the editor reads and writes `.tf`, `.tofu`, `.tfvars` and test files in the workspace. | File text in, edits out. | Eclipse workspace file access. Rename and quick fix write through the Eclipse editor and refactoring API, so the user can undo each change. | Rename stores the edit as a TextFileChange on the workspace file (`RenameRefactor.java:182`). The version quick fix calls `doc.replace` on the open editor document (`QuickFixerTerraformVersion.java:60`). | none yet |
 | B2 | Subprocess: the plugin runs `tofu providers schema`. | Provider schema JSON in. | The command runs in a private probe folder. It never runs `init`. It never opens the project backend or state. A timeout stops the process. | The schema process starts with the arguments `providers`, `schema`, and `-json` (`TofuSchemaSource.java:298`). A helper thread calls `destroyForcibly` when the wait exceeds the timeout (`TofuSchemaSource.java:324`). | `tools/assist-test` `SchemaTest.schemaNeverOpensTheBackendOfTheProject` |
@@ -21,6 +21,14 @@ The column "Control (DRAFT)" is the DRAFT 3 text. The column "PROPOSED, waits fo
 | B4 | Install and update: Eclipse p2 gets the plugin from `https://terraarch.net/update` and the Eclipse Marketplace. | Signed plugin jars in. | HTTPS (CloudFront). The jars are signed with jarsigner. | The feature record sets the update URL to `https://terraarch.net/update` (`terra-arch-feature/feature.xml:9`). Profile `image-updates` runs `maven-jarsigner-plugin` (`pom.xml:170`) and uploads bucket `terraarch.net` at path `update` (`update-repo/pom.xml:124`, `update-repo/pom.xml:125`). | none yet |
 | B5 | Browser links: the preference page opens web links (terraarch.net, GitHub issues, GitHub sponsors). | URL out to the system browser. | Fixed URLs in the code. The plugin sends no user data. | The preference page passes three fixed URL strings (`TerraArchPreferencesPages.java:210`, `TerraArchPreferencesPages.java:222`, `TerraArchPreferencesPages.java:236`). `BrowserUtils.launchURL` gives that string to the system browser (`BrowserUtils.java:18`). | none yet |
 | B6 | Git fetch of module sources (network). | Module source URL out. Git files in. | DRAFT. jgit clones a source that starts with `git::`, `github.com/`, or `https://github.com/`. `github.com/` is rewritten to `git::https://` plus the source. `https://github.com/` is rewritten to `git::` plus the source. Any other `git::` URL is cloned as given. `?ref=` is cut off the clone URL. When a ref is present, jgit checks out that name after the clone. The folder is the plugin preference `checkout-folder`. If that preference is empty or the folder is missing, the code creates a temp directory `terraarch_working`. If the folder already has files, jgit opens it and pulls. The job runs only when the module is not already indexed. | An unindexed module starts the Eclipse job `Fetch module` and passes `getCheckoutFolder` (`DeepReview.java:129`, `DeepReview.java:135`). `getCheckoutFolder` returns the saved `checkout-folder` or a new temp directory `terraarch_working` (`TerraArchActivator.java:267`, `TerraArchActivator.java:279`). | none yet |
+
+Open action, B1: No test yet. Add a test that rename stores the edit as a TextFileChange on the workspace file. Add a test that the version quick fix calls doc.replace on the open editor document.
+
+Open action, B4: No test yet. Add a test or a CI check that the feature record sets the update URL to https://terraarch.net/update. Add a check that profile image-updates runs maven-jarsigner-plugin.
+
+Open action, B5: No test yet. Add a test that the preference page passes the three fixed URL strings. The test must show that BrowserUtils.launchURL gives that string to the system browser.
+
+Open action, B6: No test yet. Add a boundary test that an unindexed module starts the Eclipse job Fetch module. The test must show that getCheckoutFolder returns the saved checkout-folder or a new temp directory terraarch_working.
 
 B6 call path, read from the code:
 
