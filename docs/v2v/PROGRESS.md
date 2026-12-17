@@ -415,7 +415,7 @@ The rule texts are still open. The public entry point list is still open.
 
 Nathan confirmed each rejected-choice reason in adr-0001, adr-0002, adr-0003, and adr-0004 on 2026-12-17. He approved the date line in each of those four records.
 
-Nathan approved the no_local_run record on 2026-12-17. The measured need is 0 matching lines. The command was `grep -cE` on the accumulator README. He confirmed the command `mvn -B verify # local run` on 2026-12-17.
+Nathan approved the no_local_run record on 2026-12-17. The local run he chose is in the section "2026-12-17 local run" below.
 
 Nathan chose option 3 on 2026-12-17. The six public entry points are in `docs/spec/entry-points.md`. This choice closes the open entry point list named above. The rule texts stay DRAFT.
 
@@ -424,3 +424,7 @@ Nathan decided to ship H2 in terraform-parser.jar.
 Nathan decided to add a comment-only top comment to ParseState.java. This note does not change that file.
 
 Nathan rejected the H2 ship on 2026-12-17. The parser jar and H2 must stay independent. They have stayed independent for years. The H2 merge was reverted in both repos. eclipse-terra-arch reverted 71d269c. terraform-accumulator reverted 6d5bcb7. terraform-parser.jar is 1075879 bytes again. It has 0 org/h2 entries. The provider version quick fix still has no version list at plugin run time. This stays true until Nathan picks a design that keeps H2 separate.
+
+## 2026-12-17 local run
+
+Nathan chose option (a) on 2026-12-17 for `no_local_run` on terraform-accumulator. The README line is `./scripts/local-run.sh`. The section 9.6 command `grep -cE` on that README printed 1 on 2026-12-17. The heavy choice does not fire. No measured need is needed.
