@@ -428,3 +428,17 @@ Nathan rejected the H2 ship on 2026-12-17. The parser jar and H2 must stay indep
 ## 2026-12-17 local run
 
 Nathan chose option (a) on 2026-12-17 for `no_local_run` on terraform-accumulator. The README line is `./scripts/local-run.sh`. The section 9.6 command `grep -cE` on that README printed 1 on 2026-12-17. The heavy choice does not fire. No measured need is needed.
+
+## 2026-12-17 round 7
+
+Plugin 594069c. Accumulator 269f625. Fast score from docs/v2v/SKILL.md sections 5, 7, and 9. Details are in docs/v2v/measure-2026-12-17.md under "Round 7 re-measure".
+
+H2 option B. The parser jar stays free of H2 (1075879 bytes, 0 org/h2 entries). The feature ships OSGi bundle com.h2database 2.5.252. Provider versions come from the local `.terraform.lock.hcl` when that file names the provider. With no lock file, the provider marker still names no version.
+
+Local run option (a) holds. Both README files match `./scripts/local-run.sh`. The heavy-choice id `no_local_run` does not fire. No section 9.6 id fires for the H2 bundle or for ProviderStoreFile. The H2 store is counted as a hard-to-undo choice with no decision record, so SystemsDesign is 6.0.
+
+score.sh overall 7.3, tier C. Caps: subsystems.module_comment_partial, subsystems.hard_file, mutants.manual_run, tier.stale_commit, overall.low_cell. Weakest: Spec. Action: ask human.
+
+One line per cell: Tracey 9.6. Spec 7.0. Security 7.0. SubsystemsDesign 7.9. Properties 7.0. SystemsDesign 6.0. Coverage 6.5. Mutants 6.9. DeliveryPipeline 6.0. Fuzz 7.0.
+
+Mutants: 6.9. Log line `ratio: 4114/6352 (0.6477)`. Accumulator 5409 mutants (KILLED 3324, SURVIVED 843, NO_COVERAGE 1206, TIMED_OUT 35, RUN_ERROR 1). Assist-test 943 mutants (KILLED 790, SURVIVED 122, NO_COVERAGE 10, TIMED_OUT 21). Both modules finished at 2026-12-17 14:11 CT, accumulator 269f625 and eclipse-terra-arch 594069c. mutants.one_module does not apply. mutants.manual_run applies and does not cut 6.9. mutants.partial_run does not apply. 7.0 needs 66 more kills (4180 of 6352).
