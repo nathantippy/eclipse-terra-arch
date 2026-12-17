@@ -19,7 +19,7 @@ Build, test, and start the standalone product (Linux x86_64, JDK 21, Maven 3.9):
 
     ./scripts/local-run.sh
 
-Build and test only: `./scripts/local-run.sh --build-only`.
+Build and test only: `./scripts/local-run.sh --build-only` runs `tools/ui-test-xvfb.sh` (`mvn -B verify` under Xvfb). It then downloads the headless test jars and runs each `tools/*/run-unit-tests.sh`.
 
 ## Design and quality documents
 
