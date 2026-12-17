@@ -24,19 +24,11 @@ import org.eclipse.ui.internal.genericeditor.GenericEditorPlugin;
 import org.eclipse.ui.texteditor.IDocumentProvider;
 import org.eclipse.ui.texteditor.ITextEditor;
 
-import com.javanut.pronghorn.util.AppendableBuilderReader;
-
-import com.javanut.terraform.parse.ParseBuffer;
-import com.javanut.terraform.structure.GatherProposals;
-import com.javanut.terraform.structure.GatheredFieldType;
 import com.javanut.terraform.structure.IndexNodeDefinition;
 import com.javanut.terraform.structure.IndexNodeUsage;
-import com.javanut.terraform.structure.RecordVisitor;
-import com.javanut.terraform.structure.StructureDataFile;
-import com.javanut.terraform.structure.walker.GatherInBoundProposals;
-import com.javanut.terraform.structure.walker.GatherSelection;
 
 import net.terraarch.TerraArchActivator;
+import net.terraarch.menu.JumpToDefLookup.Hit;
 import net.terraarch.index.IndexModuleFile;
 import net.terraarch.outline.OutlineNode;
 import net.terraarch.outline.TerraArchOutlineView;
@@ -46,177 +38,40 @@ public class JumpToDef extends AbstractHandler {
 	
 	public static final ILog logger = Platform.getLog(JumpToDef.class);
 	
-	public final class GatherSelectedItem extends GatherSelection {
-		@Override
-		public boolean foundInDocument(GatherProposals<?> that, int endPos,
-				AppendableBuilderReader value, int preBytes, GatheredFieldType type) {
-			super.foundInDocument(that, endPos, value, preBytes, type);
-			return true;
-		}
-
-		@Override
-		public boolean foundInDocument(GatherProposals<?> that, int typeEndPos,
-				AppendableBuilderReader typeValue, int endPos, AppendableBuilderReader value,
-				int preBytes, GatheredFieldType type) {
-			super.foundInDocument(that, typeEndPos, typeValue, endPos, value, preBytes, type);
-			return true;
-		}
-	}
-
-	private final static ParseBuffer parseBuffer = new ParseBuffer();
-	
 	public JumpToDef() {
 		this.setBaseEnabled(true);
 	}
-	
+
 	@Override
 	// r[impl menu.jump-to-def]
 	public Object execute(ExecutionEvent event) throws ExecutionException {
-		
-		
-		  ISelection selection = HandlerUtil.getCurrentSelection(event);		
-		  if (null!=selection && !selection.isEmpty() && (selection instanceof ITextSelection)) {
-		
-		
-		    	IDocumentProvider provider = ((ITextEditor)HandlerUtil.getActiveEditor(event)).getDocumentProvider();
-		    	IDocument document = provider.getDocument(HandlerUtil.getActiveEditorInput(event));
-		    	IndexModuleFile extractModuleFileService = IndexModuleFile.extractModuleFileService(document);
-    			
-		    	if (null!=extractModuleFileService) {
-									final GatherSelection visitor = new GatherSelectedItem();
-					
-		    		final boolean colectDefintions = true; //we only go to def if this is a usage
-		    		int cursorPosition = ((ITextSelection)selection).getOffset();
-					byte[] bodyBytes = document.get().getBytes();
-										
-					//      allow for sloppy selection, if the cursor is too far left move it right
-					if (isFirstPart(bodyBytes, cursorPosition)) {
-						cursorPosition  = moveToSecondPart(bodyBytes, cursorPosition);
-					}	
-					
-					
-					GatherInBoundProposals<GatherSelection> gp = new GatherInBoundProposals<GatherSelection>(
-		    				                                            extractModuleFileService.module,
-																		cursorPosition, 
-																		visitor, 
-																		colectDefintions, TerraArchActivator.getDefault().sdmm);
-		    		
-		    		//scanning the document for exactly what element we are looking at now.
-					if (parseBuffer.tokenizeDocument(bodyBytes, gp)) {
-												
-						final GatheredFieldType type = visitor.getType();
-						//StructureDataFile sdr = visitor.getSDR();
-						if (null!=type) {
-						
-							RecordVisitor<StructureDataFile> selectPos = new RecordVisitor<StructureDataFile>() {
-								@Override
-								public boolean accept(StructureDataFile sdr) {
-									IndexNodeDefinition def;
-									if (null==type.blockType || !type.blockType.isCatigorized) {
-										def = sdr.lookupDef(type.blockType, visitor.getNameValue().getBytes());
-									} else {										
-										def = sdr.lookupDef(type.blockType, visitor.getTypeValue().getBytes(), visitor.getNameValue().getBytes());
-									}
-									if (def!=null) {
-										//System.out.println("attempt jump");
-										IFile iFile = TerraArchActivator.getIFile(sdr);
-										try {
-											JumpToDef.selectPositionInEditor(null,
-													HandlerUtil.getActiveWorkbenchWindowChecked(event).getActivePage(), 
-													iFile, 
-													def.blockPositionEnd()-def.blockPositionStart(), 
-													def.blockPositionStart(),
-													true);
-										} catch (ExecutionException e) {
-											//logger.error("",e);
-											e.printStackTrace();
-										}
-										return false; //stop looking since we found it.
-									} else {
-										//System.out.println("no def found ");
-									}
-									return true; //keep looking in the next file for the
-								}
-							};
-							
-							try {
-								
-								extractModuleFileService.module.visitRecords(selectPos);
-								
-							} catch (Exception e) {
-								e.printStackTrace();
-							}
-							
-							
-						} else {
-							//System.out.println("unable to find the type");
-						}
-					} else {
-						//System.out.println("error unable to scan file");
-					}
-		    	} else {
-		    		//System.out.println("unable to find index module.");
-		    	}
-		    
-		  }
-		return null;
-	}
+		ISelection selection = HandlerUtil.getCurrentSelection(event);
+		if (null != selection && !selection.isEmpty() && (selection instanceof ITextSelection)) {
+			IDocumentProvider provider = ((ITextEditor) HandlerUtil.getActiveEditor(event)).getDocumentProvider();
+			IDocument document = provider.getDocument(HandlerUtil.getActiveEditorInput(event));
+			IndexModuleFile extractModuleFileService = IndexModuleFile.extractModuleFileService(document);
 
-
-   //if there is no dot to left or if its data. then we are on the first part.
-	private boolean isFirstPart(byte[] bodyBytes, int cursorPosition) {
-		
-		if (cursorPosition >= bodyBytes.length) { //this happens at times
-			return false;//cusor is out of bounds so this is not the first part.
-		}
-		
-		
-		int p = cursorPosition;
-		while (p>=0 && isValidIdentityChar(bodyBytes[p]) ) {
-			p--;
-		}
-		if (p>=0 && '.'==bodyBytes[p]) {
-			//check for data
-			if (p>=4) {
-				if (bodyBytes[p-4]=='d' && bodyBytes[p-3]=='a' && bodyBytes[p-2]=='t' &&bodyBytes[p-1]=='a') {
-					if (p==4) {					
-						return true;
-					} else {
-						if (isValidIdentityChar(bodyBytes[p-5])) { //if idenity just ends in data
-							return false;
-						} else {
-							return true;
-						}						
+			if (null != extractModuleFileService) {
+				int cursorPosition = ((ITextSelection) selection).getOffset();
+				byte[] bodyBytes = document.get().getBytes();
+				Hit hit = JumpToDefLookup.lookup(extractModuleFileService.module, bodyBytes, cursorPosition);
+				if (null != hit) {
+					IFile iFile = TerraArchActivator.getIFile(hit.sdr);
+					try {
+						JumpToDef.selectPositionInEditor(null,
+								HandlerUtil.getActiveWorkbenchWindowChecked(event).getActivePage(),
+								iFile,
+								hit.length,
+								hit.start,
+								true);
+					} catch (ExecutionException e) {
+						//logger.error("",e);
+						e.printStackTrace();
 					}
-					
-				} else {
-					return false; //not first because we have dot but no data
-				}				
-			} else {
-				return false; //not first because we have no room.				
+				}
 			}
-		} else {
-			//not data and no dot
-			return true;			
 		}
-		
-	}
-
-	private boolean isValidIdentityChar(int c) {
-		return (c>='a' && c<='z') || (c>='A' && c<='Z')  || (c>='0' && c<='9') || (c=='_');
-	}
-
-	private int moveToSecondPart(byte[] bodyBytes, int cursorPosition) {
-		
-		int j = cursorPosition;
-		while (j<bodyBytes.length && isValidIdentityChar(bodyBytes[j])) {
-			j++;
-		}
-		
-		if (j<bodyBytes.length-1 && '.'==bodyBytes[j]) {
-			return j+1;
-		}
-		return cursorPosition;
+		return null;
 	}
 
 	public static boolean visitFileEditor(IWorkbenchPage page, IFile file, Consumer<ITextEditor> consumer)
