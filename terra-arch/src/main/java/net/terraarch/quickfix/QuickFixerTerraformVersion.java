@@ -83,16 +83,14 @@ public class QuickFixerTerraformVersion implements IMarkerResolutionGenerator  {
 	@Override
 	public IMarkerResolution[] getResolutions(IMarker arg0) {
 
-		return new IMarkerResolution[] {	
-				new TerraformVersion("~> 1.0.0"),
-				new TerraformVersion("~> 0.15.0"), //NOTE: update once 16 is started
-				new TerraformVersion("~> 0.14.0"),
-				//NOTE: remove these older versions in 2022
-				new TerraformVersion("~> 0.13.0"),
-                new TerraformVersion("~> 0.12.0") //oldest version we will support with fixes
-				                		
-		
-		};
+		String[] versions = ProviderVersionChoice.terraformVersions();
+		IMarkerResolution[] resolutions = new IMarkerResolution[versions.length];
+		int i = 0;
+		while (i < versions.length) {
+			resolutions[i] = new TerraformVersion(versions[i]);
+			i++;
+		}
+		return resolutions;
 	}
 
 }

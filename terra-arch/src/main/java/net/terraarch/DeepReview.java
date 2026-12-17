@@ -23,6 +23,7 @@ import com.javanut.terraform.structure.SDRPosition;
 import com.javanut.terraform.structure.StructureDataModule;
 
 import net.terraarch.index.DynamicMarkerSet;
+import net.terraarch.quickfix.ProviderVersionChoice;
 import net.terraarch.quickfix.QuickFixerProviderVersion;
 import net.terraarch.quickfix.QuickFixerTerraformVersion;
 
@@ -263,8 +264,9 @@ public class DeepReview {
 			
 				IFile terraformFile = TerraArchActivator.getIFile(TerraArchActivator.terraformTargetFile);
 				if (null!=terraformFile) {
+					String[] terraformVersions = ProviderVersionChoice.terraformVersions();
 					DynamicMarkerSet.newMarker(terraformFile,
-						                    "Version constraint missing: add required_version to the terraform block (OpenTofu or Terraform)", 
+						                    ProviderVersionChoice.terraformMarker(terraformVersions[0]),
 											0, 1, 0, markerRev,
 											true, IMarker.SEVERITY_WARNING, // best practice, not an error: OpenTofu and Terraform accept the file
 											new QuickFixerTerraformVersion());
@@ -283,11 +285,11 @@ public class DeepReview {
 						if (null!=c.sdr) { 
 							IFile iFile = TerraArchActivator.getIFile(c.sdr);
 							if (null!=iFile) {
-								String message = "Provider version constraint missing for '"+k+"': add a version to required_providers";
+								QuickFixerProviderVersion fixer = new QuickFixerProviderVersion(module, k);
 								// best practice, not an error: OpenTofu and Terraform accept the file
-								DynamicMarkerSet.newMarker(iFile, message, 
-									0, 1, 0, markerRev, true, IMarker.SEVERITY_WARNING, 
-									new QuickFixerProviderVersion(module, k));
+								DynamicMarkerSet.newMarker(iFile, fixer.markerMessage(),
+									0, 1, 0, markerRev, true, IMarker.SEVERITY_WARNING,
+									fixer);
 							}
 						}
 					//});

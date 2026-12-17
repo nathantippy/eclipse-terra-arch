@@ -14,6 +14,8 @@ fi
 trap 'if [ -n "$OWN_OUT" ]; then rm -rf -- "$OWN_OUT"; fi' EXIT
 timeout 120 javac -d "$OUT" -cp "$CP" \
   "$HERE/terra-arch/src/main/java/net/terraarch/quickfix/VersionQuickFixEdit.java" \
+  "$HERE/terra-arch/src/main/java/net/terraarch/quickfix/ProviderVersionChoice.java" \
   "$HERE"/tools/quickfix-test/unit/*.java
 timeout 60 java -cp "$OUT:$CP" org.junit.runner.JUnitCore \
-  net.terraarch.quickfix.VersionQuickFixEditTest
+  net.terraarch.quickfix.VersionQuickFixEditTest \
+  net.terraarch.quickfix.ProviderVersionChoiceTest
