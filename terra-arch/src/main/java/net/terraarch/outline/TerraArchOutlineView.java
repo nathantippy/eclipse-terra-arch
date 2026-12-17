@@ -404,10 +404,11 @@ public class TerraArchOutlineView extends Page implements IContentOutlinePage, I
     
 	public static boolean selectPositionInEditor(OutlineNode node, IWorkbenchPage page) {
 				
-		IFile optionalIFile = node.optionalIFile;		
-		final int itemLen = node.itemLength();				
-		final int startOfItem = node.itemStart();
-		final boolean enable = node.editorOffsetPosition>=0;
+		IFile optionalIFile = node.optionalIFile;
+		final OutlineRows.Span span = node.selectionSpan();
+		final int itemLen = span.length;
+		final int startOfItem = span.start;
+		final boolean enable = span.enabled;
 		
 		return JumpToDef.selectPositionInEditor(node, page, optionalIFile, itemLen, startOfItem, enable);
 	}

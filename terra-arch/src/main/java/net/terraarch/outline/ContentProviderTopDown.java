@@ -1,17 +1,12 @@
 package net.terraarch.outline;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.Consumer;
 
 import org.eclipse.jface.viewers.ITreeContentProvider;
 
 import com.javanut.pronghorn.util.Appendables;
-import com.javanut.terraform.structure.IndexNodeDefinition;
 import com.javanut.terraform.structure.IndexNodeUsage;
-import com.javanut.terraform.structure.RecordVisitor;
 import com.javanut.terraform.structure.StructureDataModule;
 
 public class ContentProviderTopDown implements ITreeContentProvider  {
@@ -28,19 +23,12 @@ public class ContentProviderTopDown implements ITreeContentProvider  {
 	@Override
 	public Object[] getElements(Object ignore) {
 
-		final List<OutlineNode> results = new ArrayList<OutlineNode>();
-		
-		sdm.visitRecords(sdr-> {			
-			sdr.visitNodeDefs(def-> {
-				results.add(new OutlineNode(null, def));
-				return true;
-			});
-			
-			return true;
-		});
-		 		
- 		Collections.sort(results);
- 		return results.toArray(new OutlineNode[results.size()]);
+		final List<OutlineRows.Row> rows = OutlineRows.topLevel(sdm);
+		final OutlineNode[] results = new OutlineNode[rows.size()];
+		for (int i = 0; i < rows.size(); i++) {
+			results[i] = new OutlineNode(null, rows.get(i).node);
+		}
+ 		return results;
 	}
 	
 	@Override
@@ -53,11 +41,7 @@ public class ContentProviderTopDown implements ITreeContentProvider  {
 	public boolean hasChildren(Object node) {
 		if (node instanceof OutlineNode) {
 			OutlineNode outlineNode = (OutlineNode)node;
-			if (outlineNode.isLooped) {
-				return false;
-			}
-			return StructureDataModule.hasUsagesInsideDefinition(sdm, 
-					   outlineNode.type, outlineNode.category, outlineNode.name);
+			return OutlineRows.hasChildren(sdm, rowOf(outlineNode));
 		} else {
 			throw new UnsupportedOperationException("unsupported class: "+node.getClass());
 		}
@@ -66,30 +50,23 @@ public class ContentProviderTopDown implements ITreeContentProvider  {
 	@Override
 	public Object[] getChildren(Object node) {
 		//System.out.println("call to has children: "+obj);
-		List<OutlineNode> results = new ArrayList<OutlineNode>();
-		
 		//NOTE: this apears to be the logic for the reverse tree..
 		if (node instanceof OutlineNode) {
-			buildChildrenList(sdm, (OutlineNode)node, results);
+			OutlineNode parentOutlineNode = (OutlineNode)node;
+			List<OutlineRows.Row> rows = OutlineRows.children(sdm, rowOf(parentOutlineNode));
+			OutlineNode[] results = new OutlineNode[rows.size()];
+			for (int i = 0; i < rows.size(); i++) {
+				results[i] = new OutlineNode(parentOutlineNode, rows.get(i).node);
+			}
+			return results;
 		} else {
 			throw new UnsupportedOperationException(" unsupported class: "+node.getClass() );
 		}
-		Collections.sort(results); ///we would like the tree to show the fields in the order in which they appear
-		return results.toArray(new OutlineNode[results.size()]);
 	}
 
-	private static void buildChildrenList(StructureDataModule sdm, OutlineNode parentOutlineNode, List<OutlineNode> results) {
-		if (!parentOutlineNode.isLooped) {
-						
-			RecordVisitor<IndexNodeUsage> recordVisitor = (indexNodeUsage) -> {
-				results.add( new OutlineNode(parentOutlineNode, indexNodeUsage) );
-				return true;
-			};
-			StructureDataModule.visitUsagesInsideDefinition(sdm, parentOutlineNode.type, 
-					                 parentOutlineNode.category, parentOutlineNode.name, 
-					                 recordVisitor
-					);
-		}
+	private static OutlineRows.Row rowOf(OutlineNode outlineNode) {
+		return OutlineRows.forNode(outlineNode.type, outlineNode.category, outlineNode.name,
+				outlineNode.editorOffsetPosition, outlineNode.isLooped, outlineNode.loopLength, outlineNode.node);
 	}
 
 	public static StringBuilder buildIndexOfCount(StructureDataModule sdm, final IndexNodeUsage indexNodeUsage) {

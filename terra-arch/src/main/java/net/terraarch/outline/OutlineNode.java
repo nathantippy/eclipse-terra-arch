@@ -26,8 +26,6 @@ public class OutlineNode implements Comparable<OutlineNode> {
 	
 	public final IFile optionalIFile;
 	public final int editorOffsetPosition;
-	
-	private final int itemLen;
 		
 	public OutlineNode(OutlineNode parent, IndexNode node) {
 		super();
@@ -35,25 +33,6 @@ public class OutlineNode implements Comparable<OutlineNode> {
 		//This is null when used as top of the menu
 		this.parent = parent;  //part of equals
 		
-		
-		boolean foundLoop = false;
-		OutlineNode temp = parent;
-		int depth = 0;
-		while (null!=temp && !foundLoop) {
-			depth++;
-			if (temp.type == node.type()) {
-				if (Arrays.equals(temp.name, node.name())) {
-					if (temp.type.isCatigorized) {
-						foundLoop = Arrays.equals(temp.category, node.category());
-					} else {
-						foundLoop = true;
-					}
-				}
-			}
-			temp = temp.parent;
-		}
-		this.isLooped = foundLoop;
-		this.loopLength = depth;		
 		
 		this.node = node;
 		
@@ -63,20 +42,47 @@ public class OutlineNode implements Comparable<OutlineNode> {
 		
 		this.editorOffsetPosition = node.editorOffsetPosition; //part of equals for same child inside def
 
-		this.optionalIFile = TerraArchActivator.getIFile(node.sdr()); 
-						
-		this.itemLen = (node instanceof IndexNodeDefinition ? 0 :
-					      ( type.categoryLength + (type.isCatigorized ? category.length+1 : 0))
-				        ) + name.length;
-		
+		OutlineRows.LoopMark mark = OutlineRows.loopMark(chainOf(parent), this.type, this.name, this.category);
+		this.isLooped = mark.isLooped;
+		this.loopLength = mark.loopLength;
+
+		this.optionalIFile = TerraArchActivator.getIFile(node.sdr());
+	}
+
+	private static OutlineRows.Chain chainOf(final OutlineNode node) {
+		if (null == node) {
+			return null;
+		}
+		return new OutlineRows.Chain() {
+			@Override
+			public BlockType type() {
+				return node.type;
+			}
+			@Override
+			public byte[] name() {
+				return node.name;
+			}
+			@Override
+			public byte[] category() {
+				return node.category;
+			}
+			@Override
+			public OutlineRows.Chain parent() {
+				return chainOf(node.parent);
+			}
+		};
 	}
 
 	public int itemLength() {
-		return itemLen;
+		return selectionSpan().length;
 	}
 
 	public int itemStart() {
-		return editorOffsetPosition-itemLen;
+		return selectionSpan().start;
+	}
+
+	public OutlineRows.Span selectionSpan() {
+		return OutlineRows.selectionSpan(node instanceof IndexNodeDefinition, type, category, name, editorOffsetPosition);
 	}
 	
 
@@ -125,12 +131,7 @@ public class OutlineNode implements Comparable<OutlineNode> {
 
 	@Override
 	public int compareTo(OutlineNode that) {
-		
-		if (null == this.node.getParentDef()) {
-			return this.node.toString().compareTo(that.node.toString());
-		} else {
-			return Integer.compare(this.node.editorOffsetPosition, that.node.editorOffsetPosition);
-		}
+		return OutlineRows.compare(this.node, that.node);
 	}
 	
 
