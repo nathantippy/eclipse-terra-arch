@@ -1,14 +1,20 @@
 /*
  * Holds the edit that writes a required provider version into the marked file.
- * The generator looks up known versions, but that lookup is turned off, so it returns no fixes today.
+ * The version comes from .terraform.lock.hcl when that file names the provider.
+ * If no lock file names it, the generator uses StorageCache.visitVersions.
  */
 package net.terraarch.quickfix;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.eclipse.core.resources.IContainer;
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IMarker;
+import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IWorkspaceRoot;
 import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.core.runtime.ILog;
@@ -34,7 +40,8 @@ public class QuickFixerProviderVersion implements IMarkerResolutionGenerator {
 
 	private final String provider;
 	private final StructureDataModule module;
-	private final String namedVersion;
+	private String namedVersion;
+	private List<String> offered = new ArrayList<String>();
 	
 	
 	public static class ProviderVersion implements IMarkerResolution {
@@ -103,21 +110,150 @@ public class QuickFixerProviderVersion implements IMarkerResolutionGenerator {
 	public QuickFixerProviderVersion(StructureDataModule module, String provider) {
 		this.provider = provider;
 		this.module = module;
-		this.namedVersion = readNamedVersion(provider);
+		remember(readOffer(null));
+	}
+
+	private void remember(Offer offer) {
+		this.namedVersion = offer.named;
+		this.offered = offer.versions;
 	}
 
 	/**
-	 * Reads the versions StorageCache already stores.
-	 * The marker and the resolution both use this one value.
+	 * Reads .terraform.lock.hcl in the module folder.
+	 * It also reads the project root lock file when that folder is different, or when the module file is missing.
+	 * When a lock file names the provider, those versions are the choices.
+	 * When none do, StorageCache.visitVersions is the old fallback.
 	 */
-	static String readNamedVersion(String providerName) {
-		List<String> known = new ArrayList<String>();
-		TerraArchActivator plugin = TerraArchActivator.getDefault();
-		StorageCache storageCache = plugin == null ? null : plugin.storageCache();
-		if (storageCache != null) {
-			storageCache.visitVersions(providerName, known::add);
+	// r[impl quickfix.versions]
+	private Offer readOffer(IMarker marker) {
+		File moduleFolder = module == null ? null : module.moduleFolder;
+		File projectRoot = projectRoot(marker, moduleFolder);
+		String moduleText = readLock(moduleFolder);
+		String projectText = null;
+		if (projectRoot != null && (moduleText == null || !sameFile(moduleFolder, projectRoot))) {
+			projectText = readLock(projectRoot);
 		}
-		return ProviderVersionChoice.pick(known);
+		LockFileVersions.Selection sel = LockFileVersions.select(moduleText, projectText, provider);
+		if (sel.versions.isEmpty()) {
+			return cacheOffer();
+		}
+		String named = ProviderVersionChoice.namedLockVersion(sel.moduleVersion, sel.versions);
+		List<String> order = ProviderVersionChoice.resolutionVersions(named, sel.versions);
+		storeLockVersions(order);
+		return new Offer(named, order);
+	}
+
+	/**
+	 * The old path. visitVersions adds nothing when H2 is missing.
+	 * The marker then keeps the sentence that names no version.
+	 */
+	private Offer cacheOffer() {
+		List<String> known = new ArrayList<String>();
+		StorageCache storageCache = cache();
+		if (storageCache != null) {
+			try {
+				storageCache.visitVersions(provider, known::add);
+			} catch (Throwable t) {
+				// A missing driver or a closed database must not block the marker.
+			}
+		}
+		String named = ProviderVersionChoice.pick(known);
+		List<String> one = new ArrayList<String>();
+		if (named != null) {
+			one.add(named);
+		}
+		return new Offer(named, one);
+	}
+
+	private void storeLockVersions(List<String> versions) {
+		if (versions == null || versions.isEmpty()) {
+			return;
+		}
+		StorageCache storageCache = cache();
+		if (storageCache == null) {
+			return;
+		}
+		try {
+			long hash = storageCache.loadProviderVersionsHash(provider);
+			storageCache.storeVersions(provider, hash, versions.toArray(new String[0]));
+		} catch (Throwable t) {
+			// storeVersions returns at once when H2 is missing. Other errors stay here.
+		}
+	}
+
+	private static StorageCache cache() {
+		try {
+			TerraArchActivator plugin = TerraArchActivator.getDefault();
+			if (plugin == null) {
+				return null;
+			}
+			return plugin.storageCache();
+		} catch (Throwable t) {
+			return null;
+		}
+	}
+
+	private static String readLock(File folder) {
+		if (folder == null) {
+			return null;
+		}
+		File file = new File(folder, ".terraform.lock.hcl");
+		if (!file.isFile()) {
+			return null;
+		}
+		try {
+			return Files.readString(file.toPath());
+		} catch (IOException e) {
+			return null;
+		}
+	}
+
+	private static boolean sameFile(File left, File right) {
+		if (left == null || right == null) {
+			return false;
+		}
+		try {
+			return left.getCanonicalFile().equals(right.getCanonicalFile());
+		} catch (IOException e) {
+			return left.getAbsoluteFile().equals(right.getAbsoluteFile());
+		}
+	}
+
+	private static File projectRoot(IMarker marker, File moduleFolder) {
+		try {
+			if (marker != null && marker.getResource() != null) {
+				IProject project = marker.getResource().getProject();
+				if (project != null && project.getLocation() != null) {
+					return project.getLocation().toFile();
+				}
+			}
+		} catch (Throwable t) {
+			// The workspace may be closed.
+		}
+		try {
+			if (moduleFolder == null) {
+				return null;
+			}
+			IWorkspaceRoot root = ResourcesPlugin.getWorkspace().getRoot();
+			IPath path = new org.eclipse.core.runtime.Path(moduleFolder.getAbsolutePath());
+			IContainer container = root.getContainerForLocation(path);
+			if (container == null || container.getProject() == null || container.getProject().getLocation() == null) {
+				return null;
+			}
+			return container.getProject().getLocation().toFile();
+		} catch (Throwable t) {
+			return null;
+		}
+	}
+
+	private static final class Offer {
+		final String named;
+		final List<String> versions;
+
+		Offer(String named, List<String> versions) {
+			this.named = named;
+			this.versions = versions;
+		}
 	}
 
 	public String markerMessage() {
@@ -129,7 +265,8 @@ public class QuickFixerProviderVersion implements IMarkerResolutionGenerator {
 	
 	@Override
 	public IMarkerResolution[] getResolutions(IMarker arg0) {
-		
+		remember(readOffer(arg0));
+
 		boolean is12 = false;		
 		
 		//only look for 12 if we have some constraints
@@ -145,10 +282,14 @@ public class QuickFixerProviderVersion implements IMarkerResolutionGenerator {
 		
 		boolean useNew = !is12;//if TF version >=13 but that is a moving target so we assume not 12
 
-		if (namedVersion == null) {
+		if (namedVersion == null || offered.isEmpty()) {
 			return new IMarkerResolution[0];
 		}
-		return new IMarkerResolution[] { new ProviderVersion(provider, namedVersion, useNew) };
+		IMarkerResolution[] out = new IMarkerResolution[offered.size()];
+		for (int i = 0; i < offered.size(); i++) {
+			out[i] = new ProviderVersion(provider, offered.get(i), useNew);
+		}
+		return out;
 	}
 
 }

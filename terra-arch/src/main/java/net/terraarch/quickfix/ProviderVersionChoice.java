@@ -5,6 +5,7 @@
  */
 package net.terraarch.quickfix;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public final class ProviderVersionChoice {
@@ -38,6 +39,107 @@ public final class ProviderVersionChoice {
 	/** The constraint text the provider edit writes. */
 	public static String constraint(String version) {
 		return "~> " + version;
+	}
+
+	/**
+	 * The version the marker names.
+	 * The module lock wins. If that file has no version, the newest found version wins.
+	 */
+	// r[impl quickfix.versions]
+	public static String namedLockVersion(String moduleVersion, List<String> found) {
+		if (moduleVersion != null) {
+			String trimmed = moduleVersion.trim();
+			if (trimmed.length() > 0) {
+				return trimmed;
+			}
+		}
+		return newest(found);
+	}
+
+	/** The newest version in the list. Blank values are skipped. */
+	public static String newest(List<String> versions) {
+		if (versions == null) {
+			return null;
+		}
+		String best = null;
+		for (String value : versions) {
+			if (value == null) {
+				continue;
+			}
+			String trimmed = value.trim();
+			if (trimmed.length() == 0) {
+				continue;
+			}
+			if (best == null || compareVersions(trimmed, best) > 0) {
+				best = trimmed;
+			}
+		}
+		return best;
+	}
+
+	/**
+	 * Each found version, once.
+	 * The named version is first.
+	 */
+	// r[impl quickfix.versions]
+	public static List<String> resolutionVersions(String named, List<String> found) {
+		List<String> out = new ArrayList<String>();
+		if (named != null) {
+			String trimmed = named.trim();
+			if (trimmed.length() > 0) {
+				out.add(trimmed);
+			}
+		}
+		if (found != null) {
+			for (String value : found) {
+				if (value == null) {
+					continue;
+				}
+				String trimmed = value.trim();
+				if (trimmed.length() == 0 || out.contains(trimmed)) {
+					continue;
+				}
+				out.add(trimmed);
+			}
+		}
+		return out;
+	}
+
+	static int compareVersions(String left, String right) {
+		String[] a = left.split("\\.", -1);
+		String[] b = right.split("\\.", -1);
+		int n = a.length > b.length ? a.length : b.length;
+		for (int i = 0; i < n; i++) {
+			String ap = i < a.length ? a[i] : "0";
+			String bp = i < b.length ? b[i] : "0";
+			int an = leadingInt(ap);
+			int bn = leadingInt(bp);
+			if (an != bn) {
+				return an - bn;
+			}
+			int text = ap.compareTo(bp);
+			if (text != 0) {
+				return text;
+			}
+		}
+		return 0;
+	}
+
+	private static int leadingInt(String part) {
+		int n = 0;
+		int i = 0;
+		while (i < part.length()) {
+			char c = part.charAt(i);
+			if (c < '0' || c > '9') {
+				break;
+			}
+			n = n * 10 + (c - '0');
+			i++;
+			if (n > 100000000) {
+				break;
+			}
+		}
+		return n;
 	}
 
 	// r[impl quickfix.versions]
