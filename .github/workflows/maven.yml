@@ -35,6 +35,8 @@ jobs:
         java-version: '21'
         distribution: 'temurin'
         cache: maven
+    - name: Run accumulator property tests
+      run: mvn -B -f terraform-accumulator/accumulator/pom.xml test -Dtest='*Properties*Test'
     - name: Build with Maven
       # Retry downloads: run 46061532532 failed on one Maven Central read of the Tycho pom.
       run: mvn -B package --file pom.xml -Daether.connector.http.retryHandler.count=5
