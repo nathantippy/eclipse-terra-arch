@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <artifactId>net.TerraArch.editor.tests</artifactId>
+    <packaging>eclipse-test-plugin</packaging>
+    <parent>
+        <artifactId>terra-architect</artifactId>
+        <groupId>net.terraarch</groupId>
+        <version>1.2.0</version>
+    </parent>
+
+    <dependencies>
+        <dependency>
+            <groupId>net.terraarch</groupId>
+            <artifactId>net.TerraArch.editor</artifactId>
+            <version>1.2.0</version>
+            <type>eclipse-plugin</type>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.eclipse.tycho</groupId>
+                <artifactId>tycho-surefire-plugin</artifactId>
+                <version>${tycho.version}</version>
+                <configuration>
+                    <useUIHarness>true</useUIHarness>
+                    <useUIThread>true</useUIThread>
+                    <application>org.eclipse.ui.ide.workbench</application>
+                    <providerHint>junit4</providerHint>
+                    <showEclipseLog>true</showEclipseLog>
+                    <appArgLine>-nosplash</appArgLine>
+                    <argLine>-Xmx1024m</argLine>
+                    <forkedProcessTimeoutInSeconds>300</forkedProcessTimeoutInSeconds>
+                    <dependencies>
+                        <dependency>
+                            <type>eclipse-plugin</type>
+                            <artifactId>org.eclipse.ui.ide.application</artifactId>
+                            <version>0.0.0</version>
+                        </dependency>
+                        <dependency>
+                            <type>eclipse-plugin</type>
+                            <artifactId>org.eclipse.equinox.event</artifactId>
+                            <version>0.0.0</version>
+                        </dependency>
+                        <dependency>
+                            <type>eclipse-plugin</type>
+                            <artifactId>org.eclipse.core.filesystem</artifactId>
+                            <version>0.0.0</version>
+                        </dependency>
+                    </dependencies>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

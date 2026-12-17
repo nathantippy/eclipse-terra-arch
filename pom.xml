@@ -251,6 +251,7 @@
 
     <modules>
         <module>terra-arch</module>  <!-- core plugin -->
+        <module>terra-arch-tests</module>  <!-- workbench tests, Surefire on verify -->
         <module>terra-arch-platform</module>
         <module>terra-arch-feature</module>
         <module>update-repo</module>   <!-- build the p2 repo -->
