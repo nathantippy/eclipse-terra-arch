@@ -15,4 +15,11 @@
          install-size="200000"
          version="1.2.0"/>
 
+   <plugin
+         id="com.h2database"
+         download-size="2631"
+         install-size="2631"
+         version="2.5.252"
+         unpack="false"/>
+
 </feature>

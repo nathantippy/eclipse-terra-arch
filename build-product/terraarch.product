@@ -39,6 +39,7 @@
       <plugin id="javax.inject"/>
       <plugin id="javax.xml"/>
       <plugin id="net.TerraArch.editor"/>
+      <plugin id="com.h2database" version="2.5.252"/>
       <plugin id="net.i2p.crypto.eddsa"/>
       <plugin id="org.apache.ant"/>
       <plugin id="org.apache.batik.constants"/>
