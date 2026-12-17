@@ -1,4 +1,4 @@
-Status: DRAFT for Nathan's review, 2026-12-17. Nathan approves or changes each choice and reason.
+Status: APPROVED by Nathan on 2026-12-17.
 
 # ADR 0003: Public interface is the parser types
 

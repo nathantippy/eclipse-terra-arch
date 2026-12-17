@@ -402,3 +402,11 @@ Sanity check on the arithmetic: the Tracey gain is `14 × (6.8 − 6.1) = 9.8` p
 10. For `editor.file-types`: accept a workbench test, or accept that this one rule cannot have a headless behavior test. Do not sign off a text-reading test, because it fires `tracey.text_verify` and gains nothing.
 11. Add a spec-status or Tracey step to `.github/workflows/maven.yml` as a required check. This lifts `tracey.not_required_check` and is worth 0.2 on Tracey at 18 of 18 (9.6 becomes allowed), but it changes what blocks a merge to `main`. Not edited in this round.
 12. The module rename defect: `RenameRequests.java:62-64` stores a null namespace, and `RenameFieldGatherParse.java:40-44` throws `NullPointerException` on it. `rename.references` and `rename.batch` say "each reference in the module folder", so a module reference is in scope for both rules. Nathan to decide the fix.
+
+## 2026-12-17
+
+Nathan overrode HANDOFF line 85 on 2026-12-17. The top comments from branch v2v-subsys (75 files here, 121 files in terraform-accumulator) are merged.
+
+Nathan accepted the B1 to B6 controls in threat model DRAFT 4 on 2026-12-17. He approved the design records in docs/design on 2026-12-17. He chose to fix the provider quick fix in code for r[quickfix.versions].
+
+The rule texts are still open. The public entry point list is still open.
