@@ -21,6 +21,14 @@ jobs:
 
     steps:
     - uses: actions/checkout@v5
+    # Default branch. No ref, so main matches main.
+    - name: Checkout terraform-accumulator
+      uses: actions/checkout@v5
+      with:
+        repository: nathantippy/terraform-accumulator
+        path: terraform-accumulator
+    - name: Spec status (every rule has an owner and a test)
+      run: bash tools/spec-status.sh "$GITHUB_WORKSPACE/terraform-accumulator"
     - name: Set up JDK 21
       uses: actions/setup-java@v5
       with:
