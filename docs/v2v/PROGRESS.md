@@ -422,3 +422,5 @@ Nathan chose option 3 on 2026-12-17. The six public entry points are in `docs/sp
 Nathan decided to ship H2 in terraform-parser.jar.
 
 Nathan decided to add a comment-only top comment to ParseState.java. This note does not change that file.
+
+Nathan rejected the H2 ship on 2026-12-17. The parser jar and H2 must stay independent. They have stayed independent for years. The H2 merge was reverted in both repos. eclipse-terra-arch reverted 71d269c. terraform-accumulator reverted 6d5bcb7. terraform-parser.jar is 1075879 bytes again. It has 0 org/h2 entries. The provider version quick fix still has no version list at plugin run time. This stays true until Nathan picks a design that keeps H2 separate.
