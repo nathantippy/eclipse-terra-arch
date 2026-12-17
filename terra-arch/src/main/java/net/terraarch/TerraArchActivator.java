@@ -95,6 +95,8 @@ public class TerraArchActivator extends AbstractUIPlugin implements BundleActiva
 			File baseFolder = TerraArchActivator.getDefault().getStateLocation().toFile();	   
 			dbFile = null==baseFolder ? null : new File(baseFolder, "providers.mv.db");
 			//logger.info("FYI: db location: "+dbFile);
+			// The parser script does not run on H2 2.5.252. Create the tables first.
+			ProviderStoreFile.prepare(dbFile);
 			sCache = StorageCache.instance(dbFile);
 		} catch (Exception ex) {
 		    logger.error("unable to load database: "+dbFile, ex);

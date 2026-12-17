@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <?pde version="3.8"?>
-<target name="Running Platform" sequenceNumber="6">
+<target name="Running Platform" sequenceNumber="7">
     <environment>
         <os>win32</os>
         <ws>win32</ws>
@@ -137,6 +137,19 @@
             <unit id="org.eclipse.ui.workbench.texteditor" version="0.0.0"/>
             <unit id="org.junit" version="0.0.0"/>
             <unit id="org.apache.xmlgraphics" version="2.11.0.v20250506-1400"/>
+        </location>
+        <!-- Orbit maven-osgi 4.37.0 (2025-09) publishes com.h2database 2.3.232 only.
+             H2 2.5.252 is not in that site. This location adds that exact jar.
+             The jar already has an OSGi manifest, so a missing manifest is an error. -->
+        <location missingManifest="error" type="Maven">
+            <dependencies>
+                <dependency>
+                    <groupId>com.h2database</groupId>
+                    <artifactId>h2</artifactId>
+                    <version>2.5.252</version>
+                    <type>jar</type>
+                </dependency>
+            </dependencies>
         </location>
     </locations>
 </target>
