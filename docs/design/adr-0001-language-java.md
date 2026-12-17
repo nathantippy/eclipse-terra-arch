@@ -22,9 +22,9 @@ The plugin and the parser library stay Java 21.
 
 ## Rejected choices
 
-Proposal: write the plugin in Kotlin. Proposed reason, Nathan to confirm: the Tycho compiler in `pom.xml` is set to Java 21, and this repo has no Kotlin build file.
+Proposal: write the plugin in Kotlin. Reason, confirmed by Nathan on 2026-12-17: the Tycho compiler in `pom.xml` is set to Java 21, and this repo has no Kotlin build file.
 
-Proposal: move the parser to Rust and call it from Java. Proposed reason, Nathan to confirm: the editor calls `ParseBuffer.tokenizeDocument` in the same Java process. The build has no second language runtime.
+Proposal: move the parser to Rust and call it from Java. Reason, confirmed by Nathan on 2026-12-17: the editor calls `ParseBuffer.tokenizeDocument` in the same Java process. The build has no second language runtime.
 
 ## Consequences
 
@@ -32,4 +32,4 @@ Eclipse loads this bundle on Java 21. The parser jar is Java bytecode on the bun
 
 ## Date
 
-2026-12-17 (draft).
+2026-12-17 (approved by Nathan on 2026-12-17).

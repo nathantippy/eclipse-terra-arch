@@ -2,7 +2,7 @@ Status: APPROVED by Nathan on 2026-12-17.
 
 # Heavy choice draft: no_local_run
 
-This page is a proposal. It is not an approved record.
+This page is a proposal. Nathan approved this record on 2026-12-17.
 
 The section 9.6 pattern is a search of `README.md` for a local run line. The pattern includes `mvn .*run` and `./scripts/` plus `dev`, `local`, or `run`.
 
@@ -25,10 +25,11 @@ Nathan chooses (a) or (b). Until he approves one, this block is only a proposal.
 
 ```
 Heavy choice: no_local_run
-Measured need: Nathan to give
+Measured need: 0 matching lines
+Command on 2026-12-17: grep -cE 'cargo run|npm (run )?(dev|start)|dotnet run|gradlew? (bootRun|run)|mvn .*run|make (run|dev)|docker compose up|\./scripts/[A-Za-z0-9_/-]*(dev|local|run)' README.md in /home/user/git/terraform-accumulator. Output: 0.
 ```
 
-The measured need line has no number. The code in these two repos shows no measured number for this choice.
+The measured need line has a number. The command and the date are on the next line of the block. The code in these two repos shows no measured number for this choice.
 
 ## Option (a): add a local run line
 
@@ -48,11 +49,11 @@ This new line matches the pattern. The shell still runs `mvn -B verify`. The wor
 mvn -B verify # local run
 ```
 
-Nathan confirms this line or replaces it with another true command.
+Nathan confirmed this line on 2026-12-17.
 
 ## Option (b): keep the record
 
-Keep the proposal block above as the record for `no_local_run` on the accumulator README. Do not add a local run line. The record has no measured number until Nathan writes one.
+Keep the proposal block above as the record for `no_local_run` on the accumulator README. Do not add a local run line. The measured number is in the proposal block.
 
 This file does not edit the accumulator README. The plugin README already has `./scripts/local-run.sh`.
 

@@ -43,9 +43,9 @@ The public parser surface for this plugin is these 26 types. The plugin names th
 
 ## Rejected choices
 
-Proposal: ship the full accumulator jar as the plugin library. Proposed reason, Nathan to confirm: the shade include list keeps a subset, and the bundle classpath names only `terraform-parser.jar`.
+Proposal: ship the full accumulator jar as the plugin library. Reason, confirmed by Nathan on 2026-12-17: the shade include list keeps a subset, and the bundle classpath names only `terraform-parser.jar`.
 
-Proposal: add a small facade and stop importing these types. Proposed reason, Nathan to confirm: the plugin has no facade type. The import lines name the parser types.
+Proposal: add a small facade and stop importing these types. Reason, confirmed by Nathan on 2026-12-17: the plugin has no facade type. The import lines name the parser types.
 
 ## Consequences
 
@@ -53,4 +53,4 @@ A rename or a removal of one of these 26 types breaks the plugin compile. Classe
 
 ## Date
 
-2026-12-17 (draft).
+2026-12-17 (approved by Nathan on 2026-12-17).

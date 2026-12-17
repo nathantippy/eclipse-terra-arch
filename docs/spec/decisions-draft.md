@@ -74,6 +74,8 @@ Options:
 
 RECOMMENDED: option 3. SKILL 9.2 asks for entry points a user or another plugin starts. Keys, content types, handlers, reconcilers, contexts, document setup, and product properties are wiring. They are not extra entry points.
 
+Nathan chose option 3 on 2026-12-17.
+
 The six, and the rule that names each:
 
 1. Terra Architect editor, `plugin.xml:57`, `r[editor.file-types]`.

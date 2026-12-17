@@ -410,3 +410,15 @@ Nathan overrode HANDOFF line 85 on 2026-12-17. The top comments from branch v2v-
 Nathan accepted the B1 to B6 controls in threat model DRAFT 4 on 2026-12-17. He approved the design records in docs/design on 2026-12-17. He chose to fix the provider quick fix in code for r[quickfix.versions].
 
 The rule texts are still open. The public entry point list is still open.
+
+## 2026-12-17 entry decisions
+
+Nathan confirmed each rejected-choice reason in adr-0001, adr-0002, adr-0003, and adr-0004 on 2026-12-17. He approved the date line in each of those four records.
+
+Nathan approved the no_local_run record on 2026-12-17. The measured need is 0 matching lines. The command was `grep -cE` on the accumulator README. He confirmed the command `mvn -B verify # local run` on 2026-12-17.
+
+Nathan chose option 3 on 2026-12-17. The six public entry points are in `docs/spec/entry-points.md`. This choice closes the open entry point list named above. The rule texts stay DRAFT.
+
+Nathan decided to ship H2 in terraform-parser.jar.
+
+Nathan decided to add a comment-only top comment to ParseState.java. This note does not change that file.
