@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Start a private Xvfb, then run the root Maven verify.
 # The workbench test needs a display. mvn package does not run that test.
+# MVN_ARGS is extra mvn flags, such as -Dmaven.repo.local=/path.
+# Maven also reads MAVEN_OPTS from the environment.
 set -u
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -79,7 +81,14 @@ export SWT_GTK3=1
 export NO_AT_BRIDGE=1
 
 echo "DISPLAY=${DISPLAY} Xvfb pid ${XVFB_PID}"
-if ! "$MVN" -B verify; then
+mvn_cmd=("$MVN" -B verify)
+if [ -n "${MVN_ARGS:-}" ]; then
+	set -f
+	# shellcheck disable=SC2086
+	mvn_cmd+=($MVN_ARGS)
+	set +f
+fi
+if ! "${mvn_cmd[@]}"; then
 	echo "Next action: read terra-arch-tests/target/surefire-reports and terra-arch-tests/target/work/data/.metadata/.log."
 	exit 1
 fi
