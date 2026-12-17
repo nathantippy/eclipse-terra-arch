@@ -1,3 +1,7 @@
+/*
+ * Initializes providers.mv.db for StorageCache.
+ * H2 2.5.252 rejects the embedded PostgreSQL-mode creation script.
+ */
 package net.terraarch;
 
 import java.io.File;
