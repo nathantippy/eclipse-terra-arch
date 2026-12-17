@@ -1,3 +1,7 @@
+/*
+ * Reads local hardware addresses and returns them as one byte array.
+ * The plug-in uses that array to build a stable machine id.
+ */
 package net.terraarch.util;
 
 import java.net.NetworkInterface;

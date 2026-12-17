@@ -1,3 +1,7 @@
+/*
+ * When a Terraform editor opens, this listener watches the caret.
+ * It tells the outline which file and offset are active so the outline can follow the caret.
+ */
 package net.terraarch;
 
 import org.eclipse.core.resources.IFile;

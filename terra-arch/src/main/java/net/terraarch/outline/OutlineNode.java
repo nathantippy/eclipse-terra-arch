@@ -1,3 +1,7 @@
+/*
+ * One row in the outline tree.
+ * It keeps the label, the icon key, and the editor span so a click can jump to that text.
+ */
 package net.terraarch.outline;
 
 import java.util.Arrays;

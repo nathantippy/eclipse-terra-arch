@@ -1,3 +1,7 @@
+/*
+ * The input page where the user types the new name for one field.
+ * The single rename reads that text when it builds the change.
+ */
 package net.terraarch.refactor.rename;
 
 

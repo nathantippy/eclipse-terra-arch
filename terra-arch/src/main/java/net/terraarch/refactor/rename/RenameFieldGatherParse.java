@@ -1,3 +1,7 @@
+/*
+ * Walks field uses and definitions and reports each span that matches a rename request.
+ * The reported span is the text the rename will replace.
+ */
 package net.terraarch.refactor.rename;
 
 import com.javanut.pronghorn.util.AppendableBuilderReader;

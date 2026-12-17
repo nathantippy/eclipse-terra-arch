@@ -1,3 +1,7 @@
+/*
+ * After a module parse is in sync, this review checks versions, loops, and missing providers.
+ * It writes problem markers and starts the extra checks that need the whole module.
+ */
 package net.terraarch;
 
 import java.util.ArrayList;

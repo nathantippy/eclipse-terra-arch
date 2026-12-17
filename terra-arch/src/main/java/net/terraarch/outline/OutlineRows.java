@@ -1,3 +1,7 @@
+/*
+ * Builds the outline rows for the outline view from the parsed structure.
+ * It sorts those rows the same way each time so the view does not jump.
+ */
 package net.terraarch.outline;
 
 import java.util.ArrayList;

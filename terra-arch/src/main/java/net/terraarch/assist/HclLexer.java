@@ -1,3 +1,7 @@
+/*
+ * Scans HCL text for content assist without requiring a valid file.
+ * It tracks comments, strings, and open blocks so proposals know where the cursor sits.
+ */
 package net.terraarch.assist;
 
 import java.util.ArrayDeque;

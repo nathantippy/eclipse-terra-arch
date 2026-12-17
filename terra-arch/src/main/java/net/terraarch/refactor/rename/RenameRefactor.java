@@ -1,3 +1,7 @@
+/*
+ * Builds the Eclipse change that replaces one selected name and its uses.
+ * The wizard runs this change after the user enters the new name.
+ */
 package net.terraarch.refactor.rename;
 
 import java.io.File;

@@ -1,3 +1,7 @@
+/*
+ * Finds the declaration span for the caret before any editor is opened.
+ * The jump command then opens the file named by that span.
+ */
 package net.terraarch.menu;
 
 import java.io.File;

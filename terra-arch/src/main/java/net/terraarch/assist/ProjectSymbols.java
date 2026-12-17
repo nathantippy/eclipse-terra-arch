@@ -1,3 +1,7 @@
+/*
+ * Merges the names of every Terraform file in one module folder.
+ * The open file is taken from memory so unsaved edits are included.
+ */
 package net.terraarch.assist;
 
 import java.io.File;

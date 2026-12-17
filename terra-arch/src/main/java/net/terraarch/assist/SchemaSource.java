@@ -1,3 +1,7 @@
+/*
+ * Asks for a project provider schema and always returns at once.
+ * When the schema is not ready, the result says why.
+ */
 package net.terraarch.assist;
 
 import java.io.File;

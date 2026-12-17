@@ -1,3 +1,7 @@
+/*
+ * The dialog for renaming many fields in one pass.
+ * It shows one page of names and then runs the batch change.
+ */
 package net.terraarch.refactor.rename;
 
 import java.util.List;

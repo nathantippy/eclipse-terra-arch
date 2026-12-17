@@ -1,3 +1,7 @@
+/*
+ * Holds one file and a count so the review can rank files that lack a provider version.
+ * The highest count is the file the version fix should edit first.
+ */
 package net.terraarch;
 
 import com.javanut.terraform.structure.StructureDataFile;

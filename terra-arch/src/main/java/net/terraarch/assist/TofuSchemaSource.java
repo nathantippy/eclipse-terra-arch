@@ -1,3 +1,7 @@
+/*
+ * Loads the provider schema in the background with tofu or terraform.
+ * It does not run init, and it does not open state or the backend.
+ */
 package net.terraarch.assist;
 
 import java.io.BufferedInputStream;

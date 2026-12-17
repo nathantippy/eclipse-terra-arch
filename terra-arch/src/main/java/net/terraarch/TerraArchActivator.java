@@ -1,3 +1,7 @@
+/*
+ * Starts the plug-in and keeps the shared module store, caches, and window listeners.
+ * Other parts of the editor ask it for plug-in state and for the active outline.
+ */
 package net.terraarch;
 
 import java.io.File;

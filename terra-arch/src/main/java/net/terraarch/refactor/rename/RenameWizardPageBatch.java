@@ -1,3 +1,7 @@
+/*
+ * The input page that lists the names in a batch rename.
+ * It collects the new text into the rename requests for the batch change.
+ */
 package net.terraarch.refactor.rename;
 
 

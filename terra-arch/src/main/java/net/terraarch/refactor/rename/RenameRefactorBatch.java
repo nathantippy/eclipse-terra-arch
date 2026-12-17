@@ -1,3 +1,7 @@
+/*
+ * Builds the Eclipse change for many rename requests at once.
+ * Each request replaces one name and its uses across the module.
+ */
 package net.terraarch.refactor.rename;
 
 import java.io.File;

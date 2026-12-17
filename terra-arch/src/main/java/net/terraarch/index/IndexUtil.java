@@ -1,3 +1,7 @@
+/*
+ * Finds the file index that is already attached to an open document.
+ * Callers use it when they must reach the module without a direct reference.
+ */
 package net.terraarch.index;
 import java.lang.reflect.Field;
 

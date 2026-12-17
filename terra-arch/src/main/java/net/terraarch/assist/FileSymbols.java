@@ -1,3 +1,7 @@
+/*
+ * Collects the names one Terraform file defines, even when the file is only half typed.
+ * Content assist uses those names for variables, locals, modules, resources, and data sources.
+ */
 package net.terraarch.assist;
 
 import java.util.LinkedHashMap;

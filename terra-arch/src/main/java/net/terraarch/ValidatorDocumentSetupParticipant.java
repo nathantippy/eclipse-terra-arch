@@ -1,3 +1,7 @@
+/*
+ * Attaches the file index when Eclipse opens a document.
+ * The index then tracks edits outside the paint path so the editor can stay light.
+ */
 package net.terraarch;
 
 import java.io.File;

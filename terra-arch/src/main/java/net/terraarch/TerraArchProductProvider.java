@@ -1,3 +1,7 @@
+/*
+ * Supplies the product name and description that Eclipse shows for Terra Architect.
+ * The plug-in keeps this class so the product bundle can be found.
+ */
 package net.terraarch;
 
 import org.eclipse.core.runtime.IProduct;

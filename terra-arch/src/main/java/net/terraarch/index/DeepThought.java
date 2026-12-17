@@ -1,3 +1,7 @@
+/*
+ * Runs the module review after edits have been quiet.
+ * It calls the review that writes version markers and loop markers.
+ */
 package net.terraarch.index;
 
 import java.io.File;

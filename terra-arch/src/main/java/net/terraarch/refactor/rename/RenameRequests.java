@@ -1,3 +1,7 @@
+/*
+ * Stores the old name and the new name for each kind of Terraform field in a rename.
+ * The field walk reads this list to decide which spans to replace.
+ */
 package net.terraarch.refactor.rename;
 
 import java.util.ArrayList;

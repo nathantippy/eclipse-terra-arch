@@ -1,3 +1,7 @@
+/*
+ * Answers Ctrl+Space and a typed dot with completion proposals.
+ * It asks the completion engine first and uses the older proposals only where that engine does not apply.
+ */
 package net.terraarch.proposals;
 
 import java.io.File;

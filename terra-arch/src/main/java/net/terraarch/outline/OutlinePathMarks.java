@@ -1,3 +1,7 @@
+/*
+ * Finds which outline rows lead to the active item.
+ * The label painter uses that set to mark the path without a new search on each row.
+ */
 package net.terraarch.outline;
 
 import java.util.ArrayDeque;

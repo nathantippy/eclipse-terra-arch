@@ -1,3 +1,7 @@
+/*
+ * Computes the text change for a version quick fix without touching the editor.
+ * The quick fix then applies that offset, length, and new text to the document.
+ */
 package net.terraarch.quickfix;
 
 /**

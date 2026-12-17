@@ -1,3 +1,7 @@
+/*
+ * Turns off smart insert in open editors.
+ * That stops the editor from rewriting Terraform text as the user types.
+ */
 package net.terraarch.util;
 
 import org.eclipse.ui.IEditorPart;

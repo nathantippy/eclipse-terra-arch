@@ -1,3 +1,7 @@
+/*
+ * Marks the whole file for a new paint after an edit.
+ * A Terraform change can affect the colors of earlier lines, so a small region is not enough.
+ */
 package net.terraarch.presentation;
 
 import org.eclipse.jface.text.DocumentEvent;

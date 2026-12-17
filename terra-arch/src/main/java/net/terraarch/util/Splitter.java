@@ -1,3 +1,7 @@
+/*
+ * A two pane layout with a sash the user can drag.
+ * Views use it when two controls must share one area.
+ */
 package net.terraarch.util;
 
 import org.eclipse.swt.SWT;

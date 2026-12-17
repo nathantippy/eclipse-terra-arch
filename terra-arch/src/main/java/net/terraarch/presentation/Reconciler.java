@@ -1,3 +1,7 @@
+/*
+ * Wires the damage region and the token scanner that color the editor.
+ * A text change then goes through that pair before the editor paints.
+ */
 package net.terraarch.presentation;
 
 import org.eclipse.core.runtime.ILog;

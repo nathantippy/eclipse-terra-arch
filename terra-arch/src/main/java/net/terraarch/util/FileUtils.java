@@ -1,3 +1,7 @@
+/*
+ * Maps a disk path to a workspace file and visits the open editors.
+ * Rename and color refresh use it to reach those editors.
+ */
 package net.terraarch.util;
 
 import java.util.function.Consumer;

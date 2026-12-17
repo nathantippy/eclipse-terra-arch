@@ -1,3 +1,7 @@
+/*
+ * Runs deferred work only after edits have been quiet for the given period.
+ * If a new edit arrives while it runs, it waits and tries again.
+ */
 package net.terraarch.util;
 
 import java.util.concurrent.locks.ReentrantLock;

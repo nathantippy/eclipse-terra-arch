@@ -1,3 +1,7 @@
+/*
+ * A table view of recommendations for the module that the outline is showing.
+ * The outline drives which rows this view displays.
+ */
 package net.terraarch.recommendation;
 
 import org.eclipse.jface.viewers.IStructuredContentProvider;

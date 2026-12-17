@@ -1,3 +1,7 @@
+/*
+ * Starts the rename dialog that lists many names in the module at once.
+ * The user can change several names in one pass.
+ */
 package net.terraarch.menu;
 
 import java.util.ArrayList;
