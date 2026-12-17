@@ -34,6 +34,7 @@ public class QuickFixerProviderVersion implements IMarkerResolutionGenerator {
 
 	private final String provider;
 	private final StructureDataModule module;
+	private final String namedVersion;
 	
 	
 	public static class ProviderVersion implements IMarkerResolution {
@@ -102,6 +103,28 @@ public class QuickFixerProviderVersion implements IMarkerResolutionGenerator {
 	public QuickFixerProviderVersion(StructureDataModule module, String provider) {
 		this.provider = provider;
 		this.module = module;
+		this.namedVersion = readNamedVersion(provider);
+	}
+
+	/**
+	 * Reads the versions StorageCache already stores.
+	 * The marker and the resolution both use this one value.
+	 */
+	static String readNamedVersion(String providerName) {
+		List<String> known = new ArrayList<String>();
+		TerraArchActivator plugin = TerraArchActivator.getDefault();
+		StorageCache storageCache = plugin == null ? null : plugin.storageCache();
+		if (storageCache != null) {
+			storageCache.visitVersions(providerName, known::add);
+		}
+		return ProviderVersionChoice.pick(known);
+	}
+
+	public String markerMessage() {
+		if (namedVersion == null) {
+			return "Provider version constraint missing for '" + provider + "': add a version to required_providers";
+		}
+		return ProviderVersionChoice.markerText(provider, namedVersion);
 	}
 	
 	@Override
@@ -121,20 +144,11 @@ public class QuickFixerProviderVersion implements IMarkerResolutionGenerator {
 		}
 		
 		boolean useNew = !is12;//if TF version >=13 but that is a moving target so we assume not 12
-		
-		final List<IMarkerResolution> resolutions = new ArrayList<IMarkerResolution>();
-		StorageCache storageCache = TerraArchActivator.getDefault().storageCache(); //add one for each version
-	//	storageCache.visitVersions(provider, ver-> {
-	//		resolutions.add(new ProviderVersion(provider,ver, useNew));			
-	//	});
-		//build reverse array so the new version is at the top of the list
-		IMarkerResolution[] local = new IMarkerResolution[resolutions.size()];
-		int w = resolutions.size();
-		int x = 0;
-		while (--w>=0) {
-			local[x++]=resolutions.get(w);
+
+		if (namedVersion == null) {
+			return new IMarkerResolution[0];
 		}
-		return local;
+		return new IMarkerResolution[] { new ProviderVersion(provider, namedVersion, useNew) };
 	}
 
 }
