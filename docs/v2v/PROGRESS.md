@@ -442,3 +442,19 @@ score.sh overall 7.3, tier C. Caps: subsystems.module_comment_partial, subsystem
 One line per cell: Tracey 9.6. Spec 7.0. Security 7.0. SubsystemsDesign 7.9. Properties 7.0. SystemsDesign 6.0. Coverage 6.5. Mutants 6.9. DeliveryPipeline 6.0. Fuzz 7.0.
 
 Mutants: 6.9. Log line `ratio: 4114/6352 (0.6477)`. Accumulator 5409 mutants (KILLED 3324, SURVIVED 843, NO_COVERAGE 1206, TIMED_OUT 35, RUN_ERROR 1). Assist-test 943 mutants (KILLED 790, SURVIVED 122, NO_COVERAGE 10, TIMED_OUT 21). Both modules finished at 2026-12-17 14:11 CT, accumulator 269f625 and eclipse-terra-arch 594069c. mutants.one_module does not apply. mutants.manual_run applies and does not cut 6.9. mutants.partial_run does not apply. 7.0 needs 66 more kills (4180 of 6352).
+
+## 2026-12-17 round 8
+
+Plugin 99bfe24. Accumulator 3ccfb6a. Fast score from docs/v2v/SKILL.md sections 5, 7, and 9. Details are in docs/v2v/measure-2026-12-17.md under "Round 8 re-measure".
+
+ADR 0005 records the H2 store. Nathan decided Option B on 2026-12-17. Rejected choice 1 quotes his reason. Rejected choice 3 is still proposed. That open line does not remove choice 1. SystemsDesign is 8.0 because Dr / D is 1.0, Fm is 1, and Hj / H is 1.0. There is no memory budget and no rollback section, so the cell is not 9.0.
+
+The rule texts stay DRAFT.
+
+score.sh overall 7.6, tier C. Caps: subsystems.module_comment_partial, subsystems.hard_file, mutants.manual_run, tier.stale_commit. Weakest: Spec. Action: ask human.
+
+One line per cell: Tracey 9.6. Spec 7.0. Security 7.0. SubsystemsDesign 7.9. Properties 7.0. SystemsDesign 8.0. Coverage 7.9. Mutants 7.1. DeliveryPipeline 7.0. Fuzz 7.0.
+
+Mutants: 7.1. Log line `ratio: 4288/6352 (0.6751)`. Accumulator 5409 mutants (KILLED 3498, SURVIVED 823, NO_COVERAGE 1048, TIMED_OUT 39, RUN_ERROR 1). Assist-test 943 mutants (KILLED 790, SURVIVED 122, NO_COVERAGE 10, TIMED_OUT 21). Assist-test finished at 2026-12-17 15:18 CT. mutants.one_module does not apply. mutants.manual_run applies and does not cut 7.1. mutants.partial_run does not apply. The next tenth, 7.2, needs 17 more kills (4305 of 6352).
+
+Coverage is 7.9 from the clean JaCoCo ratio 7363/9518 at accumulator 3ccfb6a. The CSV sum is 235 rows, missed 2155, covered 7363. 2.0 + 7.6 x that ratio rounds half up to 7.9. The run is fresh at the scored commit. DeliveryPipeline is 7.0. The kept fresh-clone log at 99bfe24 has m2 entries before 0 and EXIT=0, so OC is 1. Properties is fresh. The six property classes passed in that same accumulator log. Tracey and Fuzz still use earlier runs. tier.stale_commit still applies. No cell is below 7.0, so overall.low_cell does not apply.
