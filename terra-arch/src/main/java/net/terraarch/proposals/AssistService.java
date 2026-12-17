@@ -1,3 +1,7 @@
+/*
+ * Holds the one completion engine and the provider schema source for the plug-in.
+ * When a file opens, it starts a schema load in the background and does not run init.
+ */
 package net.terraarch.proposals;
 
 import java.io.File;

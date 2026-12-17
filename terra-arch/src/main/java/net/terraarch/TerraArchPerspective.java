@@ -1,3 +1,7 @@
+/*
+ * Lays out the workbench when the user opens the Terra Architect perspective.
+ * It places the project explorer, the outline, and the problems view around the editor.
+ */
 package net.terraarch;
 
 import org.eclipse.ui.IFolderLayout;

@@ -1,3 +1,7 @@
+/*
+ * Builds the SWT tokens for vivid and muted syntax colors.
+ * The scanner asks it for the token that matches each color id.
+ */
 package net.terraarch.presentation;
 
 import org.eclipse.jface.text.TextAttribute;

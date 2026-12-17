@@ -1,3 +1,7 @@
+/*
+ * Stores the resource and data attributes that content assist needs from a provider schema.
+ * It is the small form of the JSON that the schema command prints.
+ */
 package net.terraarch.assist;
 
 import java.io.DataInputStream;

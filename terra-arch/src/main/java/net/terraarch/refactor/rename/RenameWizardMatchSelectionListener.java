@@ -1,3 +1,7 @@
+/*
+ * Changes the labels on the batch rename page when the user picks a match mode.
+ * Match and regex show a find field. Prefix and suffix hide that field.
+ */
 package net.terraarch.refactor.rename;
 
 import org.eclipse.swt.events.SelectionEvent;

@@ -1,3 +1,7 @@
+/*
+ * When a window opens or becomes active, this listener adds the caret listener to each page.
+ * That keeps outline tracking on every workbench window.
+ */
 package net.terraarch;
 
 import org.eclipse.core.runtime.ILog;

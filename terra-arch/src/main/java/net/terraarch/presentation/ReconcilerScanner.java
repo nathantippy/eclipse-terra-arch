@@ -1,3 +1,7 @@
+/*
+ * Turns parse tokens into the colored spans of the editor.
+ * When a parse stops early, the text after that point keeps its last good colors.
+ */
 package net.terraarch.presentation;
 
 import java.util.ArrayList;

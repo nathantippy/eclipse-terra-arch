@@ -1,3 +1,7 @@
+/*
+ * After the caret rests, this job moves the outline to the item at that caret.
+ * It waits for a quiet period so the tree does not jump on every keystroke.
+ */
 package net.terraarch.outline;
 
 import java.io.File;

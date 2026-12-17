@@ -1,3 +1,6 @@
+/*
+ * Shows the Eclipse nature label when the pointer rests on a nature id in a project file.
+ */
 package net.terraarch.hover;
 
 import org.eclipse.core.resources.IProjectNatureDescriptor;

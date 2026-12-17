@@ -1,3 +1,7 @@
+/*
+ * Wraps the tree selection that the outline page returns.
+ * The page builds this object when the selection is read, and it reads it when the selection is set.
+ */
 package net.terraarch.outline;
 
 import org.eclipse.jface.viewers.ISelection;

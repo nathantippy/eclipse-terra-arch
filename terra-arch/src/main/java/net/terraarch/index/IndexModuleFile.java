@@ -1,3 +1,7 @@
+/*
+ * Listens to document edits and keeps the in memory module data for that file up to date.
+ * It schedules the deeper review after the file has been quiet.
+ */
 package net.terraarch.index;
 
 import java.io.File;

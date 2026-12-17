@@ -1,3 +1,7 @@
+/*
+ * One marker resolution that opens the file named by the problem marker.
+ * The fix text is not applied yet.
+ */
 package net.terraarch.quickfix;
 
 import org.eclipse.core.resources.IFile;

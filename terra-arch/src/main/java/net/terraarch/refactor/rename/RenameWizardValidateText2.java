@@ -1,3 +1,7 @@
+/*
+ * Blocks characters that are not allowed in a new name on the batch rename page.
+ * The new name field uses this check. The match field uses the other check.
+ */
 package net.terraarch.refactor.rename;
 
 import org.eclipse.swt.events.VerifyEvent;

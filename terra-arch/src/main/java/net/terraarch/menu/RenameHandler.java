@@ -1,3 +1,7 @@
+/*
+ * Starts the rename dialog for the single name at the caret.
+ * The dialog then replaces that name and its uses.
+ */
 package net.terraarch.menu;
 
 import org.eclipse.core.commands.AbstractHandler;

@@ -1,3 +1,7 @@
+/*
+ * The preference page for text colors and the path of the assist program.
+ * Apply saves those choices and asks open editors to paint again.
+ */
 package net.terraarch.preferences;
 
 import org.eclipse.core.runtime.ILog;

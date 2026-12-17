@@ -1,3 +1,7 @@
+/*
+ * Turns syntax color values into SWT colors and caches them.
+ * The token painter uses the cache so it does not build the same color on every token.
+ */
 package net.terraarch.presentation;
 
 import java.util.EnumMap;

@@ -1,3 +1,7 @@
+/*
+ * The dialog for renaming one field.
+ * It asks for the new name and then runs the change that updates the definition and its uses.
+ */
 package net.terraarch.refactor.rename;
 
 import org.eclipse.ltk.core.refactoring.RefactoringStatus;

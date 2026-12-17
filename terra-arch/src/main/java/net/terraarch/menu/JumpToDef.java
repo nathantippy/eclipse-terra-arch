@@ -1,3 +1,7 @@
+/*
+ * Opens the declaration for the name under the caret.
+ * It uses the lookup result and then selects that span in the editor.
+ */
 package net.terraarch.menu;
 
 import java.util.ArrayList;

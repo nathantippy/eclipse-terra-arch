@@ -1,3 +1,7 @@
+/*
+ * Creates and removes the problem markers that the parse and the review report.
+ * It keeps only the markers from the latest revision of each file.
+ */
 package net.terraarch.index;
 
 import java.util.List;

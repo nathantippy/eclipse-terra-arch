@@ -1,3 +1,7 @@
+/*
+ * Reads the provider schema JSON into the small schema that content assist stores.
+ * It reads one resource at a time so a large schema does not fill memory.
+ */
 package net.terraarch.assist;
 
 import java.io.IOException;

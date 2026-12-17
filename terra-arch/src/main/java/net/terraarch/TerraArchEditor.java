@@ -1,3 +1,7 @@
+/*
+ * The text editor for Terraform files in this plug-in.
+ * It sets the key scope so rename and jump commands apply in this editor.
+ */
 package net.terraarch;
 
 import org.eclipse.ui.internal.genericeditor.ExtensionBasedTextEditor;

@@ -1,3 +1,7 @@
+/*
+ * The outline page for a Terraform module.
+ * It shows the tree and jumps to the editor when the user chooses a row.
+ */
 package net.terraarch.outline;
 
 import org.eclipse.core.resources.IFile;

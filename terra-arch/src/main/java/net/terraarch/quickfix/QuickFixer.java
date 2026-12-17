@@ -1,3 +1,7 @@
+/*
+ * Routes a problem marker to the quick fix generator stored on that marker.
+ * If the marker has no generator, it returns no fixes.
+ */
 package net.terraarch.quickfix;
 
 import org.eclipse.core.resources.IMarker;

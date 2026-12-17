@@ -1,3 +1,7 @@
+/*
+ * Holds the quiet period and the work that should run after edits stop.
+ * A bump schedules that work once, and further bumps only move the quiet time.
+ */
 package net.terraarch.util;
 
 import java.util.concurrent.atomic.AtomicBoolean;

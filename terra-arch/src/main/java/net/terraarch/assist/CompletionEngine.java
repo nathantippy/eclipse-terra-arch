@@ -1,3 +1,7 @@
+/*
+ * Builds content assist choices from the text before the cursor and from names already in memory.
+ * It does not wait for a full parse or for the provider schema.
+ */
 package net.terraarch.assist;
 
 import java.io.File;

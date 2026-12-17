@@ -1,3 +1,7 @@
+/*
+ * Finds a path by walking up from the working directory.
+ * It also keeps a small set of backup copies when a file must be replaced.
+ */
 package net.terraarch.file;
 
 import java.io.File;

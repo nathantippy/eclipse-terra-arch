@@ -1,3 +1,7 @@
+/*
+ * Runs assist work off the UI thread and waits only a short time.
+ * If the work is late, the caller gets a fallback so typing does not stop.
+ */
 package net.terraarch.assist;
 
 import java.util.concurrent.Callable;

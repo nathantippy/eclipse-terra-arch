@@ -1,3 +1,7 @@
+/*
+ * Lists the problem markers a parse should show, as plain values.
+ * The marker writer turns each item into an Eclipse marker.
+ */
 package net.terraarch.index;
 
 import java.util.ArrayList;

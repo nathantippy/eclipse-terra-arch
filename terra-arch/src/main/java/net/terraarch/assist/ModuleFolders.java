@@ -1,3 +1,7 @@
+/*
+ * Chooses the folder whose names a file refers to.
+ * A test file with no config of its own uses the parent folder. Other files use their own folder.
+ */
 package net.terraarch.assist;
 
 import java.io.File;

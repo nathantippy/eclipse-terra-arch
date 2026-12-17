@@ -1,3 +1,7 @@
+/*
+ * Creates the outline page for the active Terraform editor.
+ * It builds a new page when the editor belongs to a different module.
+ */
 package net.terraarch.outline;
 
 import java.io.File;

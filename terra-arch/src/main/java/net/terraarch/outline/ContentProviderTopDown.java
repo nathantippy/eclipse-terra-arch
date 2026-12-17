@@ -1,3 +1,7 @@
+/*
+ * Gives the outline tree its top rows and its child rows.
+ * It reads those rows from the parsed module so the view keeps a stable order.
+ */
 package net.terraarch.outline;
 
 import java.util.List;

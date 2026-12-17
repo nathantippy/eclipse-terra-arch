@@ -1,3 +1,7 @@
+/*
+ * Holds the edit that writes a required provider version into the marked file.
+ * The generator looks up known versions, but that lookup is turned off, so it returns no fixes today.
+ */
 package net.terraarch.quickfix;
 
 import java.util.ArrayList;

@@ -1,3 +1,7 @@
+/*
+ * Opens a web address in the desktop browser.
+ * The preference page uses it for the issue link and the sponsor link.
+ */
 package net.terraarch.util;
 
 import java.awt.Desktop;

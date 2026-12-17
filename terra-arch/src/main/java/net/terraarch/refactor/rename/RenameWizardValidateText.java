@@ -1,3 +1,7 @@
+/*
+ * Blocks characters that are not allowed in a Terraform name on the batch page.
+ * Regex mode allows the extra characters that a pattern needs.
+ */
 package net.terraarch.refactor.rename;
 
 import org.eclipse.swt.events.VerifyEvent;

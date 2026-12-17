@@ -1,3 +1,7 @@
+/*
+ * Paints the text and icons of outline rows.
+ * It also marks the rows that lead to the item at the caret.
+ */
 package net.terraarch.outline;
 
 import java.util.Arrays;

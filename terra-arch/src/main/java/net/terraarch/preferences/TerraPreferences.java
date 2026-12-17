@@ -1,3 +1,7 @@
+/*
+ * Holds the preference keys for license text, colors, and the assist program path.
+ * It also asks every open editor to drop its old colors after a preference change.
+ */
 package net.terraarch.preferences;
 
 import org.eclipse.core.runtime.ILog;

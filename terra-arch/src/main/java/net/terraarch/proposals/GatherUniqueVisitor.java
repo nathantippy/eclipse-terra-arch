@@ -1,3 +1,7 @@
+/*
+ * Collects the older content assist proposals and drops duplicate strings.
+ * The assist processor uses this list when the completion engine does not own the cursor position.
+ */
 package net.terraarch.proposals;
 
 import java.util.ArrayList;

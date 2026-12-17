@@ -1,3 +1,7 @@
+/*
+ * Offers a quick fix that writes a required Terraform version into the marked file.
+ * The edit inserts or updates the terraform block.
+ */
 package net.terraarch.quickfix;
 
 import org.eclipse.core.resources.IFile;

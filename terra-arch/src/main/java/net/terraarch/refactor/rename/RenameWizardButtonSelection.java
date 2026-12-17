@@ -1,3 +1,7 @@
+/*
+ * Applies the chosen match, prefix, or suffix to the name fields on the batch page.
+ * The user picks the mode, and this listener writes the new text into those fields.
+ */
 package net.terraarch.refactor.rename;
 
 import java.util.List;
