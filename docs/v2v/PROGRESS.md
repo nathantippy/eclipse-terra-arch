@@ -512,3 +512,33 @@ score.sh overall 8.2, tier B. Caps: mutants.manual_run, tier.stale_commit. Weake
 One line per cell: Tracey 9.6. Spec 7.0. Security 7.0. SubsystemsDesign 10.0. Properties 9.0. SystemsDesign 8.0. Coverage 8.9. Mutants 7.1. DeliveryPipeline 7.0. Fuzz 7.0.
 
 Doubts: the property workflow checks out accumulator master, and origin/master has no *Properties*Test files. The codec grep finds no stems, so K is 0. invalidConstraintText appends ` @`. Mutants and Fuzz still use earlier runs.
+
+## 2026-12-18 round 11
+
+Plugin cc71b55. Accumulator fa3d9ec. Fast score from docs/v2v/SKILL.md sections 5, 7, and 9. Details are in docs/v2v/measure-2026-12-17.md under "Round 11 re-measure".
+
+Round 11 applies the Spec decisions that Nathan approved on 2026-12-18. docs/spec/terraarch.md line 3 is Version 1.3.0, Status APPROVED, approved by Nathan Tippy. The plugin merge takes r11-plugin 58a1ad6. The accumulator merge takes r11-acc 44bb90a. The plugin diff from d1f69a3 adds AssistProposalPath.java, two spec rules, eight entry points, two red-team passes, and the ADR 0005 confirmation. The accumulator diff from 7b83c46 adds the parse.no-size-cap owner tag and ParseSizeCapVerifyTest.
+
+Spec is 10.0. R is 20. STE lint prints R=20 Cl=20. spec-status prints owner_and_test=20 ratio=1.00. Ee / E is 8/8. N is 2 and Nn is 2. P is 2. Cf is 0. Gg / Gt is 10/10. Qd is 0. The version bump is in the same commit as the rule edits, so spec.no_version_bump does not apply.
+
+Tracey is 10.0. Ratio is 1.00. spec-status runs in maven.yml as a required step. The kept delete-owner log prints parse.clean-paint no-owner and ratio=0.95. Earlier rounds kept 9.6 because that log was absent.
+
+Coverage is 8.9 from the clean JaCoCo ratio 8929/9843 at accumulator fa3d9ec. The CSV sum is 256 rows, missed 914, covered 8929. 2.0 + 7.6 x that ratio rounds half up to 8.9. The run is fresh at the scored commit. DeliveryPipeline is 7.0. The kept fresh-clone log at cc71b55 has m2 entries before 0 and EXIT=0, so OC is 1. Properties stays 9.0. The property classes passed in r11-oc-acc.log with Failures 0. SubsystemsDesign stays 10.0. SRC is 79 plugin Java files and 148 accumulator Java files. Soft, heavy, hard, and missing top comments are 0. SystemsDesign stays 8.0. ADR 0005 now records that Nathan confirmed the reason "no new network trust boundary and no license key" on 2026-12-18. The 9.0 row still needs a memory budget and a rollback section. Mutants and Fuzz still use earlier runs. tier.stale_commit still applies. No cell is below 7.0, so overall.low_cell does not apply.
+
+Command:
+
+    docs/v2v/score.sh Tracey=10.0 Spec=10.0 Security=7.0 SubsystemsDesign=10.0 Properties=9.0 SystemsDesign=8.0 Coverage=8.9 Mutants=7.1 DeliveryPipeline=7.0 Fuzz=7.0 mutants.manual_run tier.stale_commit
+
+Output:
+
+    Overall: 8.6
+    Tier: B
+    Caps: mutants.manual_run (Mutants at most 9.5); tier.stale_commit (No S)
+    Weakest: Security (a raise lifts the overall by up to 0.4)
+    Action: ask human
+
+score.sh overall 8.6, tier B. Caps: mutants.manual_run, tier.stale_commit. Weakest: Security. Action: ask human.
+
+One line per cell: Tracey 10.0. Spec 10.0. Security 7.0. SubsystemsDesign 10.0. Properties 9.0. SystemsDesign 8.0. Coverage 8.9. Mutants 7.1. DeliveryPipeline 7.0. Fuzz 7.0.
+
+Doubts: the property workflow checks out accumulator master, and origin/master has no *Properties*Test files. AssistProposalPath gives no proposal for a nested block type name inside a block. The rename module folder change has no direct behavior test. The assist-code-only test calls AssistProposalPath.choose. Mutants and Fuzz still use earlier runs. ParseFuzzTest ran 7 tests in this round and 644 in the Round 10 working-tree log.
