@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # spec-status.sh: print the owner and test status of each rule in docs/spec/*.md.
-# It also checks the six public entry points in docs/spec/entry-points.md.
+# It also checks the eight public entry points in docs/spec/entry-points.md.
 # Usage: tools/spec-status.sh [--self-check] [accumulator-repo]
 # Default accumulator repo: ../terraform-accumulator
 # Each rule line: <id> <status> impl=<files> verify=<files>. Status: ok, no-owner, no-test.
-# Exit 0: each rule has an owner and a test, and the six entry points match.
+# Exit 0: each rule has an owner and a test, and the eight entry points match.
 # Exit 1: a rule has a gap, or an entry id or a rule name is missing.
 # Exit 2: the spec does not load (no rule, or a duplicate rule id).
 set -u
@@ -107,7 +107,7 @@ done
 echo "rules=$total implemented=$impl verified=$ver owner_and_test=$both ratio=$(awk -v a=$both -v b=$total 'BEGIN{printf "%.2f", a/b}')"
 echo "plugin=$(git -C "$ROOT" rev-parse --short HEAD) accumulator=$(git -C "$ACC" rev-parse --short HEAD)"
 entry_gap=0
-audit_entry_points "$ROOT/docs/spec/entry-points.md" "$ROOT/terra-arch/plugin.xml" "$ROOT/docs/spec" 6 || entry_gap=1
+audit_entry_points "$ROOT/docs/spec/entry-points.md" "$ROOT/terra-arch/plugin.xml" "$ROOT/docs/spec" 8 || entry_gap=1
 self_fail=0
 if [ "$SELF" = 1 ]; then
   run_entry_self_check || self_fail=1

@@ -41,7 +41,7 @@ public final class MarkerSpecs {
 		}
 	}
 
-	// r[impl editor.markers]
+	// r[impl editor.markers] r[impl parse.clean-paint]
 	public static List<MarkerSpec> specsFor(byte[] data, DocumentTokenMap tokenMap, boolean parsedToEnd) {
 		List<MarkerSpec> specs = new ArrayList<MarkerSpec>();
 

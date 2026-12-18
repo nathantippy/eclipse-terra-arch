@@ -42,7 +42,7 @@ Proposal: embed (shade) H2 inside `terraform-parser.jar`. Reason, in Nathan's ow
 
 Proposal: put `lib/h2-2.5.252.jar` on `Bundle-ClassPath` (Option A). Reason, from Nathan's choice of Option B on card t10s5 over Option A: it ties H2 upgrades to plugin rebuilds and adds a 2.69 MB binary to git, while Option B lets H2 upgrade independently.
 
-Proposal: wire `LookupProviders.loadProviders` (HTTP GET to `dev.terraarch.net`) as the version source. Nathan chose `.terraform.lock.hcl` instead on card t10s5. Reason: no new network trust boundary and no license key. Proposed reason, Nathan to confirm.
+Proposal: wire `LookupProviders.loadProviders` (HTTP GET to `dev.terraarch.net`) as the version source. Nathan chose `.terraform.lock.hcl` instead on card t10s5. Reason: no new network trust boundary and no license key. Nathan confirmed this reason on 2026-12-18.
 
 ## Consequences
 

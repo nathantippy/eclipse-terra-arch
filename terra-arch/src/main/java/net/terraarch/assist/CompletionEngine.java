@@ -138,7 +138,7 @@ public final class CompletionEngine {
 			}
 		}
 
-		File folder = currentFile == null ? null : currentFile.getAbsoluteFile().getParentFile();
+		File folder = currentFile == null ? null : ModuleFolders.configFolderFor(currentFile);
 		ProjectSymbols project = ProjectSymbols.load(folder, currentFile, text);
 		Ctx cx = new Ctx(project, lx, folder, prefix, ps, offset);
 

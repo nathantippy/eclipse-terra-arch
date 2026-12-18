@@ -31,6 +31,7 @@ import com.javanut.terraform.parse.ParseBuffer;
 import com.javanut.terraform.structure.StructureDataModule;
 
 import net.terraarch.TerraArchActivator;
+import net.terraarch.assist.ModuleFolders;
 import net.terraarch.util.FileUtils;
 
 public class RenameRefactorBatch extends Refactoring {
@@ -121,7 +122,7 @@ public class RenameRefactorBatch extends Refactoring {
 			if ((p instanceof ITextEditor) && (p.getEditorInput() instanceof IFileEditorInput)) {
 					IFileEditorInput input = (IFileEditorInput)p.getEditorInput();																						
 					final IFile inputFile = input.getFile();
-					final File thisEditorsParentFolder = inputFile.getRawLocation().toFile().getAbsoluteFile().getParentFile();
+					final File thisEditorsParentFolder = ModuleFolders.configFolderFor(inputFile.getRawLocation().toFile().getAbsoluteFile());
 												
 					//only process those in the same module.
 					if (targetFolder.equals( thisEditorsParentFolder )) {
