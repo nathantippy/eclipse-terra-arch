@@ -1,4 +1,4 @@
-Status: DECIDED by Nathan on 2026-12-17 (card t10s5). Reason text for rejected choice 3 is proposed, Nathan to confirm.
+Status: DECIDED by Nathan on 2026-12-17 (card t10s5). The reason for rejected choice 3 was confirmed by Nathan on 2026-12-18.
 
 # ADR 0005: H2 provider store is a separate OSGi bundle
 
