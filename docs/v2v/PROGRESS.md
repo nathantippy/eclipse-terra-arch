@@ -484,3 +484,31 @@ score.sh overall 7.9, tier C. Caps: mutants.manual_run, tier.stale_commit. Weake
 One line per cell: Tracey 9.6. Spec 7.0. Security 7.0. SubsystemsDesign 10.0. Properties 7.0. SystemsDesign 8.0. Coverage 7.8. Mutants 7.1. DeliveryPipeline 7.0. Fuzz 7.0.
 
 Mutants stays 7.1 from r8-mutants.log line `ratio: 4288/6352 (0.6751)`. That run is at 99bfe24 and 3ccfb6a. Fuzz stays 7.0 from the 2026-12-02 log. tier.stale_commit still applies. Tracey is fresh at ratio 1.00. Properties is fresh. The six property classes passed in r9-oc-acc.log (Tests run 9, 7, 4, 1, 12, and 3, Failures 0).
+
+## 2026-12-18 round 10
+
+Plugin 0e0ee77. Accumulator 7b83c46. Fast score from docs/v2v/SKILL.md sections 5, 7, and 9. Details are in docs/v2v/measure-2026-12-17.md under "Round 10 re-measure".
+
+The plugin diff from 96ef25f adds one required workflow step, "Run accumulator property tests". The accumulator diff from f4dae2d adds CodecAndCorpusPropertiesTest, 14 corpus files, and eight coverage tests. NodeProcessorFlow.java changes only the top comment. Commit 7d1669e makes the build-age assertion independent of the UTC build stamp.
+
+Properties is 9.0. C is 27 and Cp / C is 1.0. The machine codec grep on SRC prints nothing, so K is 0 and Kp / K is 1.0. Y is 1 because accumulator/src/test/resources/corpus holds 14 files. G is 1. Z is 1 from maven.yml lines 38 to 39. F is 0, so the cell is not 10.0. properties.fixed_input does not apply. properties.no_invalid_generator does not apply.
+
+Coverage is 8.9 from the clean JaCoCo ratio 8931/9843 at accumulator 7b83c46. The CSV sum is 256 rows, missed 912, covered 8931. 2.0 + 7.6 x that ratio rounds half up to 8.9. The run is fresh at the scored commit. DeliveryPipeline is 7.0. The kept fresh-clone log at 0e0ee77 has m2 entries before 0 and EXIT=0, so OC is 1. Tracey is fresh at ratio 1.00. SubsystemsDesign stays 10.0. SRC is still 78 plugin Java files and 148 accumulator Java files. Soft, heavy, hard, and missing top comments are 0. Mutants and Fuzz still use earlier runs. tier.stale_commit still applies. No cell is below 7.0, so overall.low_cell does not apply.
+
+Command:
+
+    docs/v2v/score.sh Tracey=9.6 Spec=7.0 Security=7.0 SubsystemsDesign=10.0 Properties=9.0 SystemsDesign=8.0 Coverage=8.9 Mutants=7.1 DeliveryPipeline=7.0 Fuzz=7.0 mutants.manual_run tier.stale_commit
+
+Output:
+
+    Overall: 8.2
+    Tier: B
+    Caps: mutants.manual_run (Mutants at most 9.5); tier.stale_commit (No S)
+    Weakest: Spec (a raise lifts the overall by up to 0.4)
+    Action: ask human
+
+score.sh overall 8.2, tier B. Caps: mutants.manual_run, tier.stale_commit. Weakest: Spec. Action: ask human.
+
+One line per cell: Tracey 9.6. Spec 7.0. Security 7.0. SubsystemsDesign 10.0. Properties 9.0. SystemsDesign 8.0. Coverage 8.9. Mutants 7.1. DeliveryPipeline 7.0. Fuzz 7.0.
+
+Doubts: the property workflow checks out accumulator master, and origin/master has no *Properties*Test files. The codec grep finds no stems, so K is 0. invalidConstraintText appends ` @`. Mutants and Fuzz still use earlier runs.
