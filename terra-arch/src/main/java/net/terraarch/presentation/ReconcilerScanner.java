@@ -191,6 +191,7 @@ public final class ReconcilerScanner implements ITokenScanner {
 			}
 		}
 
+		// r[impl parse.clean-paint]
 		private TokenCollector parse(final ThemeColors textColors, byte[] data, StructureDataModule structureDataModule,
 				String fileStart, boolean isDisabled, ProviderConstraintImpl providerConstraintImpl) {
 			

@@ -16,4 +16,5 @@ timeout 120 javac -d "$OUT" -cp "$CP" \
   "$HERE/terra-arch/src/main/java/net/terraarch/index/MarkerSpecs.java" \
   "$HERE"/tools/markers-test/unit/*.java
 timeout 60 java -Dorg.slf4j.simpleLogger.defaultLogLevel=error -cp "$OUT:$CP" org.junit.runner.JUnitCore \
-  net.terraarch.index.MarkerSpecsTest
+  net.terraarch.index.MarkerSpecsTest \
+  net.terraarch.index.CleanPaintTest

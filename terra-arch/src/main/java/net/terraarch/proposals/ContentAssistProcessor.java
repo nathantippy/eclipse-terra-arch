@@ -30,6 +30,7 @@ import com.javanut.terraform.parse.ParseBuffer;
 import com.javanut.terraform.structure.walker.GatherInBoundProposals;
 
 import net.terraarch.TerraArchActivator;
+import net.terraarch.assist.AssistProposalPath;
 import net.terraarch.assist.CompletionEngine;
 import net.terraarch.index.IndexModuleFile;
 
@@ -37,8 +38,9 @@ import net.terraarch.index.IndexModuleFile;
  * Ctrl+Space (and auto-activation on a dot). References are completed by
  * {@link CompletionEngine} from the text in front of the cursor, the names of the whole project
  * folder and the provider schema (when the project is initialized). It does not wait for any
- * parse and it does not wait for the schema. Positions that the engine does not own (for
- * example the names in provider blocks) still use the older tokenizer based proposals.
+ * parse and it does not wait for the schema. A comment, a plain string, or an argument
+ * name gets no proposal. A top-level block type name still uses the older tokenizer
+ * based proposals.
  */
 public class ContentAssistProcessor implements IContentAssistProcessor {
 
@@ -78,7 +80,8 @@ public class ContentAssistProcessor implements IContentAssistProcessor {
 				return new ICompletionProposal[0];
 			}
 			trace(cursorPosition, r);
-			if (r.recognized) {
+			AssistProposalPath.Choice path = AssistProposalPath.choose(text, cursor, r);
+			if (path == AssistProposalPath.Choice.ENGINE) {
 				lastMessage = r.items.isEmpty() ? r.note : null;
 				List<ICompletionProposal> out = new ArrayList<>(r.items.size());
 				for (CompletionEngine.Candidate c : r.items) {
@@ -86,6 +89,9 @@ public class ContentAssistProcessor implements IContentAssistProcessor {
 							c.display, null, c.detail.isEmpty() ? null : c.detail));
 				}
 				return out.toArray(new ICompletionProposal[0]);
+			}
+			if (path == AssistProposalPath.Choice.NONE) {
+				return new ICompletionProposal[0];
 			}
 			return legacyProposals(document, cursorPosition);
 		} catch (Throwable t) {

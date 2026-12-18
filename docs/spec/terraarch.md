@@ -1,6 +1,6 @@
-# Terra Architect — behavior spec
+# Terra Architect behavior spec
 
-Status: DRAFT 1, 2026-12-01. Nathan Tippy reviews each rule. Version: 1.2.0.
+Status: APPROVED, 2026-12-18. Approved by Nathan Tippy. Version: 1.3.0.
 Scope: the Eclipse plugin (this repo, `terra-arch/src/main`) and the parser library
 (repo terraform-accumulator, `accumulator/src/main`, shipped as `terra-arch/lib/terraform-parser.jar`).
 Tags: `r[impl <id>]` marks the owner code. `r[verify <id>]` marks a behavior test.
@@ -17,7 +17,13 @@ The plugin shows each parse error of a file as a problem marker on the line of t
 ## Parser (terraform-accumulator)
 
 r[parse.full-run]
-For a valid file, ParseBuffer.tokenizeDocument parses to the end of the file and returns true. It shows no marker and no red token.
+For a valid file, ParseBuffer.tokenizeDocument reads each input byte and returns true.
+
+r[parse.clean-paint]
+For a valid file, the editor shows no marker and no red token.
+
+r[parse.no-size-cap]
+ParseBuffer.tokenizeDocument copies the input bytes into a power-of-two byte buffer. The method sets no maximum byte length.
 
 r[parse.refuse-unclosed]
 For a block with no closing brace, ParseBuffer.tokenizeDocument returns false or shows one or more markers.
@@ -37,27 +43,27 @@ r[assist.time-limit]
 Content assist returns in 250 ms or less. When the work does not stop in 250 ms, content assist returns the fallback list.
 
 r[assist.var-names]
-After `var.`, content assist lists the variable names of all files in the module folder. This includes the unsaved text of the current file.
+After `var.`, content assist lists the variable names from the .tf and .tofu files in the module folder. This includes the unsaved text of the current file.
 
 r[assist.code-only]
-Content assist gives no proposal inside a comment, inside a plain string, or at an argument name.
+Content assist returns no proposal inside a comment, inside a plain string, or at an argument name.
 
 r[assist.lexer-no-throw]
-The content assist lexer does not throw for any input text.
+HclLexer.scan does not throw for a non-null character sequence.
 
 r[assist.schema-probe]
-The plugin runs `tofu providers schema` in a private probe folder. It does not open the backend or the state of the project.
+The plugin runs tofu with the arguments providers, schema, and -json. When tofu is absent, it runs terraform with the same arguments. It uses the private probe folder when the folder exists. Otherwise it uses the project folder. It never runs init, plan, or apply. It does not open the backend or the state of the project.
 
 ## Outline, rename and quick fix
 
 r[outline.path-marks]
-The outline marks each container on the path from the file to the active item. A loop in the data does not stop the search.
+The outline marks each container on the path from the file to the active item. A loop in the data does not stop the search. The search stops after 150 ms and keeps the marks found so far.
 
 r[rename.references]
-Rename changes the name at the declaration and at each reference in the module folder.
+The command Rename Field changes the name at the declaration and at each reference in the module folder.
 
 r[quickfix.versions]
-A quick fix sets the required Terraform version or the provider version to the value that the marker names.
+The Terraform version quick fix writes one of these constraints: ~> 1.0.0, ~> 0.15.0, ~> 0.14.0, ~> 0.13.0, or ~> 0.12.0. The provider version quick fix reads .terraform.lock.hcl in the module folder or the project root. When no lock file names the provider, it uses the versions from StorageCache.
 
 r[menu.jump-to-def]
 The command Jump To Definition opens the file that declares the name at the cursor. It selects the declaration.
@@ -67,6 +73,28 @@ The command Batch Rename changes a set of names in one operation. It changes eac
 
 r[outline.view]
 The Terra Architect outline view shows the blocks of the module as a tree. A selection in the tree selects the block in the editor.
+
+## Glossary
+
+marker: a problem marker that the plugin shows on a line of a file.
+
+red token: a token that the parser gives the color TypeColors.UNDEFINED, which the editor paints red.
+
+module folder: the folder that ModuleFolders.configFolderFor returns for a file.
+
+block: a construct with a type, zero or more labels, and a body in braces.
+
+declaration: the place that defines a name, for example a variable block.
+
+quick fix: an action that the editor offers for a problem marker and that changes the text.
+
+fallback list: the empty proposal array that content assist returns when the work does not stop in 250 ms.
+
+content assist: the proposals that the editor shows when the user presses Ctrl+Space or types a dot.
+
+parse error: an error that the parser finds in a file.
+
+valid file: a file that the parser reads to the end with no parse error.
 
 ## Status
 

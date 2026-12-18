@@ -32,6 +32,7 @@ import com.javanut.terraform.structure.walker.GatherProposalsAdapterData;
 import com.javanut.terraform.structure.walker.GatherSelection;
 
 import net.terraarch.TerraArchActivator;
+import net.terraarch.assist.ModuleFolders;
 import net.terraarch.util.FileUtils;
 
 import com.javanut.terraform.structure.GatheredFieldType;
@@ -162,7 +163,7 @@ public class RenameRefactor extends Refactoring {
 			if ((p instanceof ITextEditor) && (p.getEditorInput() instanceof IFileEditorInput)) {
 					IFileEditorInput input = (IFileEditorInput)p.getEditorInput();																						
 					final IFile inputFile = input.getFile();
-					final File thisEditorsParentFolder = inputFile.getRawLocation().toFile().getAbsoluteFile().getParentFile();
+					final File thisEditorsParentFolder = ModuleFolders.configFolderFor(inputFile.getRawLocation().toFile().getAbsoluteFile());
 												
 					//only process those in the same module.
 					if (targetFolder.equals( thisEditorsParentFolder )) {

@@ -246,4 +246,18 @@ class CompletionEngineTest {
 		CompletionEngine.Result r = e.compute(p.text, p.offset, null);
 		assertEquals(Arrays.asList("zz"), r.texts());
 	}
+
+	@Test
+	void testFileInTestsFolderUsesTheParentModuleFolder() throws IOException {
+		java.nio.file.Path root = java.nio.file.Files.createTempDirectory("ta-ce-mod");
+		java.nio.file.Files.writeString(root.resolve("main.tf"), "variable \"from_parent\" {}\n");
+		java.nio.file.Path tests = java.nio.file.Files.createDirectory(root.resolve("tests"));
+		java.nio.file.Path testFile = tests.resolve("app.tftest.hcl");
+		String text = "run \"x\" {\n  command = plan\n}\nx = var.";
+		java.nio.file.Files.writeString(testFile, text);
+		CompletionEngine e = new CompletionEngine(SchemaSource.NONE);
+		CompletionEngine.Result r = e.compute(text, text.length(), testFile.toFile());
+		assertTrue(r.recognized);
+		assertEquals(Arrays.asList("from_parent"), r.texts());
+	}
 }
