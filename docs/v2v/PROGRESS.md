@@ -542,3 +542,31 @@ score.sh overall 8.6, tier B. Caps: mutants.manual_run, tier.stale_commit. Weake
 One line per cell: Tracey 10.0. Spec 10.0. Security 7.0. SubsystemsDesign 10.0. Properties 9.0. SystemsDesign 8.0. Coverage 8.9. Mutants 7.1. DeliveryPipeline 7.0. Fuzz 7.0.
 
 Doubts: the property workflow checks out accumulator master, and origin/master has no *Properties*Test files. AssistProposalPath gives no proposal for a nested block type name inside a block. The rename module folder change has no direct behavior test. The assist-code-only test calls AssistProposalPath.choose. Mutants and Fuzz still use earlier runs. ParseFuzzTest ran 7 tests in this round and 644 in the Round 10 working-tree log.
+
+## 2026-12-18 round 12
+
+Plugin 8d59792. Accumulator 7871921. Fast score from docs/v2v/SKILL.md sections 5, 7, and 9. Details are in docs/v2v/measure-2026-12-17.md under "Round 12 re-measure".
+
+Round 12 applies the Security records that Nathan accepted on 2026-12-18. docs/security/threat-model.md line 3 is Status ACCEPTED, approved by Nathan Tippy. The plugin merge takes r12-plugin 1e496ba. The accumulator merge takes r12-acc 0d07640. The plugin diff from 01059a2 adds BrowserUrlGuard.java, the B5 https guard, five offline boundary tests, SecurityBoundaryWorkbenchTest, and the security docs. The accumulator diff from fa3d9ec adds GitBoundaryTest and StorageTamperIntegrityTest.
+
+Security is 10.0. B is 8. Bc / B is 1.0. Bt is 8. B2 is tested offline by SchemaProbeArgsTest.schemaCommandUsesProvidersSchemaJsonAndTheProbeFolder. That test passed in ~/v2v-logs/r12-assist-test.log with 0 skips. It asserts that the command uses only providers, schema, and -json in the private probe folder. It also asserts that the command never uses init, plan, apply, or the project folder. Bt / B is 1.0. H is 0. A is 1. I is 1. X is 1. Q is 1. St is 1. Td is 1. Sv is 1. The 10.0 row needs Bt / B = 1.0.
+
+Tracey stays 10.0. r12-spec-status.log prints ratio=1.00 at plugin 8d59792 and accumulator 7871921. The kept delete-owner log is r11-delete-owner.log. Spec stays 10.0. Version 1.3.0 is unchanged. Coverage is 8.9 from the clean JaCoCo ratio 8929/9843 at accumulator 7871921. The CSV sum is 256 rows, missed 914, covered 8929. 2.0 + 7.6 x that ratio rounds half up to 8.9. DeliveryPipeline is 7.0. The kept fresh-clone log at 8d59792 has m2 entries before 0 and EXIT=0, so OC is 1. Properties stays 9.0. The seven property classes passed in r12-oc-acc.log with Failures 0. SubsystemsDesign stays 10.0. SRC is 80 plugin Java files and 148 accumulator Java files. Soft, heavy, hard, and missing top comments are 0. SystemsDesign stays 8.0. Mutants and Fuzz still use earlier runs. tier.stale_commit still applies. No cell is below 7.0, so overall.low_cell does not apply.
+
+Command:
+
+    docs/v2v/score.sh Tracey=10.0 Spec=10.0 Security=10.0 SubsystemsDesign=10.0 Properties=9.0 SystemsDesign=8.0 Coverage=8.9 Mutants=7.1 DeliveryPipeline=7.0 Fuzz=7.0 mutants.manual_run tier.stale_commit
+
+Output:
+
+    Overall: 9.0
+    Tier: A
+    Caps: mutants.manual_run (Mutants at most 9.5); tier.stale_commit (No S)
+    Weakest: Mutants (a raise lifts the overall by up to 0.2)
+    Action: work
+
+score.sh overall 9.0, tier A. Caps: mutants.manual_run, tier.stale_commit. Weakest: Mutants. Action: work.
+
+One line per cell: Tracey 10.0. Spec 10.0. Security 10.0. SubsystemsDesign 10.0. Properties 9.0. SystemsDesign 8.0. Coverage 8.9. Mutants 7.1. DeliveryPipeline 7.0. Fuzz 7.0.
+
+Doubts: SchemaTest.schemaNeverOpensTheBackendOfTheProject skipped (2 skips in SchemaTest) because tofu and terraform are not installed on this host, so B2 is proved offline by SchemaProbeArgsTest. StorageTamperIntegrityTest overwrites 8,192 bytes, and StorageCache can swallow a JDBC open exception. The OWASP scan is from 2026-12-17 at bfde438. The property workflow checks out accumulator master. AssistProposalPath gives no proposal for a nested block type name inside a block. Mutants and Fuzz still use earlier runs.
