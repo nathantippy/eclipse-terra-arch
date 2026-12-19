@@ -26,6 +26,8 @@ This work did not read a keystore, a `.p12` file, `local-build.sh`, `keystore-ta
    Place: a local environment value only if someone later enables `-Pdependency-check` with a key.
    The 2026-12-17 scan ran with no NVD API key.
 
+The optional release PGP private key stays in the owner's GnuPG home. It is never in git. See `docs/release-pgp-signing.md`.
+
 ## Shipped artifacts
 
 The shipped Eclipse plugin and `terraform-parser.jar` hold zero secrets.

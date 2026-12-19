@@ -167,5 +167,51 @@
 		   </build>
 		</profile>
 
+		<!-- Opt-in PGP signing of the p2 update site. This profile is off by default.
+		     Use -Pbuild,pgp-sign because Maven turns off activeByDefault profiles
+		     when a profile is given on the command line. The default build does not use GPG. -->
+		<profile>
+			<id>pgp-sign</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.eclipse.tycho</groupId>
+						<artifactId>tycho-gpg-plugin</artifactId>
+						<version>${tycho.version}</version>
+						<executions>
+							<execution>
+								<id>sign-p2-artifacts</id>
+								<phase>package</phase>
+								<goals>
+									<goal>sign-p2-artifacts</goal>
+								</goals>
+							</execution>
+						</executions>
+						<configuration>
+							<keyname>${gpg.keyname}</keyname>
+							<skipIfJarsigned>false</skipIfJarsigned>
+							<skipIfJarsignedAndAnchored>false</skipIfJarsignedAndAnchored>
+							<skipBinaries>false</skipBinaries>
+						</configuration>
+					</plugin>
+					<!-- Rebuilds the zip after signing. -->
+					<plugin>
+						<groupId>org.eclipse.tycho</groupId>
+						<artifactId>tycho-p2-repository-plugin</artifactId>
+						<version>${tycho.version}</version>
+						<executions>
+							<execution>
+								<id>archive-signed-repository</id>
+								<phase>verify</phase>
+								<goals>
+									<goal>archive-repository</goal>
+								</goals>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+
    </profiles>  
 </project>  

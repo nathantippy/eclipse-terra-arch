@@ -25,4 +25,5 @@ Build and test only: `./scripts/local-run.sh --build-only` runs `tools/ui-test-x
 
 * Behavior spec: `docs/spec/terraarch.md`. Rule status: `tools/spec-status.sh ../terraform-accumulator`.
 * Threat model (DRAFT): `docs/security/threat-model.md`.
+* PGP signing of the p2 update site (optional): `docs/release-pgp-signing.md`.
 * V2V score evidence: `docs/v2v/`.
