@@ -21,6 +21,31 @@ public final class ProviderStoreFile {
 	private ProviderStoreFile() {
 	}
 
+	/**
+	 * Builds a local embedded H2 file URL for providers.mv.db.
+	 * Rejects a null file, a path that does not end with .mv.db, and a path
+	 * that contains ; or jdbc:h2:tcp: or jdbc:h2:ssl: or INIT= or jndi:.
+	 */
+	public static String buildJdbcUrl(File dbFile) {
+		if (dbFile == null) {
+			throw new IllegalArgumentException("dbFile is null");
+		}
+		String path = dbFile.getAbsolutePath();
+		String suffix = ".mv.db";
+		if (!path.endsWith(suffix)) {
+			throw new IllegalArgumentException("Must end with .mv.db");
+		}
+		if (path.indexOf(';') >= 0
+				|| path.indexOf("jdbc:h2:tcp:") >= 0
+				|| path.indexOf("jdbc:h2:ssl:") >= 0
+				|| path.indexOf("INIT=") >= 0
+				|| path.indexOf("jndi:") >= 0) {
+			throw new IllegalArgumentException("unsafe db path");
+		}
+		String base = path.substring(0, path.length() - suffix.length());
+		return "jdbc:h2:" + base + ";MODE=PostgreSQL;DATABASE_TO_UPPER=false";
+	}
+
 	public static void prepare(File dbFile) throws Exception {
 		if (dbFile == null) {
 			return;
@@ -32,13 +57,7 @@ public final class ProviderStoreFile {
 		if (parent != null && !parent.isDirectory() && !parent.mkdirs()) {
 			throw new IllegalStateException("cannot create " + parent);
 		}
-		String path = dbFile.getAbsolutePath();
-		String suffix = ".mv.db";
-		if (!path.endsWith(suffix)) {
-			throw new IllegalArgumentException("Must end with .mv.db");
-		}
-		String base = path.substring(0, path.length() - suffix.length());
-		String url = "jdbc:h2:" + base + ";MODE=PostgreSQL;DATABASE_TO_UPPER=false";
+		String url = buildJdbcUrl(dbFile);
 		Class.forName("org.h2.Driver");
 		try (Connection connection = DriverManager.getConnection(url, "sa", "");
 				Statement statement = connection.createStatement()) {
