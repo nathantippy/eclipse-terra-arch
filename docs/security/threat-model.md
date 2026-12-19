@@ -1,48 +1,41 @@
 # Terra Architect - threat model
 
-Status: DRAFT 4, 2026-12-17. Nathan accepted the B1 to B6 controls on 2026-12-17.
-A tool wrote this draft from the code. It does not choose a control. Nathan does.
+Status: ACCEPTED, 2026-12-18. Approved by Nathan Tippy.
 Scope: Terra Architect 1.2.0 (Eclipse plugin and standalone product) and the parser library terraform-parser.jar.
 
 ## Single tenant
 
 Terra Architect is single-tenant. Reason: it is a desktop editor. It runs as the local user, in one Eclipse workspace.
 It reads and writes only the local files of that user. It stores no data for another account or customer. It has no server.
+Nathan Tippy accepted this single-tenant statement on 2026-12-18.
 
 ## Boundaries and controls
 
-The column "Control (DRAFT)" is the DRAFT 3 text. It is history. Nathan accepted the B1 to B6 controls on 2026-12-17. The column "ACCEPTED by Nathan on 2026-12-17" is the chosen control for each of those boundaries.
+Nathan Tippy accepted the B1 to B6 controls on 2026-12-17. He accepted the B5 https guard, B7, and B8 on 2026-12-18.
 
-| Id | Boundary | Data that crosses | Control (DRAFT) | ACCEPTED by Nathan on 2026-12-17 | Test |
-|----|----------|-------------------|-----------------|----------------------------|------|
-| B1 | Local files: the editor reads and writes `.tf`, `.tofu`, `.tfvars` and test files in the workspace. | File text in, edits out. | Eclipse workspace file access. Rename and quick fix write through the Eclipse editor and refactoring API, so the user can undo each change. | Rename stores the edit as a TextFileChange on the workspace file (`RenameRefactor.java:182`). The version quick fix calls `doc.replace` on the open editor document (`QuickFixerTerraformVersion.java:60`). | none yet |
-| B2 | Subprocess: the plugin runs `tofu providers schema`. | Provider schema JSON in. | The command runs in a private probe folder. It never runs `init`. It never opens the project backend or state. A timeout stops the process. | The schema process starts with the arguments `providers`, `schema`, and `-json` (`TofuSchemaSource.java:298`). A helper thread calls `destroyForcibly` when the wait exceeds the timeout (`TofuSchemaSource.java:324`). | `tools/assist-test` `SchemaTest.schemaNeverOpensTheBackendOfTheProject` |
-| B3 | Parser input: file text from the user or from third-party modules goes into the parser. | Any bytes. | The parser catches each internal error and returns false (`r[parse.no-throw]`). Content assist stops after 250 ms (`r[assist.time-limit]`). | Content assist waits at most 250 ms and then returns an empty list (`ContentAssistProcessor.java:44`, `ContentAssistProcessor.java:74`). The `ParseBuffer.class` line table in `terraform-parser.jar` lists a `Throwable` at lines 40 to 42, and the caller stores the boolean (`DynamicMarkerSet.java:163`). | `ParseFuzzTest`, `BoundedRunnerTest` |
-| B4 | Install and update: Eclipse p2 gets the plugin from `https://terraarch.net/update` and the Eclipse Marketplace. | Signed plugin jars in. | HTTPS (CloudFront). The jars are signed with jarsigner. | The feature record sets the update URL to `https://terraarch.net/update` (`terra-arch-feature/feature.xml:9`). Profile `image-updates` runs `maven-jarsigner-plugin` (`pom.xml:170`) and uploads bucket `terraarch.net` at path `update` (`update-repo/pom.xml:124`, `update-repo/pom.xml:125`). | none yet |
-| B5 | Browser links: the preference page opens web links (terraarch.net, GitHub issues, GitHub sponsors). | URL out to the system browser. | Fixed URLs in the code. The plugin sends no user data. | The preference page passes three fixed URL strings (`TerraArchPreferencesPages.java:210`, `TerraArchPreferencesPages.java:222`, `TerraArchPreferencesPages.java:236`). `BrowserUtils.launchURL` gives that string to the system browser (`BrowserUtils.java:18`). | none yet |
-| B6 | Git fetch of module sources (network). | Module source URL out. Git files in. | DRAFT. jgit clones a source that starts with `git::`, `github.com/`, or `https://github.com/`. `github.com/` is rewritten to `git::https://` plus the source. `https://github.com/` is rewritten to `git::` plus the source. Any other `git::` URL is cloned as given. `?ref=` is cut off the clone URL. When a ref is present, jgit checks out that name after the clone. The folder is the plugin preference `checkout-folder`. If that preference is empty or the folder is missing, the code creates a temp directory `terraarch_working`. If the folder already has files, jgit opens it and pulls. The job runs only when the module is not already indexed. | An unindexed module starts the Eclipse job `Fetch module` and passes `getCheckoutFolder` (`DeepReview.java:129`, `DeepReview.java:135`). `getCheckoutFolder` returns the saved `checkout-folder` or a new temp directory `terraarch_working` (`TerraArchActivator.java:267`, `TerraArchActivator.java:279`). | none yet |
+| Id | Boundary | Data that crosses | ACCEPTED control | Test |
+|----|----------|-------------------|------------------|------|
+| B1 | Local files: the editor reads and writes `.tf`, `.tofu`, `.tfvars` and test files in the workspace. | File text in, edits out. | Accepted by Nathan Tippy on 2026-12-17. Rename stores the edit as a TextFileChange on the workspace file (`RenameRefactor.java:187`). The version quick fix calls `doc.replace` on the open editor document (`QuickFixerTerraformVersion.java:64`). | `B1LocalFileBoundaryTest` |
+| B2 | Subprocess: the plugin runs `tofu providers schema`. | Provider schema JSON in. | Accepted by Nathan Tippy on 2026-12-17. The schema process starts with the arguments `providers`, `schema`, and `-json` (`TofuSchemaSource.java:302`). A helper thread calls `destroyForcibly` when the wait exceeds the timeout (`TofuSchemaSource.java:329`). The command runs in a private probe folder. | `SchemaTest.schemaNeverOpensTheBackendOfTheProject` |
+| B3 | Parser input: file text from the user or from third-party modules goes into the parser. | Any bytes. | Accepted by Nathan Tippy on 2026-12-17. Content assist waits at most 250 ms (`ContentAssistProcessor.java:50`) and then returns an empty list (`ContentAssistProcessor.java:72`). The parser catches throwables (`r[parse.no-throw]`). | `ParseFuzzTest` and `BoundedRunnerTest` |
+| B4 | Install and update: Eclipse p2 gets the plugin from `https://terraarch.net/update` and the Eclipse Marketplace. | Signed plugin jars in. | Accepted by Nathan Tippy on 2026-12-17. The feature record sets the update URL to `https://terraarch.net/update` (`terra-arch-feature/feature.xml:9`). Profile `image-updates` runs `maven-jarsigner-plugin` (`pom.xml:170`) and uploads bucket `terraarch.net` at path `update` (`update-repo/pom.xml:124`, `update-repo/pom.xml:125`). | `B4UpdateSiteBoundaryTest` |
+| B5 | Browser links: the preference page opens web links (terraarch.net, GitHub issues, GitHub sponsors). | URL out to the system browser. | Accepted by Nathan Tippy on 2026-12-17 for the three fixed URL strings. Accepted by Nathan Tippy on 2026-12-18 for the https guard. The preference page names `https://terraarch.net/update` (`TerraArchPreferencesPages.java:214`), `https://github.com/nathantippy/eclipse-terra-arch/issues` (`TerraArchPreferencesPages.java:226`), and `https://github.com/sponsors/kmf-lab` (`TerraArchPreferencesPages.java:240`). `BrowserUtils.launchURL` returns at once when `BrowserUrlGuard.isAllowedUrl` is false (`BrowserUtils.java:24`). | `B5BrowserUrlBoundaryTest` and `SecurityBoundaryWorkbenchTest` |
+| B6 | Git fetch of module sources (network). | Module source URL out. Git files in. | Accepted by Nathan Tippy on 2026-12-17. An unindexed module starts the Eclipse job `Fetch module` and passes `getCheckoutFolder` (`DeepReview.java:135`, `DeepReview.java:140`). `getCheckoutFolder` returns the saved `checkout-folder` or a new temp directory `terraarch_working` (`TerraArchActivator.java:270`, `TerraArchActivator.java:285`). `GitUtil.clone` keeps submodules off (`GitUtil.java:76`). | `GitBoundaryTest` |
+| B7 | Lock file: the plugin reads `.terraform.lock.hcl` as text. | Lock file text in. Provider versions out. | Accepted by Nathan Tippy on 2026-12-18. `LockFileVersions` parses lock-file text only. It does not write files and it does not run a command. `QuickFixerProviderVersion` reads the lock file at `QuickFixerProviderVersion.java:205`. | `B7LockFileBoundaryTest` |
+| B8 | Local H2 store: `providers.mv.db` via `ProviderStoreFile` and `StorageCache`. | Provider version rows in a local file. | Accepted by Nathan Tippy on 2026-12-18. `ProviderStoreFile.buildJdbcUrl` builds only a local embedded `jdbc:h2:` file URL (`ProviderStoreFile.java:29`). H2 is the separate OSGi bundle `com.h2database`. A tampered file fails closed. | `B8ProviderStoreBoundaryTest` and `H2BundleTest.storageCacheStoresAndReadsAVersion` and `StorageTamperIntegrityTest` |
 
-Open action, B1: No test yet. Add a test that rename stores the edit as a TextFileChange on the workspace file. Add a test that the version quick fix calls doc.replace on the open editor document.
-
-Open action, B4: No test yet. Add a test or a CI check that the feature record sets the update URL to https://terraarch.net/update. Add a check that profile image-updates runs maven-jarsigner-plugin.
-
-Open action, B5: No test yet. Add a test that the preference page passes the three fixed URL strings. The test must show that BrowserUtils.launchURL gives that string to the system browser.
-
-Open action, B6: No test yet. Add a boundary test that an unindexed module starts the Eclipse job Fetch module. The test must show that getCheckoutFolder returns the saved checkout-folder or a new temp directory terraarch_working.
 
 B6 call path, read from the code:
 
-`IndexModuleFile` schedules its inner class `DeepThought` (`IndexModuleFile.java:97`, `:125`, `:153`). That job calls `DeepReview.deepReview` (`IndexModuleFile.java:45`). The separate class `net.terraarch.index.DeepThought` has the same call (`DeepThought.java:45`). Nothing in this repo constructs that class.
+`IndexModuleFile` schedules its inner class `DeepThought` (`IndexModuleFile.java:101`, `:129`, `:157`). That job calls `DeepReview.deepReview` (`IndexModuleFile.java:49`). The separate class `net.terraarch.index.DeepThought` has the same call (`DeepThought.java:49`). Nothing in this repo constructs that class.
 
-`DeepReview.deepReview` is at `DeepReview.java:41`. It calls `runPrimaryActions` (`DeepReview.java:50`). For a module block with a source, if the module is not indexed, it schedules an Eclipse Job named `Fetch module …` (`DeepReview.java:129`). The job waits a random 0 to 7 seconds (`DeepReview.java:127`, `:139`). The job calls `indexModuleFromSource` (`DeepReview.java:134`) and passes `getCheckoutFolder()` (`DeepReview.java:135`).
+`DeepReview.deepReview` is at `DeepReview.java:46`. It calls `runPrimaryActions` (`DeepReview.java:55`). For a module block with a source, if the module is not indexed, it schedules an Eclipse Job named `Fetch module` (`DeepReview.java:135`). The job waits a random 0 to 7 seconds (`DeepReview.java:132`, `:144`). The job calls `indexModuleFromSource` (`DeepReview.java:139`) and passes `getCheckoutFolder()` (`DeepReview.java:140`).
 
-`StructureDataModule.indexModuleFromSource` is at `StructureDataModule.java:255`. `gitURL` accepts `git::` (`:390`), `github.com/` (`:397`), and `https://github.com/` (`:400`). `?ref=` is split off at `:276`. The clone is `GitUtil.clone` at `:289`. The checkout is `git.checkout().setName(ref)` at `:294`. The comment on `:289` says the folder is outside the workspace. A saved `checkout-folder` is used as stored (`TerraArchActivator.java:264`). The code does not check that a saved path is outside the workspace. The default is a temp directory (`TerraArchActivator.java:279`).
+`StructureDataModule.indexModuleFromSource` is at `StructureDataModule.java:85`. It calls `StructureDataModuleProposals.indexModuleFromSource` (`StructureDataModule.java:86`). `gitURL` accepts `git::` (`StructureDataModuleProposals.java:339`), `github.com/` (`:346`), and `https://github.com/` (`:349`). `?ref=` is split off at `:225`. The clone is `GitUtil.clone` at `:238`. The checkout is `git.checkout().setName(ref)` at `:243`. The comment on `:238` says the folder is outside the workspace. A saved `checkout-folder` is used as stored (`TerraArchActivator.java:273`). The code does not check that a saved path is outside the workspace. The default is a temp directory (`TerraArchActivator.java:285`).
 
-`GitUtil.clone` is at `GitUtil.java:39`. It uses jgit `Git.cloneRepository` (`:71`). It strips a leading `git::` before the clone (`:67`). Submodules are off (`:72`). If the target folder already has files, it opens that repo and pulls (`:54`).
+`GitUtil.clone` is at `GitUtil.java:43`. It uses jgit `Git.cloneRepository` (`GitUtil.java:75`). It strips a leading `git::` before the clone (`GitUtil.java:71`). Submodules are off (`GitUtil.java:76`). If the target folder already has files, it opens that repo and pulls (`GitUtil.java:59`).
 
-`StructureDataModuleTest.testModuleSource` calls `indexModuleFromSource` with a `git::` URL. Its only assertion is `assertTrue(true)` before the call. It does not check the clone. No boundary test yet.
-
-Line check on 2026-12-17, from files in this repo. `DeepThought` is the inner class at `IndexModuleFile.java:36`. Its `run` method calls `DeepReview.deepReview` at `IndexModuleFile.java:45`. Lines 97, 125, and 153 call `bumpJob`. `DeepReview.java:50` is the call to `runPrimaryActions`. The method `runPrimaryActions` starts at `DeepReview.java:58`. `GitUtil` in this repo is the class file `com/javanut/terraform/provider/gitfetch/GitUtil.class` inside `terraform-parser.jar`. `javap` shows `GitUtil.clone(String, String)` and the return type `org.eclipse.jgit.api.Git`. This draft did not open `GitUtil.java` or `StructureDataModule.java`. Those line numbers stay as the DRAFT 3 text.
+The B6 boundary test is `GitBoundaryTest`. It clones a local folder, keeps submodules empty, and leaves a sibling folder as it was.
 
 ## Dependency scan
 
@@ -90,35 +83,26 @@ The netty list is cut at 6 by score, as this document's rule asks. Where scores 
 
 Source of the earlier run: the Maven log `/home/user/v2v-logs/depcheck4.log` (gate lines) and the CSV report `/home/user/v2v-logs/depcheck4-report/dependency-check-report.csv`. The two agree: the same 58 CVE ids score 7.0 or more in both, with the same scores.
 
-## Scan scope (DRAFT for Nathan to confirm)
+## Scan scope
 
-DRAFT. Nathan must confirm this whole section. It changes which findings count as shipped.
+Nathan Tippy confirmed this section on 2026-12-18.
 
-Which jars the scan saw, and whether the plugin jar contains them:
+The dependency scan runs over the whole accumulator build. The 2026-12-17 scan reports 0 CVSS scores of 7.0 or more. The accumulator backend is not deployed. None of the 5 scanned jars is shaded into `terraform-parser.jar`. H2 is the separate OSGi bundle `com.h2database`. jgit comes from the Eclipse OSGi runtime.
 
 | Jar | Ships in the plugin? | Why |
 |-----|----------------------|-----|
 | jgit 6.10.1.202505221210-r | The class files are absent from `terraform-parser.jar`. The plugin still requires the Eclipse bundle. | `terra-arch/META-INF/MANIFEST.MF:29` lists `org.eclipse.jgit` in `Require-Bundle`. The plugin uses the jgit bundle of the user's Eclipse install. The jgit in the scan is the accumulator build copy. |
-| h2 2.5.252 | No class path `org/h2` in `terraform-parser.jar`. | `unzip -l` on 2026-12-17 shows zero matching paths. DRAFT 3 cited `readme.txt`: H2 is not embedded. |
-| jackson-databind 2.18.12 | No path containing `jackson` in `terraform-parser.jar`. | `unzip -l` on 2026-12-17 shows zero matching paths. DRAFT 3 said this jar arrives with the AWS SDK and that AWS is not embedded. |
-| netty-transport 4.1.142.Final | No path `io/netty` in `terraform-parser.jar`. | `unzip -l` on 2026-12-17 shows zero matching paths. DRAFT 3 said this jar arrives with the AWS SDK `netty-nio-client`. |
-| plexus-utils 3.6.1 | No path `org/codehaus/plexus` in `terraform-parser.jar`. | `unzip -l` on 2026-12-17 shows zero matching paths. DRAFT 3 said this jar arrives with `maven-artifact` and that the accumulator backend is not deployed. |
+| h2 2.5.252 | No class path `org/h2` in `terraform-parser.jar`. H2 ships as bundle `com.h2database` (`terra-arch-feature/feature.xml:19`). | `unzip -l` on 2026-12-17 shows zero matching paths in `terraform-parser.jar`. |
+| jackson-databind 2.18.12 | No path containing `jackson` in `terraform-parser.jar`. | `unzip -l` on 2026-12-17 shows zero matching paths. |
+| netty-transport 4.1.142.Final | No path `io/netty` in `terraform-parser.jar`. | `unzip -l` on 2026-12-17 shows zero matching paths. |
+| plexus-utils 3.6.1 | No path `org/codehaus/plexus` in `terraform-parser.jar`. | `unzip -l` on 2026-12-17 shows zero matching paths. The accumulator backend is not deployed. |
 
-`Bundle-ClassPath` in `MANIFEST.MF` is `.` plus `lib/terraform-parser.jar` (`MANIFEST.MF:33` to `MANIFEST.MF:34`). That is the plugin classpath entry for libraries.
+`Bundle-ClassPath` in `MANIFEST.MF` is `.` plus `lib/terraform-parser.jar` (`MANIFEST.MF:35` to `MANIFEST.MF:36`). That is the plugin classpath entry for libraries.
 `unzip -l terra-arch/lib/terraform-parser.jar` on 2026-12-17: zero paths contain `org/h2`, `jackson`, `io/netty`, `org/eclipse/jgit`, or `org/codehaus/plexus`.
-
-DRAFT 3 also recorded a shade log for the old versions. That log listed these exclusions: `org.codehaus.plexus:plexus-utils:2.0.6` (log line 42), `com.fasterxml.jackson.core:jackson-databind:2.10.5.1` (line 49), `io.netty:netty-transport:4.1.53.Final` (line 69), `org.eclipse.jgit:org.eclipse.jgit:5.9.0.202009080501-r` (line 82), and `com.h2database:h2:1.3.168` (line 86). This draft did not read a new shade log for `bfde438`.
-
-Two of the "why" entries still rest on words from DRAFT 3. "jackson-databind and netty arrive with the AWS SDK" and "plexus-utils arrives with maven-artifact" were facts Nathan supplied then. The `unzip -l` result is the check from this draft. Nathan to confirm whether the accumulator backend is deployed.
-
-DRAFT statement for Nathan to confirm or strike:
-"The dependency scan runs over the whole accumulator build. The 2026-12-17 scan reports one CVE, on org.eclipse.jgit 6.10.1.202505221210-r. `unzip -l` of `terraform-parser.jar` shows no class path for h2, jackson, netty, jgit, or plexus. The plugin gets jgit from the Eclipse OSGi runtime through `Require-Bundle: org.eclipse.jgit` (`MANIFEST.MF:29`). The jgit version in a user install is the Eclipse bundle version, not the accumulator jar version. Nathan to confirm whether that holds, and whether it lowers any finding below."
-
-Nathan must also settle what the scan covers. See open questions 4 and 5.
 
 ## Findings
 
-F1. The Comodo code-signing certificate used by jarsigner is expired. Severity LOW. Nathan decided this on 2026-12-01. It affects B4 (install and update). Eclipse shows the jars as signed by an expired certificate. Integrity still relies on HTTPS. Status: open. Owner: Nathan.
+F1. The Comodo code-signing certificate used by jarsigner is expired. Severity LOW. Nathan Tippy accepted this as LOW on 2026-12-18. It affects B4 (install and update). Eclipse shows the jars as signed by an expired certificate. Integrity relies on HTTPS from `https://terraarch.net/update` and CloudFront, plus the jarsigner check, until cert renewal on a future release. Status: accepted as LOW. Owner: Nathan.
 
 F2 to F6 come from the dependency scan. DRAFT 3 left each one open. On 2026-12-17 the jars were upgraded at `bfde438`. Nathan said yes. The new scan has 0 rows at CVSS 7.0 or more. Each finding below keeps its DRAFT 3 text as history.
 
@@ -162,12 +146,12 @@ F6. plexus-utils. Old version 2.0.6. New version 3.6.1. Historical severity CRIT
 - Owner: Nathan.
 - Accept-until: not used. The finding is closed by the upgrade.
 
-F7. CVE-2025-4949 on org.eclipse.jgit 6.10.1.202505221210-r. Severity MEDIUM. CVSS v3 base score 5.3. The same report row has CVSS v4 base score 6.8. Both scores are under 7.0. Affects B6 (git fetch of module sources). Status: open. This item is below the CVSS 7 gate.
+F7. CVE-2025-4949 on org.eclipse.jgit 6.10.1.202505221210-r. Severity MEDIUM. CVSS v3 base score 5.3. The same report row has CVSS v4 base score 6.8. Both scores are under 7.0. Affects B6 (git fetch of module sources). Status: accepted by Nathan Tippy on 2026-12-18. This item is below the CVSS 7 gate. It is not reachable via `GitUtil.clone`. The runtime uses the Eclipse jgit bundle.
 - What it is: The report says Eclipse JGit versions 7.2.0.202503040940-r and older have an XML external entity flaw in `ManifestParser` (the repo command) and in the Amazon S3 transport class. The tool severity is MEDIUM.
-- Upgrade path in the report: the CPE ranges end before 5.13.4, before 6.10.1.202505221210, before 7.0.1.202505221510, before 7.1.1.202505221757, and before 7.2.1.202505142326. The scanned file is `org.eclipse.jgit-6.10.1.202505221210-r.jar`. The tool still reports CVE-2025-4949 on that file. The report links the release pages for 5.13.4, 6.10.1, 7.0.1, 7.1.1, and 7.2.1. Decision: Nathan to decide.
+- Upgrade path in the report: the CPE ranges end before 5.13.4, before 6.10.1.202505221210, before 7.0.1.202505221510, before 7.1.1.202505221757, and before 7.2.1.202505142326. The scanned file is `org.eclipse.jgit-6.10.1.202505221210-r.jar`. The tool still reports CVE-2025-4949 on that file. The report links the release pages for 5.13.4, 6.10.1, 7.0.1, 7.1.1, and 7.2.1.
 - Ship note: `unzip -l` shows no `org/eclipse/jgit` path in `terraform-parser.jar`. `MANIFEST.MF:29` requires the Eclipse bundle `org.eclipse.jgit`. The version in a user install is that bundle. `GitUtil.clone` in the parser jar returns `org.eclipse.jgit.api.Git`.
 - Owner: Nathan.
-- Accept-until: Nathan to set.
+- Accept-until: 2027-06-18.
 
 ## Open questions for Nathan
 
@@ -177,13 +161,43 @@ Answered 2026-12-01:
 2. The plugin does use git fetch to read remote module sources. That network boundary is B6.
 3. Is a dependency scan (OWASP dependency-check) wanted in the build? Yes. It is now an opt-in profile in `../terraform-accumulator/accumulator/pom.xml`. A recorded key-less run on 2026-12-01 at 23:54 CT ended in BUILD FAILURE at the CVSS 7 gate. A later run on 2026-12-17 at 08:33 CT ended in BUILD SUCCESS. See the Dependency scan section.
 
-Still open:
+Answered 2026-12-18:
 
-4. Scan scope: should the scan cover the whole accumulator build, or only the jars that ship in `terraform-parser.jar`? DRAFT evidence for the second option is in the Scan scope section. Nathan to choose.
-5. The upgrades of h2, jackson-databind, netty-transport, jgit, and plexus-utils are done at `bfde438`. Nathan said yes on 2026-12-17. Old and new versions are in F2 to F6. The 2026-12-17 scan has 0 rows at CVSS 7.0 or more. CVE-2025-4949 on jgit 6.10.1.202505221210-r remains open as F7. Nathan to decide that item.
-6. Will Nathan get a free NVD API key so the scan can run in the pipeline? Without a key the NVD update took 1,775,953 ms (about 29 minutes) in the 2026-12-01 run. Nathan to say yes or no.
+4. Scan scope: the scan covers the whole accumulator build. Nathan Tippy confirmed this on 2026-12-18. See the Scan scope section.
+5. The upgrades of h2, jackson-databind, netty-transport, jgit, and plexus-utils are done at `bfde438`. Nathan said yes on 2026-12-17. Old and new versions are in F2 to F6. The 2026-12-17 scan has 0 rows at CVSS 7.0 or more. CVE-2025-4949 on jgit 6.10.1.202505221210-r is accepted as F7 on 2026-12-18.
+6. `-Pdependency-check` stays local and opt-in without an NVD API key for now. Nathan Tippy decided this on 2026-12-18.
+
+Zero open questions remaining.
 
 ## Stakeholders
 
-Builders (Nathan Tippy, KMF). Users (Eclipse users who edit Terraform and OpenTofu). Data subjects: none known, the plugin stores no personal data. Governments and regulators: none known.
-Nathan to confirm each line.
+### Builders
+
+Builders are Nathan Tippy and KMF. They build, sign, and upload the plugin.
+Threats: a stolen signing keystore, stolen AWS S3 release credentials, or a tampered update site.
+Controls: the keystore stays off git (secret inventory item 1). AWS credentials stay in a local profile or CI env (item 2). B4 keeps the update URL on `https://terraarch.net/update` and signs jars with jarsigner.
+
+### Users
+
+Users are Eclipse users who edit Terraform and OpenTofu.
+Threats: a crafted workspace file, a crafted lock file, a crafted git module, a tampered `providers.mv.db`, or an unsafe browser URL.
+Controls: B1 local file edits, B2 private schema probe, B3 parser catch and 250 ms assist limit, B5 https browser guard, B6 git clone with submodules off, B7 read-only lock parse, B8 local embedded H2 URL.
+
+### Data subjects
+
+The plugin stores no personal data of another person. It runs as the local user.
+Threat: a module clone or a browser link could send a local path or a user string off the machine.
+Controls: B5 opens only fixed https URLs and sends no user data. B6 clones into `checkout-folder` or temp `terraarch_working`. The product is single tenant.
+
+### Governments and regulators
+
+No government system is in scope. The plugin is a desktop editor.
+Threat: a signed update could be replaced, or a dependency CVE could ship.
+Controls: B4 HTTPS update site and jarsigner. The 2026-12-17 scan has 0 CVSS scores of 7.0 or more. F1 is accepted as LOW until cert renewal. F7 is accepted until 2027-06-18.
+
+## Supporting security records
+
+- [io-scan.md](io-scan.md) lists every I/O entry point and maps it to B1 through B8.
+- [secret-inventory.md](secret-inventory.md) lists the 4 local and CI credentials by storage place only.
+- [red-team.md](red-team.md) records the 4 attack scenarios and the controls Nathan Tippy chose on 2026-12-18.
+

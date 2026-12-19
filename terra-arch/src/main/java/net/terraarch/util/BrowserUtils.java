@@ -16,7 +16,17 @@ public class BrowserUtils {
 
 	private static final ILog logger = Platform.getLog(BrowserUtils.class);
 
+	public static boolean isAllowedUrl(String url) {
+		return BrowserUrlGuard.isAllowedUrl(url);
+	}
+
 	public static void launchURL(String url) {
+		if (!isAllowedUrl(url)) {
+			if (logger != null) {
+				logger.error("refused a browser URL that is not https");
+			}
+			return;
+		}
 	    if(Desktop.isDesktopSupported()){
 	        try {
 	            Desktop.getDesktop().browse(new URI(url));
