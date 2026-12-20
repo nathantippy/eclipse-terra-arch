@@ -28,6 +28,15 @@ This work did not read a keystore, a `.p12` file, `local-build.sh`, `keystore-ta
 
 The optional release PGP private key stays in the owner's GnuPG home. It is never in git. See `docs/release-pgp-signing.md`.
 
+The release PGP passphrase is stored in AWS Secrets Manager as `terraarch/release/pgp-passphrase` in `us-east-2`.
+`scripts/release-pgp-setup.sh` creates that secret.
+`scripts/release-pgp-build.sh` reads that secret.
+The passphrase is never in git. The scripts never print it.
+The setup script uses `secretsmanager:DescribeSecret`, `secretsmanager:CreateSecret`, and `secretsmanager:PutSecretValue`.
+The build script uses `secretsmanager:GetSecretValue`.
+The three IAM actions for the secret value are `secretsmanager:CreateSecret`, `secretsmanager:PutSecretValue`, and `secretsmanager:GetSecretValue`.
+
+
 ## Shipped artifacts
 
 The shipped Eclipse plugin and `terraform-parser.jar` hold zero secrets.
