@@ -36,6 +36,10 @@ The setup script uses `secretsmanager:DescribeSecret`, `secretsmanager:CreateSec
 The build script uses `secretsmanager:GetSecretValue`.
 The three IAM actions for the secret value are `secretsmanager:CreateSecret`, `secretsmanager:PutSecretValue`, and `secretsmanager:GetSecretValue`.
 
+The backup of the release PGP private key is stored in AWS Secrets Manager as `terraarch/release/pgp-private-key` in `us-east-2`.
+`scripts/release-pgp-restore.sh` reads that secret and the passphrase secret.
+The private key backup is stored encrypted with its passphrase. It is never in git.
+
 
 ## Shipped artifacts
 

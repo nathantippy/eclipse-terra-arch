@@ -74,6 +74,57 @@ Flags:
 - `--local-test-dir DIR` turns on local test mode.
 - `--help` shows the help text.
 
+### scripts/release-pgp-restore.sh
+
+Run this script to set up a new machine. It restores the release PGP private key from AWS Secrets Manager.
+
+    scripts/release-pgp-restore.sh
+
+The script reads two secrets in `us-east-2`:
+
+- `terraarch/release/pgp-private-key` holds the private key backup.
+- `terraarch/release/pgp-passphrase` holds the passphrase.
+
+The backup secret sits next to the passphrase secret. The private key backup is stored encrypted with its passphrase.
+
+The script writes each secret to a private temp file. It never prints the passphrase. It never prints the private key.
+
+The key secret may hold an armored private key. It may also hold base64 of that armored key. The script accepts both forms.
+
+The script creates the GnuPG home with mode 700 if that directory is missing. The default GnuPG home is the current `GNUPGHOME` value. If `GNUPGHOME` is unset, the default is `$HOME/.gnupg`.
+
+If a secret key with the same fingerprint already exists, the script still imports the key. Import of an existing key is fine.
+
+The script then imports the key and reads the first secret key fingerprint.
+
+By default it signs a dummy message with that key. Pass `--no-verify-sign` to skip that check.
+
+It prints only these lines:
+
+    Restored fingerprint: <FPR>
+    Next: scripts/release-pgp-build.sh --key-id <FPR>
+
+It also prints one line that the sign check passed or was skipped.
+
+Then run:
+
+    scripts/release-pgp-build.sh --key-id <FPR>
+
+Flags:
+
+- `--key-secret-id ID` sets the AWS secret name for the private key backup. Default: `terraarch/release/pgp-private-key`.
+- `--passphrase-secret-id ID` sets the AWS secret name for the passphrase. Default: `terraarch/release/pgp-passphrase`.
+- `--region REGION` sets the AWS region. Default: `us-east-2`.
+- `--profile NAME` sets an optional AWS CLI profile.
+- `--gnupg-home DIR` sets the GnuPG home. Default: current `GNUPGHOME`, else `$HOME/.gnupg`.
+- `--verify-sign` turns the sign check on. This is the default.
+- `--no-verify-sign` skips the sign check.
+- `--help` shows the help text.
+
+The restore script needs this IAM action:
+
+- `secretsmanager:GetSecretValue` on `arn:aws:secretsmanager:us-east-2:478534051034:secret:terraarch/release/*`
+
 ### Local test mode
 
 Local test mode keeps the key and the passphrase in a test directory. The scripts do not call AWS.
@@ -87,7 +138,9 @@ Build reads `DIR/passphrase.txt`. It uses `DIR/gnupg` as the GnuPG home. It pass
 
 ### AWS secret and IAM
 
-The default secret name is `terraarch/release/pgp-passphrase`. The default region is `us-east-2`.
+The default passphrase secret name is `terraarch/release/pgp-passphrase`. The default region is `us-east-2`.
+
+The private key backup is in AWS Secrets Manager as `terraarch/release/pgp-private-key` in `us-east-2`. That secret sits next to `terraarch/release/pgp-passphrase`.
 
 The setup script needs these IAM actions:
 
@@ -98,6 +151,10 @@ The setup script needs these IAM actions:
 The build script needs this IAM action:
 
 - `secretsmanager:GetSecretValue`
+
+The restore script needs this IAM action:
+
+- `secretsmanager:GetSecretValue` on `arn:aws:secretsmanager:us-east-2:478534051034:secret:terraarch/release/*`
 
 The three write and read actions for the secret value are `secretsmanager:CreateSecret`, `secretsmanager:PutSecretValue`, and `secretsmanager:GetSecretValue`.
 
