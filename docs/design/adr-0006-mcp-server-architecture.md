@@ -26,6 +26,8 @@ SubsystemsDesign section 9.4 in `docs/v2v/SKILL.md` starts the soft file-size ba
 
 Nathan Tippy approved five locked decisions on 2026-12-21. The behavior contract is `docs/spec/mcp.md`. Trust Boundary B9 is drafted in `docs/security/mcp-b9-boundary.md`. `docs/spec/terraarch.md` and `docs/security/threat-model.md` stay unchanged by this ADR.
 
+Note 2026-12-21: Nathan Tippy approved a revised MCP tool catalog of 11 tools. The catalog lives in `docs/spec/mcp.md` version 0.2.0.
+
 ## Decision
 
 Nathan Tippy approved these five decisions on 2026-12-21.
@@ -36,11 +38,13 @@ Nathan Tippy approved these five decisions on 2026-12-21.
 
 3. The standalone CLI uses its own `providers.mv.db` file in v1, for example `~/.terraarch/mcp/providers.mv.db`, to avoid H2 file lock conflicts with Eclipse.
 
-4. MCP is read-only by default. Mutating tools (`rename_apply`, `rename_batch_apply`, `quickfix_apply`, `module_fetch`) need an explicit opt-in flag (`--allow-mutate`) or an Eclipse preference.
+4. MCP is read-only by default. The tools `rename` and `quickfix` use `dry_run: true` by default. `dry_run: false` needs an explicit opt-in flag (`--allow-mutate`) or an Eclipse preference.
 
 5. Embedded Eclipse mode uses Streamable HTTP on `127.0.0.1` with a per-session token stored in a mode-600 `mcp-endpoint.json` file, deleted on shutdown.
 
 The standalone CLI speaks MCP JSON-RPC 2.0 over stdio. Java 21 is the single runtime dependency. The CLI requires `--workspace <dir>`.
+
+The approved v1 catalog has 11 tools. Nine tools are read-only. `rename` and `quickfix` default to `dry_run: true`. v1 has no `module_fetch` tool. The standalone CLI does not need jgit in v1.
 
 ## Rejected choices
 
@@ -56,9 +60,11 @@ Proposal: share the Eclipse state `providers.mv.db` with the CLI and leave the U
 
 Proposal: share the file and add `AUTO_SERVER=TRUE`. Reason: v1 keeps separate files. A later share would need `AUTO_SERVER=TRUE` or a read-only second open, and would need to stop the silent memory fallback for that path.
 
-Proposal: turn all MCP tools on, including rename, quick-fix apply, and module fetch. Reason: humans confirm rename in a wizard today. An LLM should not write files until the operator opts in. Preview methods stay available.
+Proposal: turn all MCP tools on, including `rename` and `quickfix` with `dry_run: false`. Reason: humans confirm rename in a wizard today. An LLM should not write files until the operator opts in. Preview with `dry_run: true` stays available.
 
 Proposal: ship no mutating tools in v1. Reason: preview plus explicit opt-in keeps the human confirm step and still lets an operator apply edits.
+
+Proposal: include `module_fetch` in v1. Reason: network git clone stays out of v1. The standalone CLI then needs no jgit.
 
 Proposal: use SSE on `127.0.0.1` as the Eclipse transport. Reason: Streamable HTTP is the current MCP HTTP shape. SSE was an acceptable second choice. Nathan locked Streamable HTTP.
 
@@ -72,7 +78,7 @@ H2 stays out of `terraform-parser.jar`. The standalone layout puts the H2 jar be
 
 The CLI opens its own `providers.mv.db`. Eclipse keeps `providers.mv.db` in the plugin state folder. v1 does not add `AUTO_SERVER`.
 
-Default MCP tools are read-only. `rename_apply`, `rename_batch_apply`, `quickfix_apply`, and `module_fetch` stay off until `--allow-mutate` or the Eclipse preference is on.
+Default MCP tools are read-only. `rename` and `quickfix` stay on `dry_run: true` until `--allow-mutate` or the Eclipse preference is on. `dry_run: false` then may write files.
 
 Eclipse MCP binds `127.0.0.1`. Discovery uses `mcp-endpoint.json` with mode 0600 and a per-session token. The plugin deletes that file on shutdown.
 
@@ -82,8 +88,8 @@ Trust Boundary B9 covers CLI stdio and Eclipse loopback Streamable HTTP. The dra
 
 New MCP source files stay at or under 20 KB. Soft size starts above 20480 bytes. Transport, method table, and workspace I/O live in separate files. Each new file has a top comment that says why the file exists.
 
-`module_fetch` needs jgit on the standalone classpath, or the method stays unavailable. `terraform-parser.jar` includes `GitUtil` classes and does not include jgit classes.
+v1 has no `module_fetch` tool. jgit is not needed in the standalone CLI in v1. `terraform-parser.jar` includes `GitUtil` classes and does not include jgit classes.
 
 ## Date
 
-2026-12-21 (accepted by Nathan Tippy on 2026-12-21).
+2026-12-21 (accepted by Nathan Tippy on 2026-12-21). Catalog revised to 11 tools on 2026-12-21, approved by Nathan Tippy.

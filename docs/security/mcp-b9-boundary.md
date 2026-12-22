@@ -10,11 +10,13 @@ No MCP server exists today. The plugin has no `ServerSocket`. `docs/security/io-
 
 The MCP behavior contract is `docs/spec/mcp.md`. ADR 0006 records the locked architecture.
 
+The approved v1 catalog has 11 tools. Nine tools are read-only. Mutating paths are `rename` and `quickfix` with `dry_run: false`. Those paths need `--allow-mutate` in the CLI or the Eclipse opt-in preference.
+
 ## Boundary
 
 | Id | Boundary | Data that crosses | DRAFT control | Test |
 |----|----------|-------------------|---------------|------|
-| B9 | MCP local server: CLI stdio and Eclipse loopback Streamable HTTP. An LLM client talks to the local MCP core. | Tool calls in. Structured results out. Optional edits. Optional module fetch. | DRAFT, 2026-12-21. Bind only `127.0.0.1` in Eclipse mode. Standalone uses stdio only. Origin check plus a per-session bearer token in a mode-600 `mcp-endpoint.json` file. Confine every path to the canonical workspace root. Default tool set is read-only. Mutating tools need explicit opt-in (`--allow-mutate` or an Eclipse preference). Exclude `.tfstate`. Keep secrets out of MCP config, logs, and results. | Planned tests named below. Those tests do not exist yet. |
+| B9 | MCP local server: CLI stdio and Eclipse loopback Streamable HTTP. An LLM client talks to the local MCP core. | Tool calls in. Structured results out. Optional edits from `rename` or `quickfix` with `dry_run: false`. | DRAFT, 2026-12-21. Bind only `127.0.0.1` in Eclipse mode. Standalone uses stdio only. Origin check plus a per-session bearer token in a mode-600 `mcp-endpoint.json` file. Confine every path to the canonical workspace root. Default tool set is read-only. Mutating paths need explicit opt-in (`--allow-mutate` or an Eclipse preference). Exclude `.tfstate`. Keep secrets out of MCP config, logs, and results. | Planned tests named below. Those tests do not exist yet. |
 
 B9 sits beside the accepted boundaries:
 
@@ -32,12 +34,12 @@ B9 sits beside the accepted boundaries:
 How MCP uses the existing boundaries:
 
 - B1: MCP reads the same workspace files. Mutating methods write the same files. Eclipse mode must keep undo. Standalone mode writes files only after opt-in. Path confinement is required.
-- B2: `schema_refresh` and `schema_status` may run the same `providers schema -json` probe. Same args, same timeout, same private probe folder, never init.
-- B3: MCP sends file text into `ParseBuffer` and `HclLexer`. Keep `r[parse.no-throw]`. Keep a time limit on complete and parse when the caller asks for one.
+- B2: `provider_schema` with `refresh: true` may run the same `providers schema -json` probe. Same args, same timeout, same private probe folder, never init.
+- B3: MCP sends file text into `ParseBuffer` and `HclLexer`. Keep `r[parse.no-throw]`. Keep a time limit on parse when the caller asks for one.
 - B4: MCP jars that ship on the update site follow the same signed p2 path. Standalone jars need their own ship path. This draft does not change B4.
 - B5: MCP does not open a browser.
-- B6: `module_fetch` is the same git clone path. Default off. Submodules stay off.
-- B7: `lockfile_versions` reads lock text only. No write. No command.
+- B6: v1 MCP has no network git clone tool. IDE git fetch stays on B6. A later MCP fetch tool would stay default off, with submodules off. That tool is deferred past v1.
+- B7: `provider_versions` reads lock text only. No write. No command.
 - B8: MCP may read `StorageCache`. It must keep the local embedded URL rules. It must not add tcp or ssl URLs. The CLI uses its own `providers.mv.db` in v1.
 
 ## Threats
@@ -58,15 +60,15 @@ Standalone stdio trusts the parent process that started `terraarch-mcp`. Eclipse
 
 A tool call can pass `../` or an absolute path. Without canonical confinement, MCP could read or write files outside the workspace.
 
-### Unintended file mutation or network fetch
+### Unintended file mutation
 
-Mutating tools can rename text, apply a quick fix, or clone a git module. An LLM client could write files or start a network fetch without a human confirm step.
+Mutating tools can rename text or apply a quick fix. An LLM client could write files without a human confirm step.
 
-Humans confirm rename in a wizard today. Default MCP mode is read-only.
+Humans confirm rename in a wizard today. Default MCP mode is read-only. `rename` and `quickfix` default to `dry_run: true`.
 
 ### Secret or `.tfstate` disclosure
 
-Workspace folders can hold `.tfstate`, license keys, and cloud keys. A read tool that returns any file text could leak those values to the LLM client.
+Workspace folders can hold `.tfstate`, license keys, and cloud keys. A tool that reads file text could leak those values to the LLM client.
 
 The threat model says the plugin stores no personal data of another person. MCP must not add a secret store. MCP must not return license keys, cloud keys, or state files. MCP must not read `.tfstate`.
 
@@ -76,7 +78,7 @@ The Eclipse discovery token is a local session secret. It is not a cloud secret.
 
 `StorageCache` opens a local `jdbc:h2:` file URL with no `AUTO_SERVER`. A second process that opens the same `providers.mv.db` can fail the H2 file lock. `StorageCache` then falls back to an in-memory database. That fallback hides the lock error and serves an empty memory store.
 
-If Eclipse and the standalone CLI shared one file, `provider_store_versions` could return an empty list after a silent fallback.
+If Eclipse and the standalone CLI shared one file, `provider_versions` could return an empty H2 list after a silent fallback.
 
 ## Mandatory controls
 
@@ -88,15 +90,15 @@ These controls are required before B9 can move from DRAFT to the threat model.
 
 3. Confine every path to the canonical workspace root. Resolve the path. Reject a result that leaves the root. Standalone mode takes `--workspace <dir>` as that root.
 
-4. Keep MCP read-only by default. Mutating tools `rename_apply`, `rename_batch_apply`, `quickfix_apply`, and `module_fetch` need `--allow-mutate` or an Eclipse preference. Each mutating call also needs `confirm` true. Preview methods stay available.
+4. Keep MCP read-only by default. Mutating paths are `rename` and `quickfix` with `dry_run: false`. Those paths need `--allow-mutate` or an Eclipse preference. Preview with `dry_run: true` stays available.
 
-5. Exclude `.tfstate`. `workspace_read_file` and other file methods return `MCP_TFSTATE_FORBIDDEN` for a `.tfstate` path. Do not return license keys or cloud keys in MCP results.
+5. Exclude `.tfstate`. File reads in MCP tools return `MCP_TFSTATE_FORBIDDEN` for a `.tfstate` path. Do not return license keys or cloud keys in MCP results.
 
 6. Give the standalone CLI its own `providers.mv.db` in v1, for example `~/.terraarch/mcp/providers.mv.db`. Do not open the Eclipse state file from the CLI. Keep the B8 local embedded `jdbc:h2:` URL rules.
 
 7. Keep schema probe on the B2 rules: `providers`, `schema`, `-json`, private probe folder, timeout, never init, never open backend or state.
 
-8. Keep `module_fetch` on the B6 rules: default off, submodules off, checkout folder as the IDE uses.
+8. Keep v1 MCP off the B6 git clone path. Network module fetch is deferred past v1. If a later version adds that path, keep default off, submodules off, and the checkout folder as the IDE uses.
 
 ## B9 automated test plan
 
@@ -113,15 +115,15 @@ These tests do not exist yet. Names below are the planned test names.
 | `B9TokenNotLoggedTest` | Logs and MCP results do not contain the session token. |
 | `B9PathConfinementTest` | A path with `..` or an absolute path outside the root returns `MCP_PATH_OUTSIDE_ROOT`. |
 | `B9CanonicalRootTest` | A symlink that leaves the workspace root is rejected after canonical resolve. |
-| `B9ReadOnlyDefaultTest` | `rename_apply`, `rename_batch_apply`, `quickfix_apply`, and `module_fetch` return `MCP_MUTATE_DISABLED` without opt-in and write no file. |
-| `B9MutateOptInTest` | With `--allow-mutate` or the Eclipse preference, and with `confirm` true, a mutating tool may run. |
-| `B9ConfirmRequiredTest` | A mutating tool without `confirm` true returns `MCP_CONFIRM_REQUIRED`. |
+| `B9ReadOnlyDefaultTest` | `rename` and `quickfix` with `dry_run: false` return `MCP_MUTATE_DISABLED` without opt-in and write no file. Default `dry_run: true` writes no file. |
+| `B9MutateOptInTest` | With `--allow-mutate` or the Eclipse preference, `rename` or `quickfix` with `dry_run: false` may run. |
+| `B9DryRunDefaultTest` | A `rename` or `quickfix` call with no `dry_run` field, or with `dry_run: true`, writes no file. |
 | `B9TfstateExclusionTest` | A `.tfstate` path returns `MCP_TFSTATE_FORBIDDEN`. The result body has no state text. |
 | `B9SecretRedactionTest` | MCP results and logs do not contain license keys or cloud keys from workspace files. |
 | `B9H2SeparateFileTest` | The CLI opens its own `providers.mv.db`. It does not open the Eclipse state file. |
 | `B9H2LocalUrlTest` | MCP H2 open keeps the B8 local `jdbc:h2:` rules and rejects tcp and ssl URLs. |
-| `B9SchemaProbeArgsTest` | `schema_refresh` uses `providers schema -json` and never runs init. |
-| `B9ModuleFetchDefaultOffTest` | `module_fetch` stays off until mutate opt-in. Submodules stay off when it runs. |
+| `B9SchemaProbeArgsTest` | `provider_schema` with `refresh: true` uses `providers schema -json` and never runs init. |
+| `B9ModuleFetchDeferredTest` | v1 MCP exposes no network git clone tool. Module fetch stays deferred past v1. |
 
 When these tests land, copy the B9 row into `docs/security/threat-model.md` and point the Test column at the real test classes.
 
