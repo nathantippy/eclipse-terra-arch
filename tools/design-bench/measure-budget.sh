@@ -3,6 +3,8 @@
 # Why: SystemsDesign Bm needs a measured memory number and a measured
 # processor number, plus the command that measured them.
 # This script is not product code. It does not download modules.
+# --check FILE [rss_limit_kb] [index_ms_limit] reads an existing CSV or raw
+# file and compares worst peak RSS and worst index apis wall ms to the limits.
 set -euo pipefail
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
@@ -21,8 +23,62 @@ PARSER_JAR="$ROOT/terra-arch/lib/terraform-parser.jar"
 SLF4J_API="$M2/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar"
 SLF4J_SIMPLE="$M2/org/slf4j/slf4j-simple/1.7.25/slf4j-simple-1.7.25.jar"
 CP_BASE="$PARSER_JAR:$SLF4J_API:$SLF4J_SIMPLE"
+RSS_LIMIT_KB=${RSS_LIMIT_KB:-262144}
+INDEX_MS_LIMIT=${INDEX_MS_LIMIT:-50}
 
 die() { echo "$1" >&2; exit 1; }
+
+# check_limits FILE RSS_LIMIT_KB INDEX_MS_LIMIT
+# Prints PASS or FAIL for each limit. Exits 1 if a limit is broken.
+check_limits() {
+  local file=$1
+  local rss_limit=$2
+  local index_limit=$3
+  local kind rss_worst index_worst rss_ok index_ok
+  [ -f "$file" ] || die "missing check file: $file"
+  if head -n 1 "$file" | grep -q 'rss_max_kb'; then
+    kind=csv
+    rss_worst=$(awk -F, 'NR>1 && $9+0>m+0 {m=$9} END {if (m=="") exit 1; print m}' "$file") \
+      || die "no rss_max_kb values in $file"
+    index_worst=$(awk -F, 'NR>1 && $2=="index" && $3=="apis" && $6+0>m+0 {m=$6; n++} END {if (n==0) exit 1; print m}' "$file") \
+      || die "no index apis wall values in $file"
+  else
+    kind=raw
+    rss_worst=$(awk '/^time_max_rss_kb:/ {if ($2+0>m+0) m=$2; n++} END {if (n==0) exit 1; print m}' "$file") \
+      || die "no time_max_rss_kb values in $file"
+    index_worst=$(awk '
+      /RESULT path=index / && /dir=[^ ]*\/apis / {
+        if (match($0, /wall_ms_per_pass=[0-9.]+/)) {
+          v=substr($0, RSTART+17, RLENGTH-17)
+          if (v+0>m+0) m=v
+          n++
+        }
+      }
+      END {if (n==0) exit 1; print m}
+    ' "$file") || die "no index apis wall values in $file"
+  fi
+  echo "check_file: $file"
+  echo "check_kind: $kind"
+  echo "worst_rss_kb: $rss_worst"
+  echo "rss_limit_kb: $rss_limit"
+  echo "worst_index_apis_wall_ms: $index_worst"
+  echo "index_ms_limit: $index_limit"
+  rss_ok=PASS
+  index_ok=PASS
+  awk -v w="$rss_worst" -v lim="$rss_limit" 'BEGIN {exit !(w+0 <= lim+0)}' || rss_ok=FAIL
+  awk -v w="$index_worst" -v lim="$index_limit" 'BEGIN {exit !(w+0 <= lim+0)}' || index_ok=FAIL
+  echo "limit rss: $rss_ok"
+  echo "limit index_apis: $index_ok"
+  if [ "$rss_ok" = FAIL ] || [ "$index_ok" = FAIL ]; then
+    exit 1
+  fi
+}
+
+if [ "${1:-}" = "--check" ]; then
+  [ -n "${2:-}" ] || die "usage: $0 --check FILE [rss_limit_kb] [index_ms_limit]"
+  check_limits "$2" "${3:-$RSS_LIMIT_KB}" "${4:-$INDEX_MS_LIMIT}"
+  exit 0
+fi
 
 [ -f "$PARSER_JAR" ] || die "missing parser jar: $PARSER_JAR"
 [ -f "$SLF4J_API" ] || die "missing $SLF4J_API"
@@ -140,3 +196,4 @@ done
 } >> "$RAW"
 
 echo "wrote $RAW"
+check_limits "$RAW" "$RSS_LIMIT_KB" "$INDEX_MS_LIMIT"

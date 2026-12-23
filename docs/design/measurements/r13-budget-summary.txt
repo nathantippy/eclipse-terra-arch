@@ -1,5 +1,5 @@
 r13 budget summary
-Status: DRAFT for Nathan
+Status: measurements. Busy-PC numbers. The rerun under the lock is pending.
 Date: 2026-12-23
 
 Machine: DESKTOP-BP6PHOP, WSL UbuntuRescue, nproc 8

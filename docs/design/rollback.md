@@ -1,10 +1,16 @@
-Status: DRAFT for Nathan
+Status: decided by Nathan Tippy on 2026-12-23.
 
-# Rollback draft
+# Rollback
 
-This draft lists state that exists today, and what the code does when a user goes back one plugin version.
+This file lists state that exists today, and what the code does when a user goes back one plugin version.
 It does not claim that MCP state exists.
-Nathan decides the rollback behavior.
+
+Nathan Tippy chose the downgrade rule on 2026-12-23.
+On downgrade, keep the provider database, preferences, schema cache, and checkout folder.
+
+The lines under "State that exists today" and "What the code says about going back one version" are code facts.
+The keep rule above is Nathan Tippy's choice.
+Nathan Tippy did not review the other lines in this file.
 
 ## Rollback
 
@@ -41,7 +47,7 @@ Nathan decides the rollback behavior.
 
 The planned CLI store `~/.terraarch/mcp/providers.mv.db` does not exist in code.
 A search for `mcp` in `*.java` and `*.xml` finds 0 files.
-This draft does not claim that file exists.
+This file does not claim that MCP state exists.
 
 ### What the code says about going back one version
 
@@ -69,7 +75,10 @@ If an older plugin uses the same state location:
 Installed feature version stays at the version the user last installed, unless Eclipse p2 changes it.
 This repo does not document a p2 downgrade command.
 
-### Open rollback choices
+### Downgrade rule
 
-Nathan decides what a one-version rollback must keep, delete, or migrate.
-The questions draft asks that choice.
+Nathan Tippy chose this rule on 2026-12-23.
+On downgrade, keep the provider database, preferences, schema cache, and checkout folder.
+Current code already leaves those four items in place.
+This rule matches that code fact.
+This file does not add a delete step or a migrate step.

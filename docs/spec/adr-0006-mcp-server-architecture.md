@@ -1,5 +1,7 @@
 Status: Accepted (2026-12-21, approved by Nathan Tippy).
 
+Planned work. No MCP code exists yet. Nathan Tippy chose on 2026-12-23 to keep this ADR in docs/spec until the MCP code lands. Then it moves back to docs/design.
+
 # ADR 0006: MCP server architecture
 
 ## Context

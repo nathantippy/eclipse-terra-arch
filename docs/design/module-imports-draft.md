@@ -1,10 +1,12 @@
-Status: DRAFT for Nathan
+Status: reference list. Nathan has not chosen the module definition for Cu.
 
-# Module imports draft
+# Module imports
 
-This draft lists top-level modules and the imports between them.
+This file lists top-level modules and the imports between them.
 `Cu = 1` needs the design to name each import between top-level modules.
-Nathan decides the module definition if more than one definition is honest.
+Nathan has not chosen the module definition for Cu.
+This list is a check of the files named below.
+It does not name MCP parts.
 
 ## Command used to list the files
 
@@ -17,7 +19,7 @@ grep -n 'artifactId\|groupId' terra-arch/pom.xml terra-arch-tests/pom.xml
 grep -rh --include='*.java' '^import com\.javanut\.terraform' terra-arch/src/main/java | sort -u
 ```
 
-## Proposed top-level modules
+## Candidate top-level modules
 
 Maven modules in parent `pom.xml` lines 266 to 272:
 
@@ -45,7 +47,7 @@ OSGi bundles named by the plugin or the feature:
 ### Parent reactor
 
 `pom.xml` lists the seven Maven modules.
-Parent `pom.xml:38` to `:43` depends on `com.h2database:h2:2.5.252` for the Tycho target.
+Parent `pom.xml:39` to `:43` depends on `com.h2database:h2:2.5.252` for the Tycho target.
 
 ### terra-arch
 
@@ -134,4 +136,4 @@ H2 and jgit stay outside the jar.
 
 If top-level modules are the seven Maven modules plus the parser jar plus `com.h2database` plus each Eclipse bundle in `Require-Bundle`, then `Cu` needs every line above.
 If top-level modules are only the seven Maven modules, the list is shorter, and the parser jar and H2 become internal details.
-Nathan picks the definition.
+Nathan has not chosen the module definition for Cu.

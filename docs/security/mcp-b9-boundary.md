@@ -8,7 +8,7 @@ This file is a formal draft of Trust Boundary B9. Fold it into `docs/security/th
 
 No MCP server exists today. The plugin has no `ServerSocket`. `docs/security/io-scan.md` records that no Socket or ServerSocket call was found. B9 is a new I/O path.
 
-The MCP behavior contract is `docs/spec/mcp.md`. ADR 0006 records the locked architecture.
+The MCP behavior contract is `docs/spec/mcp.md`. ADR 0006 records the locked architecture. The file is `docs/spec/adr-0006-mcp-server-architecture.md`.
 
 The approved v1 catalog has 11 tools. Nine tools are read-only. Mutating paths are `rename` and `quickfix` with `dry_run: false`. Those paths need `--allow-mutate` in the CLI or the Eclipse opt-in preference.
 
