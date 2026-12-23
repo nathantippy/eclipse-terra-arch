@@ -120,29 +120,30 @@ step4() {
 
 # Step 5: SHA-256 of metadata and every features/plugins jar equals A
 step5() {
-  local f rel ha hs
-  local extra=0
-  for f in content.jar artifacts.jar; do
-    [ -f "$SITE/$f" ] || return 1
-    [ -f "$VER_A/$f" ] || return 1
-    ha=$(hash_file "$VER_A/$f")
-    hs=$(hash_file "$SITE/$f")
-    [ "$ha" = "$hs" ] || return 1
-  done
+  local rel ha hs
+  local bad=0
   while IFS= read -r rel; do
     [ -n "$rel" ] || continue
-    [ -f "$SITE/$rel" ] || return 1
+    if [ ! -f "$SITE/$rel" ]; then
+      echo "missing in site: $rel" >&2
+      bad=1
+      continue
+    fi
     ha=$(hash_file "$VER_A/$rel")
     hs=$(hash_file "$SITE/$rel")
-    [ "$ha" = "$hs" ] || return 1
-  done < <(cd "$VER_A" && find features plugins -type f -name '*.jar' | sort)
+    if [ "$ha" != "$hs" ]; then
+      echo "hash differs: $rel" >&2
+      bad=1
+    fi
+  done < <(cd "$VER_A" && find . -type f | sed 's#^\./##' | sort)
   while IFS= read -r rel; do
     [ -n "$rel" ] || continue
     if [ ! -e "$VER_A/$rel" ]; then
-      extra=1
+      echo "extra file in site: $rel" >&2
+      bad=1
     fi
   done < <(cd "$SITE" && find . -type f | sed 's#^\./##' | sort)
-  [ "$extra" -eq 0 ] || return 1
+  [ "$bad" -eq 0 ] || return 1
   return 0
 }
 
@@ -177,7 +178,7 @@ log "Source: $SOURCE_NOTE"
 run_step 2 "Publish A to the local site and keep a copy of A." step2
 run_step 3 "Publish B to the local site and remove files not in B." step3
 run_step 4 "Restore the kept copy of A and remove files not in A." step4
-run_step 5 "Verify SHA-256 of metadata and jars, and check for extra files." step5
+run_step 5 "Verify SHA-256 of every file in the site against A, and check for extra files." step5
 
 log ""
 if [ "$STEP_FAIL" -eq 0 ]; then
