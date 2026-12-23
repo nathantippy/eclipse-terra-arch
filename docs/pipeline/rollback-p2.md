@@ -1,6 +1,6 @@
 # Rollback of the p2 update site
 
-Status: DRAFT. Nathan must approve this procedure before use.
+Status: APPROVED, 2026-12-23, Nathan Tippy
 
 ## Purpose
 

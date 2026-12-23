@@ -4,6 +4,10 @@ Date and time: 2026-12-23 13:25:52 CST
 Commit: ec9964f06049183cd76d5fec9b9643ecb5d6fa90
 This is a local rehearsal on a temporary directory. It is not a production rehearsal.
 
+## Scope
+
+This rehearsal ran only on a local temporary directory. It did not run on the live site. It did not call AWS.
+
 ## Steps
 
 1. Make or find site version A and version B. exit=0
