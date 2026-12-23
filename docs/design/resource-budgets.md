@@ -11,12 +11,31 @@ Nathan Tippy choices:
 
 All other numbers in this file are measurements, unless a line says it is a limit.
 
-The numbers below are busy-PC numbers.
+This file has two measurement sets. Both sets are busy-PC numbers. Neither set is a quiet-PC run.
+
+Set 1, first run:
 Load average at start: `4.78 4.37 2.68`.
 Load average at end: `7.66 5.26 3.08`.
-The rerun under the lock is pending.
-`/tmp/r13-design/rerun.log` shows `wait_start` and no finished rerun.
-`/tmp/r13-design/rerun-raw.txt` is absent.
+
+Set 2, rerun under the lock, finished 2026-12-23 14:25:12 CT, exit 0:
+The PC was still busy during set 2.
+Load average at start: `9.54 12.02 12.74`.
+Load average at end: `9.58 11.48 12.50`.
+The 1-minute load average during the set 2 runs was 7.91 to 9.54, on 8 CPUs.
+The 15-minute load average during the set 2 runs was 12.46 to 12.74.
+
+The two sets, side by side (median of 5 runs):
+
+| Case | Set 1 wall ms | Set 2 wall ms | Set 1 RSS KB | Set 2 RSS KB |
+| --- | --- | --- | --- | --- |
+| parse corpus | 7.216 | 5.857 | 100388 | 100156 |
+| parse apis | 9.644 | 9.324 | 112680 | 114640 |
+| parse backend-all-tf | 9.918 | 9.571 | 116872 | 116648 |
+| index corpus | 6.729 | 8.557 | 114096 | 114060 |
+| index apis | 7.704 | 12.633 | 117096 | 119136 |
+
+Worst peak RSS over both sets: 122656 KB (set 2). The limit is 262144 KB. PASS.
+Worst index apis wall over both sets: 25.67621768 ms (set 2). The limit is 50 ms. PASS.
 
 Reproduce with:
 
@@ -33,6 +52,9 @@ tools/design-bench/measure-budget.sh --check docs/design/measurements/r13-budget
 Raw numbers: `docs/design/measurements/r13-budget-raw.txt`.
 Clean table: `docs/design/measurements/r13-budget-raw.csv`.
 Summary: `docs/design/measurements/r13-budget-summary.txt`.
+Rerun raw numbers (set 2): `docs/design/measurements/r13-budget-rerun-raw.txt`.
+Rerun summary (set 2): `docs/design/measurements/r13-budget-rerun-summary.txt`.
+Rerun limit check (set 2): `docs/design/measurements/r13-budget-rerun-limit-check.txt`.
 Limit check record: `docs/design/measurements/r13-limit-check.txt`.
 
 ## Machine and inputs
@@ -127,17 +149,34 @@ Content assist, marker update, and schema fetch were not measured.
 
 ## Limit check of the busy-PC numbers
 
-The check command is:
+The check command for set 1 is:
 
 ```
 tools/design-bench/measure-budget.sh --check docs/design/measurements/r13-budget-raw.csv
 ```
 
-On the existing CSV, worst peak RSS of all runs is 120332 KB.
+The check command for set 2 is:
+
+```
+tools/design-bench/measure-budget.sh --check docs/design/measurements/r13-budget-rerun-raw.txt 262144 50
+```
+
+| Limit | Set 1 worst | Set 2 worst | Worst over both sets | Result |
+| --- | --- | --- | --- | --- |
+| Peak RSS, 262144 KB | 120332 KB | 122656 KB | 122656 KB | PASS |
+| Index apis wall, 50 ms | 20.74883934 ms | 25.67621768 ms | 25.67621768 ms | PASS |
+
+Set 1, the existing CSV: worst peak RSS of all runs is 120332 KB.
 That value is at or under 262144 KB.
-Worst wall ms per pass for index apis is 20.74883934 ms.
+Set 1: worst wall ms per pass for index apis is 20.74883934 ms.
 That value is at or under 50 ms.
-The recorded check is in `docs/design/measurements/r13-limit-check.txt`.
+The recorded set 1 check is in `docs/design/measurements/r13-limit-check.txt`.
+
+Set 2, the rerun raw file: worst peak RSS of all runs is 122656 KB.
+That value is at or under 262144 KB.
+Set 2: worst wall ms per pass for index apis is 25.67621768 ms.
+That value is at or under 50 ms.
+The recorded set 2 check is in `docs/design/measurements/r13-budget-rerun-limit-check.txt`.
 
 ## What was not measured
 

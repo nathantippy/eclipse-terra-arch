@@ -1,0 +1,78 @@
+r13 budget rerun summary
+Status: measurements. Busy-PC numbers. This is the rerun under the lock. It is not a quiet-PC run.
+Date: 2026-12-23
+
+Machine: DESKTOP-BP6PHOP, WSL UbuntuRescue, nproc 8
+CPU: Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz
+JDK: OpenJDK 21.0.13.1
+Plugin HEAD: 6b382c16ed71665daa03c3ff9d74bdb49ea521d9
+Accumulator HEAD: 7871921480c4d54c85687d76f965ae148db89136
+Parser jar: terra-arch/lib/terraform-parser.jar (1075879 bytes)
+
+Command:
+  flock /tmp/ta-heavy.lock env RAW=/tmp/r13-design/rerun-raw.txt OUT_DIR=/tmp/r13-design WORKDIR=/tmp/r13-design-bench-rerun tools/design-bench/measure-budget.sh
+
+Wait for the lock started: 2026-12-23T13:30:05-06:00, load 13.23 8.89 5.25
+Raw file date line (benchmark start): 2026-12-23T14:24:20-06:00
+Rerun finished: 2026-12-23T14:25:12-06:00, exit 0
+
+loadavg_start: 9.54 12.02 12.74
+loadavg_end: 9.58 11.48 12.50
+1-minute load during the runs: 7.91 to 9.54
+15-minute load during the runs: 12.46 to 12.74
+The PC was busy during this rerun. The lock stops two heavy jobs from the same lock, but other work ran.
+Runs: 5 separate JVM runs per case
+Warm-up inside each JVM: 20 passes
+Timed passes inside each JVM: 50
+One parse pass: tokenizeDocument on every .tf file after one setup index
+One index pass: StructureDataModuleManager.indexModuleFolder(..., true)
+
+Inputs (real repo files, copied to /tmp/r13-design-bench-rerun/inputs):
+  corpus: 12 .tf files, 981 bytes (folder also has 2 .txt files, not indexed)
+  apis: 6 .tf files, 16101 bytes (largest backend-terraform module folder)
+  backend-all-tf: 10 .tf files, 24328 bytes, parse only, not one module
+Largest .tf in the two repos: backend-terraform/apis/main.tf, 6352 bytes
+
+What the numbers include:
+  wall_ms_per_pass: nanoTime wall time / 50
+  cpu_ms_per_pass: ThreadMXBean current-thread CPU time / 50
+  heap_used_peak_bytes: MemoryMXBean heap used, includes JVM heap after class load
+  rss_kb: /usr/bin/time -v Maximum resident set size, whole JVM process
+
+path   input            files bytes  wall_med wall_worst cpu_med cpu_worst heap_peak_med heap_peak_worst rss_kb_med rss_kb_worst
+parse  corpus           12    981    5.857    9.793      4.427   6.562     37543456      37674528        100156     101544
+parse  apis             6     16101  9.324    10.248     6.782   9.088     38984296      39901800        114640     116440
+parse  backend-all-tf   10    24328  9.571    10.878     8.924   9.545     41245960      41356632        116648     118476
+index  corpus           12    981    8.557    31.970     7.631   11.800    40841504      41125824        114060     119964
+index  apis             6     16101  12.633   25.676     8.053   12.795    40143880      41212632        119136     122656
+
+Limit check (docs/design/measurements/r13-budget-rerun-limit-check.txt):
+  worst peak RSS of all runs: 122656 KB (index apis, run 2), limit 262144 KB: PASS
+  worst index apis wall ms per pass: 25.67621768 ms (run 5), limit 50 ms: PASS
+
+Both sets, side by side (set 1 = first run, set 2 = this rerun):
+case                  wall_med_1  wall_med_2  rss_kb_med_1  rss_kb_med_2
+parse corpus          7.216       5.857       100388        100156
+parse apis            9.644       9.324       112680        114640
+parse backend-all-tf  9.918       9.571       116872        116648
+index corpus          6.729       8.557       114096        114060
+index apis            7.704       12.633      117096        119136
+
+Worst over both sets:
+  peak RSS of all runs: 122656 KB (set 2), limit 262144 KB: PASS
+  index apis wall ms per pass: 25.67621768 ms (set 2), limit 50 ms: PASS
+  wall ms per pass of any case: 31.96983758 ms (set 2, index corpus, run 5)
+
+Raw file: docs/design/measurements/r13-budget-rerun-raw.txt
+Source copy: /tmp/r13-design/rerun-raw.txt (same sha256 22b6e0dd87ee62ccce5d5c8d8990fae6e843690c6ab986646e974e67e8397f7e)
+Rerun log: /tmp/r13-design/rerun.log
+Temp run files: /tmp/r13-design-bench-rerun/runs/
+
+Not measured:
+  full Eclipse UI process
+  content assist
+  marker update
+  schema fetch with tofu or terraform
+  H2 open of providers.mv.db
+  git clone of a remote module
+  a .tf file larger than 6352 bytes

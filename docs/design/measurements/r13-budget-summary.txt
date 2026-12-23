@@ -1,5 +1,5 @@
 r13 budget summary
-Status: measurements. Busy-PC numbers. The rerun under the lock is pending.
+Status: measurements. Busy-PC numbers. Set 1 of 2. Set 2 is the rerun under the lock, also on a busy PC. See r13-budget-rerun-summary.txt.
 Date: 2026-12-23
 
 Machine: DESKTOP-BP6PHOP, WSL UbuntuRescue, nproc 8
