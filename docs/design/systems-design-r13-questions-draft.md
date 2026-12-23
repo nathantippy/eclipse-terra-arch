@@ -10,21 +10,22 @@ The reason uses the r13 recheck and the r13 measurements.
 No 12-month plan is written here.
 The plan questions come after the 9.0 choices.
 
+
 ## Question 1. Ds and ADR 0006
 
 ADR 0006 names MCP parts that the code does not have.
 A search of `*.java` and `*.xml` finds 0 MCP files.
 Skill 9.6 says `Ds = 1` only when the design names nothing that the code does not have.
 
-How should `Ds` treat ADR 0006 until MCP code exists?
+What should happen to ADR 0006 until MCP code exists?
 
-A. Score `Ds` on shipped records only (ADR 0001 to ADR 0005 and the failure model). Keep ADR 0006 as the approved plan. Recommended.
-B. Count ADR 0006 as current design. Accept that `Ds` fails until MCP code lands.
-C. Move ADR 0006 out of `docs/design` until MCP code lands.
-D. Count `docs/spec/mcp.md` as design as well, and accept the same `Ds` fail.
+A. Move ADR 0006 out of docs/design, for example to docs/spec next to docs/spec/mcp.md, and keep its text and approval. Move it back when the MCP code lands. Recommended.
+B. Leave ADR 0006 in docs/design and accept that a strict judge can fail Ds until the MCP code lands.
+C. Add a status line to ADR 0006 that marks the MCP parts as planned, not built, and leave it in docs/design.
+D. Build the MCP core first, then score SystemsDesign again.
 
 Recommended: A.
-Reason: ADR 0006 line 7 already says no MCP server exists today. The approved MCP decisions can stay. The 8.0 `Ds` check can stay tied to shipped parts.
+Reason: ADR 0006 line 7 already says no MCP server exists today. The judge reads the design files at the commit, so asking the judge to skip ADR 0006 does not fix Ds. Option A keeps the approved decisions and removes the planned parts from docs/design. Option C still leaves the names in docs/design, so a strict judge can still fail Ds. Option D is real work that Nathan has not scheduled.
 
 ## Question 2. Fm and the signing services
 
@@ -106,7 +107,7 @@ D. Only runtime pieces: plugin, parser jar, H2, and jgit.
 Recommended: A.
 Reason: the real import files are `pom.xml`, `MANIFEST.MF`, `feature.xml`, and the Java imports of `com.javanut.terraform`. That set matches how the plugin is built and loaded.
 
-## Question 7. Plan items for a 12-month plan
+## Question 7. Items for the dated 12-month roadmap
 
 This question asks what the later plan must cover.
 It does not write the plan.

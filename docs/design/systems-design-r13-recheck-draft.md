@@ -77,8 +77,9 @@ If a judge counts `mcp.md` as design, the same missing parts appear.
 
 Smallest honest fix, as an option, not a change:
 
-Keep ADR 0006 as the approved plan. Score `Ds` on records of shipped parts only (ADR 0001 to ADR 0005 and the failure model). Treat ADR 0006 and `mcp.md` as a plan until MCP code lands.
+Move ADR 0006 out of `docs/design`, keep its text and approval, and move it back when the MCP code lands. This is a choice for Nathan. See question 1.
 The other honest fix is to wait until the named MCP parts exist in code.
+Asking the judge to score `Ds` on shipped records only does not fix `Ds`, because the judge reads every design file at the commit.
 
 This draft does not edit ADR 0006.
 

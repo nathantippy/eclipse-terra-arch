@@ -16,13 +16,13 @@ Nathan decides the rollback behavior.
    `StorageCache` opens `jdbc:h2:` with `MODE=LEGACY` (`StorageCache.java:195`).
    A search of those two classes finds no H2 file-format version check.
    `ProviderStoreFile.java:64` to `:78` uses `CREATE TABLE IF NOT EXISTS`.
-   `providers-schema.sql` also uses `CREATE TABLE IF NOT EXISTS`.
+   The H2 schema resource `accumulator/src/main/resources/init/providers-schema.sql` in terraform-accumulator, loaded at `StorageCache.java:216`, also uses `CREATE TABLE IF NOT EXISTS`.
    `StorageCache.java:180` skips schema init when the file exists and has bytes.
 
 2. Eclipse preferences in InstanceScope node `net.TerraArch.editor`.
    `TerraArchActivator.java:61` sets `PLUGIN_ID` to `net.TerraArch.editor`.
    Keys in `TerraPreferences.java:55` to `:60`: `SignedLicense_1`, `SignedCopyright_0`, `LicenseKey`, `TextColors`, `AssistCliPath`.
-   Defaults found in code: `TextColors` default `0` (`TerraArchActivator.java:346`). `AssistCliPath` default `""` (`AssistService.java:52`).
+   Defaults found in code: `TextColors` default `0` (`TerraArchActivator.java:346`). `AssistCliPath` default `""` (`TerraArchPreferencesPages.java:164`).
    `checkout-folder` is stored in the same node (`TerraArchActivator.java:263` and `:273`). Default is `""`.
 
 3. Schema-cache folder.
@@ -63,8 +63,8 @@ If an older plugin reads the same preference node:
 
 If an older plugin uses the same state location:
 
-- The `schema-cache` folder can stay on disk. Current code does not delete it on stop. Stop-path cleanup is not verified.
-- The checkout temp folder can stay on disk. Current code does not delete it on stop. That cleanup is not verified.
+- The `schema-cache` folder can stay on disk. `TerraArchActivator.stop` (`TerraArchActivator.java:237` to `:242`) sets fields to null and deletes no file.
+- The checkout temp folder can stay on disk. `TerraArchActivator.stop` deletes no file.
 
 Installed feature version stays at the version the user last installed, unless Eclipse p2 changes it.
 This repo does not document a p2 downgrade command.
