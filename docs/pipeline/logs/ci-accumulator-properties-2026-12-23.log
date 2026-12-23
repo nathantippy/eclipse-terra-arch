@@ -1,0 +1,3452 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.javanut.terraform:accumulator >------------------
+[INFO] Building accumulator 1.0.25
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ accumulator ---
+[INFO] argLine set to -javaagent:/home/user/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/home/user/git/terraform-accumulator/accumulator/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ accumulator ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] The encoding used to copy filtered properties files has not been set. This means that the same encoding will be used to copy filtered properties files as when copying other filtered resources. This might not be what you want! Run your build with --debug to see which files might be affected. Read more at https://maven.apache.org/plugins/maven-resources-plugin/examples/filtering-properties-files.html
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ accumulator ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ accumulator ---
+[INFO] Copying 26 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ accumulator ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ accumulator ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.javanut.terraform.parse.doc.CodecAndCorpusPropertiesTest
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 1:1 idx:25 expected one of the following " # ' * - // /* 0 1 2 3 4 5 6 7 8 9 : = A B C D E F G H I J K L M N O P Q R S T U V W X Y Z _ a b c d e f g h i j k l m n o p q r s t u v w x y z { 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 24 remaining bytes: 2
+[64,10]tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 3
+ temp node stack: TextAccept
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+npreps: 1
+ node pre stack: HereDoc
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 2:1 idx:35 expected one of the following " # // /* 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 34 remaining bytes: 2
+[125,10][INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.911 s -- in com.javanut.terraform.parse.doc.CodecAndCorpusPropertiesTest
+[INFO] Running com.javanut.terraform.structure.IndexPropertiesTest
+timestamp = 2026-12-23T13:18:18.617294041, IndexPropertiesTest:structureDataModuleManagerReusesTheFolderUntilForced = 
+                              |-----------------------jqwik-----------------------
+tries = 15                    | # of calls to property
+checks = 15                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 2          | # of all combined edge cases
+edge-cases#tried = 2          | # of edge cases tried in current run
+seed = -7677523828317962926   | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:18.798253642, IndexPropertiesTest:recordVisitorSeesEachFileOnce = 
+                              |-----------------------jqwik-----------------------
+tries = 12                    | # of calls to property
+checks = 12                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 4          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = 8472321888581605812    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:19.076898929, IndexPropertiesTest:sdrPositionPointsAtTheFirstIllegalByte = 
+                              |-----------------------jqwik-----------------------
+tries = 20                    | # of calls to property
+checks = 20                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 18         | # of all combined edge cases
+edge-cases#tried = 5          | # of edge cases tried in current run
+seed = 3654349224589137902    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:19.275235866, IndexPropertiesTest:indexNodeDefinitionNamesMatchTheDeclaredVariables = 
+                              |-----------------------jqwik-----------------------
+tries = 15                    | # of calls to property
+checks = 15                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 2          | # of all combined edge cases
+edge-cases#tried = 2          | # of edge cases tried in current run
+seed = -9137176955247626232   | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:19.435504846, IndexPropertiesTest:structureDataFileKeepsDefinitionRangesInsideTheFile = 
+                              |-----------------------jqwik-----------------------
+tries = 15                    | # of calls to property
+checks = 15                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 2          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = 6250781588555423494    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:19.598533208, IndexPropertiesTest:indexNodeUsageParentIsTheEnclosingLocal = 
+                              |-----------------------jqwik-----------------------
+tries = 15                    | # of calls to property
+checks = 15                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 2          | # of all combined edge cases
+edge-cases#tried = 2          | # of edge cases tried in current run
+seed = 1462837758425810053    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:19.711910686, IndexPropertiesTest:structureDataModuleListsEachIndexedFile = 
+                              |-----------------------jqwik-----------------------
+tries = 15                    | # of calls to property
+checks = 15                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 2          | # of all combined edge cases
+edge-cases#tried = 1          | # of edge cases tried in current run
+seed = -8847449195464344275   | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:19.814047035, IndexPropertiesTest:indexNodeLinksAUsageToItsParentDefinition = 
+                              |-----------------------jqwik-----------------------
+tries = 15                    | # of calls to property
+checks = 15                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 2          | # of all combined edge cases
+edge-cases#tried = 1          | # of edge cases tried in current run
+seed = -3147461673557369248   | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:27.166385900, IndexPropertiesTest:storageCacheInstanceReadsBackStoredVersions = 
+                              |-----------------------jqwik-----------------------
+tries = 12                    | # of calls to property
+checks = 12                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 10         | # of all combined edge cases
+edge-cases#tried = 1          | # of edge cases tried in current run
+seed = 6374272765912874858    | random seed to reproduce generated values
+
+
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.02 s -- in com.javanut.terraform.structure.IndexPropertiesTest
+[INFO] Running com.javanut.terraform.structure.walker.GatherPropertiesTest
+timestamp = 2026-12-23T13:18:27.271815017, GatherPropertiesTest:gatherProposalsReturnsTheVisitorItWasGiven = 
+                              |-----------------------jqwik-----------------------
+tries = 12                    | # of calls to property
+checks = 12                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 2          | # of all combined edge cases
+edge-cases#tried = 2          | # of edge cases tried in current run
+seed = 8319430246359068506    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:27.324030528, GatherPropertiesTest:gatherProposalsVisitorFalseStopsNameVisits = 
+                              |-----------------------jqwik-----------------------
+tries = 12                    | # of calls to property
+checks = 12                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 2          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = 4738780637373759398    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:27.362722214, GatherPropertiesTest:gatherProposalsAdapterDataOrdersByTypeOrdinal = 
+                              |-----------------------jqwik-----------------------
+tries = 30                    | # of calls to property
+checks = 30                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 8          | # of all combined edge cases
+edge-cases#tried = 5          | # of edge cases tried in current run
+seed = 7170791955246566622    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:27.381176412, GatherPropertiesTest:gatheredFieldTypeRenameImpliesABlockType = 
+                              |-----------------------jqwik-----------------------
+tries = 17                    | # of calls to property
+checks = 17                   | # of not rejected calls
+generation = EXHAUSTIVE       | parameters are exhaustively generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 0          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = -75556934071140488     | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:27.436188608, GatherPropertiesTest:gatherInBoundProposalsFindsTheVariableField = 
+                              |-----------------------jqwik-----------------------
+tries = 15                    | # of calls to property
+checks = 15                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 2          | # of all combined edge cases
+edge-cases#tried = 1          | # of edge cases tried in current run
+seed = -6805079849002348276   | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:27.452760816, GatherPropertiesTest:gatherProposalsAdapterStoresTheFirstField = 
+                              |-----------------------jqwik-----------------------
+tries = 30                    | # of calls to property
+checks = 30                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 4          | # of all combined edge cases
+edge-cases#tried = 3          | # of edge cases tried in current run
+seed = -4950194757230429193   | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:27.482694351, GatherPropertiesTest:gatherSelectionBuildsTheSourceLabel = 
+                              |-----------------------jqwik-----------------------
+tries = 25                    | # of calls to property
+checks = 25                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 8          | # of all combined edge cases
+edge-cases#tried = 5          | # of edge cases tried in current run
+seed = 3834561517373610306    | random seed to reproduce generated values
+
+
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.311 s -- in com.javanut.terraform.structure.walker.GatherPropertiesTest
+[INFO] Running com.javanut.terraform.parse.version.VersionConstraintPropertiesV2VTest
+timestamp = 2026-12-23T13:18:27.511191093, VersionConstraintPropertiesV2VTest:versionConstraintRejectsANullTag = 
+                              |-----------------------jqwik-----------------------
+tries = 20                    | # of calls to property
+checks = 20                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 10         | # of all combined edge cases
+edge-cases#tried = 4          | # of edge cases tried in current run
+seed = -6483125072564549056   | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:27.570307466, VersionConstraintPropertiesV2VTest:versionConstraintNotEqualTextIsStoredAsEqual = 
+                              |-----------------------jqwik-----------------------
+tries = 15                    | # of calls to property
+checks = 15                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 15         | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = 3886832163198865478    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:27.644497356, VersionConstraintPropertiesV2VTest:versionConstraintMatchesTheParsedRequiredVersion = 
+                              |-----------------------jqwik-----------------------
+tries = 20                    | # of calls to property
+checks = 20                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 20         | # of all combined edge cases
+edge-cases#tried = 1          | # of edge cases tried in current run
+seed = -1017169216765482894   | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:27.671928804, VersionConstraintPropertiesV2VTest:versionConstraintRejectsAnOperatorIndexOutsideTheEnum = 
+                              |-----------------------jqwik-----------------------
+tries = 20                    | # of calls to property
+checks = 20                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 24         | # of all combined edge cases
+edge-cases#tried = 5          | # of edge cases tried in current run
+seed = -5320818033950723237   | random seed to reproduce generated values
+
+
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.186 s -- in com.javanut.terraform.parse.version.VersionConstraintPropertiesV2VTest
+[INFO] Running com.javanut.terraform.parse.FieldNamesPropertiesTest
+timestamp = 2026-12-23T13:18:27.792767536, FieldNamesPropertiesTest:fieldNamesParseCollectsGeneratedNames = 
+                              |-----------------------jqwik-----------------------
+tries = 30                    | # of calls to property
+checks = 30                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 2          | # of all combined edge cases
+edge-cases#tried = 2          | # of edge cases tried in current run
+seed = -3638938881088195672   | random seed to reproduce generated values
+
+
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.119 s -- in com.javanut.terraform.parse.FieldNamesPropertiesTest
+[INFO] Running com.javanut.terraform.parse.doc.CoreParsePropertiesTest
+timestamp = 2026-12-23T13:18:27.834000008, CoreParsePropertiesTest:tokenSelectorKeepsOrderedSpanAndSelection = 
+                              |-----------------------jqwik-----------------------
+tries = 40                    | # of calls to property
+checks = 40                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 40         | # of all combined edge cases
+edge-cases#tried = 4          | # of edge cases tried in current run
+seed = 7173918831839201767    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:27.837343890, CoreParsePropertiesTest:themeColorsEachThemeHasADescription = 
+                              |-----------------------jqwik-----------------------
+tries = 2                     | # of calls to property
+checks = 2                    | # of not rejected calls
+generation = EXHAUSTIVE       | parameters are exhaustively generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 0          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = 1575345596518954694    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:27.843458656, CoreParsePropertiesTest:typeColorsChannelsStayInByteRange = 
+                              |-----------------------jqwik-----------------------
+tries = 17                    | # of calls to property
+checks = 17                   | # of not rejected calls
+generation = EXHAUSTIVE       | parameters are exhaustively generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 0          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = 3702355691863375384    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:27.862025753, CoreParsePropertiesTest:parseStateValidDocumentEndsAtDepthZero = 
+                              |-----------------------jqwik-----------------------
+tries = 30                    | # of calls to property
+checks = 30                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 2          | # of all combined edge cases
+edge-cases#tried = 1          | # of edge cases tried in current run
+seed = 9040006469836722580    | random seed to reproduce generated values
+
+
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+timestamp = 2026-12-23T13:18:27.996714308, CoreParsePropertiesTest:parseBufferSameBytesSameTokens = 
+                              |-----------------------jqwik-----------------------
+tries = 30                    | # of calls to property
+checks = 30                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 6          | # of all combined edge cases
+edge-cases#tried = 5          | # of edge cases tried in current run
+seed = 7171383134997387733    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:28.014223510, CoreParsePropertiesTest:blockTypeFromIdentMatchesTheName = 
+                              |-----------------------jqwik-----------------------
+tries = 40                    | # of calls to property
+checks = 40                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 4          | # of all combined edge cases
+edge-cases#tried = 4          | # of edge cases tried in current run
+seed = 3825766490380925855    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:28.033909996, CoreParsePropertiesTest:tokenSelectorRejectsAReversedSpan = 
+                              |-----------------------jqwik-----------------------
+tries = 30                    | # of calls to property
+checks = 12                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 36         | # of all combined edge cases
+edge-cases#tried = 6          | # of edge cases tried in current run
+seed = 3453285853927689754    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:28.096875732, CoreParsePropertiesTest:documentTokenMapRangesStayInsideTheBytes = 
+                              |-----------------------jqwik-----------------------
+tries = 30                    | # of calls to property
+checks = 30                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 2          | # of all combined edge cases
+edge-cases#tried = 2          | # of edge cases tried in current run
+seed = 338681996122932433     | random seed to reproduce generated values
+
+
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+timestamp = 2026-12-23T13:18:28.111724846, CoreParsePropertiesTest:parseStateUnclosedDocumentStaysOpen = 
+                              |-----------------------jqwik-----------------------
+tries = 20                    | # of calls to property
+checks = 20                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 4          | # of all combined edge cases
+edge-cases#tried = 2          | # of edge cases tried in current run
+seed = 4478180827731174665    | random seed to reproduce generated values
+
+
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+timestamp = 2026-12-23T13:18:28.162917950, CoreParsePropertiesTest:documentTokenMapUnclosedTextHasAnError = 
+                              |-----------------------jqwik-----------------------
+tries = 20                    | # of calls to property
+checks = 20                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 4          | # of all combined edge cases
+edge-cases#tried = 4          | # of edge cases tried in current run
+seed = 6350130571329748011    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:28.218713027, CoreParsePropertiesTest:providerConstraintImplKeepsTheGreatestVersion = 
+                              |-----------------------jqwik-----------------------
+tries = 25                    | # of calls to property
+checks = 25                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 25         | # of all combined edge cases
+edge-cases#tried = 4          | # of edge cases tried in current run
+seed = -7693752907014601972   | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:28.225852586, CoreParsePropertiesTest:tokenCollectorPacksThemeAndType = 
+                              |-----------------------jqwik-----------------------
+tries = 30                    | # of calls to property
+checks = 30                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 4          | # of all combined edge cases
+edge-cases#tried = 2          | # of edge cases tried in current run
+seed = -274644477091170243    | random seed to reproduce generated values
+
+
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.431 s -- in com.javanut.terraform.parse.doc.CoreParsePropertiesTest
+[INFO] Running com.javanut.terraform.parse.doc.CodecAndCorpusPropertiesTest
+timestamp = 2026-12-23T13:18:28.246332867, CodecAndCorpusPropertiesTest:invalidConstraintTextIsRefused = 
+                              |-----------------------jqwik-----------------------
+tries = 25                    | # of calls to property
+checks = 25                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 12         | # of all combined edge cases
+edge-cases#tried = 8          | # of edge cases tried in current run
+seed = -357535140935350612    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:33.150724379, CodecAndCorpusPropertiesTest:unknownCacheKeysAreRefused = 
+                              |-----------------------jqwik-----------------------
+tries = 12                    | # of calls to property
+checks = 12                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 12         | # of all combined edge cases
+edge-cases#tried = 2          | # of edge cases tried in current run
+seed = -8032748318300620901   | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:33.170478814, CodecAndCorpusPropertiesTest:versionConstraintTextRoundTrips = 
+                              |-----------------------jqwik-----------------------
+tries = 30                    | # of calls to property
+checks = 30                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 10         | # of all combined edge cases
+edge-cases#tried = 6          | # of edge cases tried in current run
+seed = -8190315652242857649   | random seed to reproduce generated values
+
+
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 0:2 idx:2 expected one of the following " # ' * - // /* 0 1 2 3 4 5 6 7 8 9 : = A B C D E F G H I J K L M N O P Q R S T U V W X Y Z _ a b c d e f g h i j k l m n o p q r s t u v w x y z { 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 1 remaining bytes: 15
+[26,2]{.G$\ut
+*/
+@
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 2:1 idx:37 expected one of the following " # // /* 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 36 remaining bytes: 2
+[125,10][main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 1:2 idx:5 expected one of the following ! " # ' ( ) * , - // /* 0 1 2 3 4 5 6 7 8 9 << <<- A B C D E F G H I J K L M N O P Q R S T U V W X Y Z [ ] _ a b c d e f for#0a for#20 g h i j k l m n o p q r s t u v w x y z { } 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 4 remaining bytes: 4
+[47,10]@
+tnpps: 1
+ temp node stack: IdentifierThenBlockOrAssignmentChar
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 2:1 idx:6 expected one of the following ! " # ' ( ) * , - // /* 0 1 2 3 4 5 6 7 8 9 << <<- A B C D E F G H I J K L M N O P Q R S T U V W X Y Z [ ] _ a b c d e f for#0a for#20 g h i j k l m n o p q r s t u v w x y z { } 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 5 remaining bytes: 2
+[64,10]tnpps: 1
+ temp node stack: IdentifierThenBlockOrAssignmentChar
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 0:1 idx:1 expected one of the following " # ' * - // /* 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N O P Q R S T U V W X Y Z _ a b c d e f g h i j k l m n o p q r s t u v w x y z 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 0 remaining bytes: 7
+[0,10]*/
+@
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 0:1 idx:1 expected one of the following " # ' * - // /* 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N O P Q R S T U V W X Y Z _ a b c d e f g h i j k l m n o p q r s t u v w x y z 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 0 remaining bytes: 15
+)_I>C-R
+*/
+@
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 0:4 idx:4 expected one of the following ! " # $ % & ' ( ) * + , - . ... / 0 1 2 3 4 5 6 7 8 9 : :: ; < = > ? A B C D E F G H I J K L M N O P Q R S T U V W X Y Z [ ] ^ _ ` a b c d e f g h i j k l m n o p q r s t u v w x y z { | } ~ 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 3 remaining bytes: 19
+[15,29]<x_}x8
+*/
+@
+tnpps: 1
+ temp node stack: IdentifierThenBlockOrAssignmentChar
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 3
+ temp node stack: TextAccept
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+npreps: 1
+ node pre stack: HereDoc
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 2:1 idx:41 expected one of the following " # // /* 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 40 remaining bytes: 2
+[125,10]tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 2:1 idx:40 expected one of the following " # // /* 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 39 remaining bytes: 2
+[125,10][main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 2:1 idx:6 expected one of the following ! " # ' ( ) * , - // /* 0 1 2 3 4 5 6 7 8 9 << <<- A B C D E F G H I J K L M N O P Q R S T U V W X Y Z [ ] _ a b c d e f for#0a for#20 g h i j k l m n o p q r s t u v w x y z { } 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 5 remaining bytes: 2
+[64,10]tnpps: 1
+ temp node stack: IdentifierThenBlockOrAssignmentChar
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 0:1 idx:1 expected one of the following " # ' * - // /* 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N O P Q R S T U V W X Y Z _ a b c d e f g h i j k l m n o p q r s t u v w x y z 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 0 remaining bytes: 7
+[127,10]*/
+@
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 2:1 idx:37 expected one of the following " # // /* 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 36 remaining bytes: 2
+[125,10][main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 2:1 idx:6 expected one of the following ! " # ' ( ) * , - // /* 0 1 2 3 4 5 6 7 8 9 << <<- A B C D E F G H I J K L M N O P Q R S T U V W X Y Z [ ] _ a b c d e f for#0a for#20 g h i j k l m n o p q r s t u v w x y z { } 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 5 remaining bytes: 2
+[64,10]tnpps: 1
+ temp node stack: IdentifierThenBlockOrAssignmentChar
+tnpps: 3
+ temp node stack: TextAccept
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+npreps: 1
+ node pre stack: HereDoc
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 2:1 idx:41 expected one of the following " # // /* 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 40 remaining bytes: 2
+[125,10][main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 2:1 idx:40 expected one of the following " # // /* 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 39 remaining bytes: 2
+[125,10]tnpps: 3
+ temp node stack: TextAccept
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+npreps: 1
+ node pre stack: HereDoc
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 2:1 idx:37 expected one of the following " # // /* 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 36 remaining bytes: 2
+[125,10][main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 0:1 idx:1 expected one of the following " # ' * - // /* 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N O P Q R S T U V W X Y Z _ a b c d e f g h i j k l m n o p q r s t u v w x y z 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 0 remaining bytes: 7
+[14,10]*/
+@
+timestamp = 2026-12-23T13:18:33.211344077, CodecAndCorpusPropertiesTest:malformedDocumentsAreRefused = 
+                              |-----------------------jqwik-----------------------
+tries = 25                    | # of calls to property
+checks = 25                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 9          | # of all combined edge cases
+edge-cases#tried = 4          | # of edge cases tried in current run
+seed = -8522789648673761785   | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:33.283974135, CodecAndCorpusPropertiesTest:generatedBlocksRoundTripThroughTheParser = 
+                              |-----------------------jqwik-----------------------
+tries = 20                    | # of calls to property
+checks = 20                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 20         | # of all combined edge cases
+edge-cases#tried = 2          | # of edge cases tried in current run
+seed = 6218671467910257074    | random seed to reproduce generated values
+
+
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 1:2 idx:6 expected one of the following ! " # ' ( ) * , - // /* 0 1 2 3 4 5 6 7 8 9 << <<- A B C D E F G H I J K L M N O P Q R S T U V W X Y Z [ ] _ a b c d e f for#0a for#20 g h i j k l m n o p q r s t u v w x y z { } 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 5 remaining bytes: 4
+[47,10]@
+tnpps: 1
+ temp node stack: IdentifierThenBlockOrAssignmentChar
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 1:2 idx:4 expected one of the following ! " # ' ( ) * , - // /* 0 1 2 3 4 5 6 7 8 9 << <<- A B C D E F G H I J K L M N O P Q R S T U V W X Y Z [ ] _ a b c d e f for#0a for#20 g h i j k l m n o p q r s t u v w x y z { } 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 3 remaining bytes: 4
+[47,10]@
+tnpps: 3
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: IdentifierThenBlockOrAssignmentChar
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 0:2 idx:2 expected one of the following ! " # $ % & ' ( ) * + , - . ... / 0 1 2 3 4 5 6 7 8 9 : :: ; < = > ? A B C D E F G H I J K L M N O P Q R S T U V W X Y Z [ ] ^ _ ` a b c d e f g h i j k l m n o p q r s t u v w x y z { | } ~ 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 1 remaining bytes: 18
+[(-47),99]als {
+  ms
+*/
+@
+tnpps: 1
+ temp node stack: IdentifierThenBlockOrAssignmentChar
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 0:10 idx:10 expected one of the following " # ' * - // /* 0 1 2 3 4 5 6 7 8 9 : = A B C D E F G H I J K L M N O P Q R S T U V W X Y Z _ a b c d e f g h i j k l m n o p q r s t u v w x y z { 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 9 remaining bytes: 49
+[(-91),97]ws_security_group" "web" {
+  name = "web"
+*/
+@
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 2:1 idx:5 expected one of the following ! " # ' ( ) * , - // /* 0 1 2 3 4 5 6 7 8 9 << <<- A B C D E F G H I J K L M N O P Q R S T U V W X Y Z [ ] _ a b c d e f for#0a for#20 g h i j k l m n o p q r s t u v w x y z { } 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 4 remaining bytes: 2
+[64,10]tnpps: 1
+ temp node stack: IdentifierThenBlockOrAssignmentChar
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 2:1 idx:5 expected one of the following ! " # ' ( ) * , - // /* 0 1 2 3 4 5 6 7 8 9 << <<- A B C D E F G H I J K L M N O P Q R S T U V W X Y Z [ ] _ a b c d e f for#0a for#20 g h i j k l m n o p q r s t u v w x y z { } 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 4 remaining bytes: 2
+[64,10]tnpps: 1
+ temp node stack: IdentifierThenBlockOrAssignmentChar
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 0:6 idx:6 expected one of the following " # ' * - // /* 0 1 2 3 4 5 6 7 8 9 : = A B C D E F G H I J K L M N O P Q R S T U V W X Y Z _ a b c d e f g h i j k l m n o p q r s t u v w x y z { 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 5 remaining bytes: 7
+[17,10]*/
+@
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 2:1 idx:30 expected one of the following " # ' * - // /* 0 1 2 3 4 5 6 7 8 9 : = A B C D E F G H I J K L M N O P Q R S T U V W X Y Z _ a b c d e f g h i j k l m n o p q r s t u v w x y z { 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 29 remaining bytes: 12
+[125,10]
+loc
+*/
+@
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 0:14 idx:14 expected one of the following " # ' * - // /* 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N O P Q R S T U V W X Y Z _ a b c d e f g h i j k l m n o p q r s t u v w x y z 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 13 remaining bytes: 52
+[(-7),10]  default = 1
+}
+
+locals {
+  doubled = var.n
+
+*/
+@
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 0:1 idx:1 expected one of the following " # ' * - // /* 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N O P Q R S T U V W X Y Z _ a b c d e f g h i j k l m n o p q r s t u v w x y z 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 0 remaining bytes: 8
+[0,104]
+*/
+@
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 0:1 idx:1 expected one of the following " # ' * - // /* 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N O P Q R S T U V W X Y Z _ a b c d e f g h i j k l m n o p q r s t u v w x y z 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 0 remaining bytes: 8
+[2,104]
+*/
+@
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 2:1 idx:7 expected one of the following ! " # ' ( ) * , - // /* 0 1 2 3 4 5 6 7 8 9 << <<- A B C D E F G H I J K L M N O P Q R S T U V W X Y Z [ ] _ a b c d e f for#0a for#20 g h i j k l m n o p q r s t u v w x y z { } 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 6 remaining bytes: 2
+[64,10]tnpps: 1
+ temp node stack: IdentifierThenBlockOrAssignmentChar
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 4:1 idx:73 expected one of the following " # // /* 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 72 remaining bytes: 5
+*/
+@
+tnpps: 3
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+ temp node stack: BlockOpen
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 0:1 idx:1 expected one of the following " # ' * - // /* 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N O P Q R S T U V W X Y Z _ a b c d e f g h i j k l m n o p q r s t u v w x y z 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 0 remaining bytes: 7
+[(-78),10]*/
+@
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 0:2 idx:2 expected one of the following ! " # $ % & ' ( ) * + , - . ... / 0 1 2 3 4 5 6 7 8 9 : :: ; < = > ? A B C D E F G H I J K L M N O P Q R S T U V W X Y Z [ ] ^ _ ` a b c d e f g h i j k l m n o p q r s t u v w x y z { | } ~ 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 1 remaining bytes: 70
+[1,115]ource "aws_security_group" "web" {
+  name = "web"
+  ingress {
+
+*/
+@
+tnpps: 1
+ temp node stack: IdentifierThenBlockOrAssignmentChar
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 1:22 idx:34 expected one of the following " # ' * - // /* 0 1 2 3 4 5 6 7 8 9 : = A B C D E F G H I J K L M N O P Q R S T U V W X Y Z _ a b c d e f g h i j k l m n o p q r s t u v w x y z { 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 33 remaining bytes: 35
+[33,10]    aws = {
+      source  =
+*/
+@
+[main] ERROR com.javanut.terraform.parse.ParseState - ERROR: no module found for: null 
+[main] ERROR com.javanut.terraform.parse.ParseState - 
+Unable to parse file null
+ at location 7:1 idx:114 expected one of the following ! " # ' ( ) * , - // /* 0 1 2 3 4 5 6 7 8 9 << <<- A B C D E F G H I J K L M N O P Q R S T U V W X Y Z [ ] _ a b c d e f for#0a for#20 g h i j k l m n o p q r s t u v w x y z { } 
+ pulled files from null
+ 
+[main] ERROR com.javanut.terraform.parse.ParseState - pos: 113 remaining bytes: 2
+[64,10]tnpps: 5
+ temp node stack: IdentifierThenBlockOrAssignmentChar
+ temp node stack: BlockItemChar
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+ temp node stack: BlockOpen
+timestamp = 2026-12-23T13:18:33.319638916, CodecAndCorpusPropertiesTest:mutatedCorpusIsRefused = 
+                              |-----------------------jqwik-----------------------
+tries = 20                    | # of calls to property
+checks = 20                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 20         | # of all combined edge cases
+edge-cases#tried = 4          | # of edge cases tried in current run
+seed = 3309847839039315148    | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:43.569977619, CodecAndCorpusPropertiesTest:storageCacheRoundTripsBinaryAndMetadata = 
+                              |-----------------------jqwik-----------------------
+tries = 12                    | # of calls to property
+checks = 12                   | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 12         | # of all combined edge cases
+edge-cases#tried = 1          | # of edge cases tried in current run
+seed = -941967563668409006    | random seed to reproduce generated values
+
+
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.34 s -- in com.javanut.terraform.parse.doc.CodecAndCorpusPropertiesTest
+[INFO] Running com.javanut.terraform.parse.doc.ParsePropertiesTest
+Dec 23, 2026 1:18:43 PM net.jqwik.engine.properties.RandomizedShrinkablesGenerator logEdgeCasesOutnumberTriesIfApplicable
+INFO: Edge case generation exceeds number of tries. Stopped after 100 generated cases.
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+timestamp = 2026-12-23T13:18:44.170517415, ParsePropertiesTest:sameTextGivesSameResult = 
+                              |-----------------------jqwik-----------------------
+tries = 100                   | # of calls to property
+checks = 100                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 100        | # of all combined edge cases
+edge-cases#tried = 12         | # of edge cases tried in current run
+seed = -1296717005095140131   | random seed to reproduce generated values
+
+
+timestamp = 2026-12-23T13:18:44.804399819, ParsePropertiesTest:validTextParsesToTheEndWithNoMarker = 
+                              |-----------------------jqwik-----------------------
+tries = 200                   | # of calls to property
+checks = 200                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 56         | # of all combined edge cases
+edge-cases#tried = 34         | # of edge cases tried in current run
+seed = -7671118956319818244   | random seed to reproduce generated values
+
+
+Dec 23, 2026 1:18:44 PM net.jqwik.engine.properties.RandomizedShrinkablesGenerator logEdgeCasesOutnumberTriesIfApplicable
+INFO: Edge case generation exceeds number of tries. Stopped after 200 generated cases.
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 4
+ temp node stack: NumericLiteralDecimal
+ temp node stack: NumericLiteral
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+tnpps: 2
+ temp node stack: Assignment
+ temp node stack: BlockOpen
+timestamp = 2026-12-23T13:18:45.401853452, ParsePropertiesTest:unclosedBlockIsRefused = 
+                              |-----------------------jqwik-----------------------
+tries = 200                   | # of calls to property
+checks = 200                  | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 200        | # of all combined edge cases
+edge-cases#tried = 28         | # of edge cases tried in current run
+seed = 1739233592887527671    | random seed to reproduce generated values
+
+
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.829 s -- in com.javanut.terraform.parse.doc.ParsePropertiesTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 44, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  33.758 s
+[INFO] Finished at: 2026-12-23T13:18:45-06:00
+[INFO] ------------------------------------------------------------------------
