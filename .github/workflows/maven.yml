@@ -28,7 +28,7 @@ jobs:
         repository: nathantippy/terraform-accumulator
         path: terraform-accumulator
     - name: Spec status (every rule has an owner and a test)
-      run: bash tools/spec-status.sh "$GITHUB_WORKSPACE/terraform-accumulator"
+      run: bash scripts/ci-spec-status.sh
     - name: Set up JDK 21
       uses: actions/setup-java@v5
       with:
@@ -36,10 +36,10 @@ jobs:
         distribution: 'temurin'
         cache: maven
     - name: Run accumulator property tests
-      run: mvn -B -f terraform-accumulator/accumulator/pom.xml test -Dtest='*Properties*Test'
+      run: bash scripts/ci-accumulator-properties.sh
     - name: Build with Maven
       # Retry downloads: run 46061532532 failed on one Maven Central read of the Tycho pom.
-      run: mvn -B package --file pom.xml -Daether.connector.http.retryHandler.count=5
+      run: bash scripts/ci-build.sh
 
     # Optional: Uploads the full dependency graph to GitHub to improve the quality of Dependabot alerts this repository can receive
     # This action cannot read a Tycho (eclipse-plugin) build: run 46057326742 built
