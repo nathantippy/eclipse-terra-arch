@@ -1,0 +1,66 @@
+===== fresh plugin =====
+m2 entries before: 0
+commit: 392d2fef19768e39408ba1bdb8b240b15a9dcbec
+date: 2026-12-26T16:16:07-06:00
+command: MVN_ARGS=-Dmaven.repo.local=/tmp/r13-fresh-clone/m2-plugin ./scripts/local-run.sh --build-only
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  09:29 min
+[INFO] Finished at: 2026-12-26T16:25:39-06:00
+[INFO] BUILD SUCCESS
+[INFO] Total time:  20.474 s
+[INFO] Finished at: 2026-12-26T16:26:02-06:00
+[INFO] BUILD SUCCESS
+[INFO] Total time:  9.117 s
+[INFO] Finished at: 2026-12-26T16:26:14-06:00
+[INFO] BUILD SUCCESS
+[INFO] Total time:  10.358 s
+[INFO] Finished at: 2026-12-26T16:26:27-06:00
+[INFO] BUILD SUCCESS
+[INFO] Total time:  6.965 s
+[INFO] Finished at: 2026-12-26T16:26:36-06:00
+Run /tmp/r13-fresh-clone/eclipse-terra-arch/tools/jumpdef-test/run-unit-tests.sh
+OK (5 tests)
+Run /tmp/r13-fresh-clone/eclipse-terra-arch/tools/markers-test/run-unit-tests.sh
+OK (5 tests)
+Run /tmp/r13-fresh-clone/eclipse-terra-arch/tools/outline-test/run-unit-tests.sh
+OK (10 tests)
+Run /tmp/r13-fresh-clone/eclipse-terra-arch/tools/outline-view-test/run-unit-tests.sh
+OK (4 tests)
+Run /tmp/r13-fresh-clone/eclipse-terra-arch/tools/quickfix-test/run-unit-tests.sh
+OK (25 tests)
+Run /tmp/r13-fresh-clone/eclipse-terra-arch/tools/rename-test/run-unit-tests.sh
+OK (11 tests)
+Run /tmp/r13-fresh-clone/eclipse-terra-arch/tools/security-test/run-unit-tests.sh
+OK (7 tests)
+EXIT=0
+===== fresh acc =====
+m2 entries before: 0
+commit: 982f664bda33d4e499e9e4f5abee3738b2f05553
+date: 2026-12-26T16:26:49-06:00
+command: cd accumulator && mvn -B -Dmaven.repo.local=/tmp/r13-fresh-clone/m2-acc verify
+[INFO] Tests run: 907, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  04:06 min
+[INFO] Finished at: 2026-12-26T16:30:58-06:00
+EXIT=0
+===== fresh assist-test (existing Maven cache, offline) =====
+[WARNING] Tests run: 174, Failures: 0, Errors: 0, Skipped: 3
+[INFO] BUILD SUCCESS
+===== fresh spec-status =====
+rules=20 implemented=20 verified=20 owner_and_test=20 ratio=1.00
+plugin=392d2fe accumulator=982f664
+self_check=ok
+===== parser jar =====
+50e8749938f5571ac21d428522ce50d6f5070a9bfd18d4b154228550bc562a9b  /tmp/r13-fresh-clone/eclipse-terra-arch/terra-arch/lib/terraform-parser.jar
+org/h2 entries: 0
+===== status =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  493G  464G  52% /
+clone-plugin=0
+clone-acc=0
+fresh-plugin=0
+fresh-acc=0
+fresh-assist=0
+fresh-spec=0
+done

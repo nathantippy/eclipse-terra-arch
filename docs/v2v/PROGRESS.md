@@ -570,3 +570,35 @@ score.sh overall 9.0, tier A. Caps: mutants.manual_run, tier.stale_commit. Weake
 One line per cell: Tracey 10.0. Spec 10.0. Security 10.0. SubsystemsDesign 10.0. Properties 9.0. SystemsDesign 8.0. Coverage 8.9. Mutants 7.1. DeliveryPipeline 7.0. Fuzz 7.0.
 
 Doubts: SchemaTest.schemaNeverOpensTheBackendOfTheProject skipped (2 skips in SchemaTest) because tofu and terraform are not installed on this host, so B2 is proved offline by SchemaProbeArgsTest. StorageTamperIntegrityTest overwrites 8,192 bytes, and StorageCache can swallow a JDBC open exception. The OWASP scan is from 2026-12-17 at bfde438. The property workflow checks out accumulator master. AssistProposalPath gives no proposal for a nested block type name inside a block. Mutants and Fuzz still use earlier runs.
+
+## 2026-12-26 round 13
+
+Plugin 392d2fe. Accumulator 982f664. Deep score from docs/v2v/SKILL.md sections 5, 7, and 9. Details are in docs/v2v/measure-2026-12-26.md. Fresh clone proof is in docs/pipeline/fresh-clone-2026-12-26.md.
+
+Round 13 integrates mutation tests, design records, pipeline records, and fuzz work after Round 12. Later changes after Round 12 also include PGP scripts, the MCP spec, ADR 0006, and draft B9. terraform-accumulator v2v-wave-1 fast-forwarded to r13-mut-acc f8cf676 and merged r13-fuzz-acc a8af593. eclipse-terra-arch v2v-wave-1 merged r13-mut-plugin 67df96b, r13-design 25ba343, and r13-pipe b428d6d. Plugin 392d2fe refreshed terraform-parser.jar from accumulator 982f664. The jar has 0 org/h2 entries.
+
+The green gate passed. Accumulator verify ran 1544 tests, 0 failures. Plugin Tycho tests ran 9/9. Headless runners all printed OK. assist-test ran 174 tests, 0 failures, 3 skipped. spec-status printed 20/20 and self_check=ok.
+
+The fresh clone used empty Maven caches for the plugin and the accumulator. Both exited 0. Compact log: docs/pipeline/logs/fresh-clone-2026-12-26.log.
+
+Tracey stays 10.0. Spec stays 10.0 on the 20 r[] rules. Security stays 10.0 on B1 to B8. B9 stays a draft. SubsystemsDesign stays 10.0. SRC is still 80 plugin Java files and 148 accumulator Java files. Properties stays 9.0. SystemsDesign is 9.0 because resource-budgets.md and rollback.md now exist. Coverage is 9.2 from 9331/9860. Mutants is 8.8 from CSV KILLED 6010/6684 at f8cf676 and 67df96b. That count is 5117 + 893. tools/mutants.sh counts only status KILLED. Round 8 used 4288/6352, which is 3498 + 790, status KILLED only. Round 13 mutation work also counted KILLED only. PIT's own log also counts timeouts and the run error. This round does not use that count for the score. DeliveryPipeline is 10.0. OC, RF, PF, and RH are yes. Each maven.yml run step calls one named script. Fuzz primary score is 7.0. The literal scheduled job is a PIPE step on a timer. The Windows task reading gives Fuzz 9.0.
+
+Command:
+
+    docs/v2v/score.sh Tracey=10.0 Spec=10.0 Security=10.0 SubsystemsDesign=10.0 Properties=9.0 SystemsDesign=9.0 Coverage=9.2 Mutants=8.8 DeliveryPipeline=10.0 Fuzz=7.0 mutants.manual_run tier.stale_commit
+
+Output:
+
+    Overall: 9.4
+    Tier: A
+    Caps: mutants.manual_run (Mutants at most 9.5); tier.stale_commit (No S)
+    Weakest: Fuzz (a raise lifts the overall by up to 0.2)
+    Action: work
+
+score.sh overall 9.4, tier A. Caps: mutants.manual_run, tier.stale_commit. Weakest: Fuzz. Action: work.
+
+One line per cell: Tracey 10.0. Spec 10.0. Security 10.0. SubsystemsDesign 10.0. Properties 9.0. SystemsDesign 9.0. Coverage 9.2. Mutants 8.8. DeliveryPipeline 10.0. Fuzz 7.0.
+
+If the Windows scheduled task counts, Fuzz is 9.0 and score.sh prints overall 9.6, tier A. S is refused because caps remain.
+
+Doubts: Coverage CSV is from the working tree, not a kept clean-clone CSV. Mutants and Fuzz runs are stale. RegistryJsonFuzzTest long-key overflow remains open. The property workflow still checks out accumulator master. mcp.md describes a server that does not exist. ADR 0006 stays in docs/spec until MCP code lands.
