@@ -725,7 +725,7 @@ Nathan Tippy approved these decisions on 2026-12-21:
 4. MCP is read-only by default. The tools `rename` and `quickfix` use `dry_run: true` by default. `dry_run: false` needs an explicit opt-in flag (`--allow-mutate`) or an Eclipse preference.
 5. Embedded Eclipse mode uses Streamable HTTP on `127.0.0.1` with a per-session token stored in a mode-600 `mcp-endpoint.json` file, deleted on shutdown.
 
-ADR 0006 records these decisions.
+ADR 0006 records these decisions. The file is `docs/spec/adr-0006-mcp-server-architecture.md`.
 
 ## Status
 

@@ -1,0 +1,53 @@
+r13 budget summary
+Status: measurements. Busy-PC numbers. Set 1 of 2. Set 2 is the rerun under the lock, also on a busy PC. See r13-budget-rerun-summary.txt.
+Date: 2026-12-23
+
+Machine: DESKTOP-BP6PHOP, WSL UbuntuRescue, nproc 8
+CPU: Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz
+JDK: OpenJDK 21.0.13.1
+Plugin HEAD: af5214c3d815db3cab615bbab671207ada88e87b
+Accumulator HEAD: 7871921480c4d54c85687d76f965ae148db89136
+Parser jar: terra-arch/lib/terraform-parser.jar (1075879 bytes)
+
+Command:
+  flock /tmp/ta-heavy.lock tools/design-bench/measure-budget.sh
+
+loadavg_start: 4.78 4.37 2.68
+loadavg_end: 7.66 5.26 3.08
+Runs: 5 separate JVM runs per case
+Warm-up inside each JVM: 20 passes
+Timed passes inside each JVM: 50
+One parse pass: tokenizeDocument on every .tf file after one setup index
+One index pass: StructureDataModuleManager.indexModuleFolder(..., true)
+
+Inputs (real repo files, copied to /tmp/r13-design-bench/inputs):
+  corpus: 12 .tf files, 981 bytes (folder also has 2 .txt files, not indexed)
+  apis: 6 .tf files, 16101 bytes (largest backend-terraform module folder)
+  backend-all-tf: 10 .tf files, 24328 bytes, parse only, not one module
+Largest .tf in the two repos: backend-terraform/apis/main.tf, 6352 bytes
+
+What the numbers include:
+  wall_ms_per_pass: nanoTime wall time / 50
+  cpu_ms_per_pass: ThreadMXBean current-thread CPU time / 50
+  heap_used_peak_bytes: MemoryMXBean heap used, includes JVM heap after class load
+  rss_kb: /usr/bin/time -v Maximum resident set size, whole JVM process
+
+path   input            files bytes  wall_med wall_worst cpu_med cpu_worst heap_peak_med heap_peak_worst rss_kb_med rss_kb_worst
+parse  corpus           12    981    7.216    18.408     5.012   7.602     37543304      37674376        100388     100964
+parse  apis             6     16101  9.644    14.269     5.598   9.903     38853144      39901832        112680     114096
+parse  backend-all-tf   10    24328  9.918    14.176     7.787   12.629    40230136      41278600        116872     117724
+index  corpus           12    981    6.729    8.602      6.122   7.457     40852512      40857960        114096     118936
+index  apis             6     16101  7.704    20.749     6.517   10.371    40426008      41184784        117096     120332
+
+Raw file: docs/design/measurements/r13-budget-raw.txt
+Clean table: docs/design/measurements/r13-budget-raw.csv
+Temp run files: /tmp/r13-design-bench/runs/
+
+Not measured:
+  full Eclipse UI process
+  content assist
+  marker update
+  schema fetch with tofu or terraform
+  H2 open of providers.mv.db
+  git clone of a remote module
+  a .tf file larger than 6352 bytes

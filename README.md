@@ -24,7 +24,8 @@ Build and test only: `./scripts/local-run.sh --build-only` runs `tools/ui-test-x
 ## Design and quality documents
 
 * Behavior spec: `docs/spec/terraarch.md`. Rule status: `tools/spec-status.sh ../terraform-accumulator`.
-* MCP spec (APPROVED): `docs/spec/mcp.md`.
 * Threat model (DRAFT): `docs/security/threat-model.md`.
 * PGP signing of the p2 update site (optional): `docs/release-pgp-signing.md`.
 * V2V score evidence: `docs/v2v/`.
+
+Planned work (no MCP code yet): MCP spec `docs/spec/mcp.md` and ADR 0006 `docs/spec/adr-0006-mcp-server-architecture.md`.
