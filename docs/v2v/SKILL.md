@@ -414,7 +414,7 @@ test folders.
 | `Ti` | 1 when a cross-tenant read and write test passes | machine candidates: `grep -rliE 'cross[ _-]?tenant\|other[ _-]?tenant\|tenant[ _-]?isolation' TESTS`; judged: the test acts as tenant A, asserts that tenant B data is refused, and passes in a recorded run |
 | `Td` | 1 when a test changes stored bytes and asserts that the change is detected | machine candidates: `grep -rliE 'tamper\|integrity' TESTS`; judged: the test and its passing recorded run |
 | `Sv` | 1 when `TM` has a section for each of the four stakeholders, with its threats | machine candidates: `grep -niE '^#+ .*(builders?\|users?\|data subjects?\|governments?\|agenc(y\|ies)\|regulators?)' TM`; judged: each section lists threats |
-| `St` | 1 when `TM` declares single-tenant (or an in-process library with no tenant model or multi-tenant data store) with a reason, and no code stores data for more than one tenant | judged: `grep -niE -A3 '^#+ .*(single[ -]?tenant|tenant[ -]?model|no[ -]?tenants?)' TM`, and the data stores in the code |
+| `St` | 1 when `TM` declares single-tenant (or an in-process library with no tenant model or multi-tenant data store) with a reason, and no code stores data for more than one tenant | judged: `grep -niE -A3 '^#+ .*(single[ -]?tenant\|tenant[ -]?model\|no[ -]?tenants?)' TM`, and the data stores in the code |
 
 With `St = 1`, `Ti` is not applicable: the rows treat it as yes, and
 `security.no_isolation_test` does not apply.
