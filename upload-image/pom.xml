@@ -9,7 +9,7 @@
   <parent>
   	<artifactId>terra-architect</artifactId>
   	<groupId>net.terraarch</groupId>
-   <version>1.2.0</version>
+   <version>1.2.1</version>
   </parent>
   <prerequisites>
     <maven>3.0</maven>
@@ -50,6 +50,60 @@
 						    </execution>
 						  </executions>
 						</plugin>
+					<!-- Copy only the three standalone zips into target/dist.
+					     Fail if any zip is missing. deployS3 reads target/dist. -->
+					<plugin>
+					  <groupId>org.apache.maven.plugins</groupId>
+					  <artifactId>maven-antrun-plugin</artifactId>
+					  <version>3.1.0</version>
+					  <executions>
+					    <execution>
+					      <id>stage-upload-zips</id>
+					      <phase>package</phase>
+					      <goals>
+					        <goal>run</goal>
+					      </goals>
+					      <configuration>
+					        <target>
+					          <mkdir dir="${project.build.directory}/dist"/>
+					          <delete includeemptydirs="false">
+					            <fileset dir="${project.build.directory}/dist"/>
+					          </delete>
+					          <fail message="Missing ${project.build.directory}/terra-architect-linux-gtk-x86_64.zip">
+					            <condition>
+					              <not>
+					                <available file="${project.build.directory}/terra-architect-linux-gtk-x86_64.zip"/>
+					              </not>
+					            </condition>
+					          </fail>
+					          <fail message="Missing ${project.build.directory}/terra-architect-macosx-cocoa-x86_64.zip">
+					            <condition>
+					              <not>
+					                <available file="${project.build.directory}/terra-architect-macosx-cocoa-x86_64.zip"/>
+					              </not>
+					            </condition>
+					          </fail>
+					          <fail message="Missing ${project.build.directory}/terra-architect-win32-x86_64.zip">
+					            <condition>
+					              <not>
+					                <available file="${project.build.directory}/terra-architect-win32-x86_64.zip"/>
+					              </not>
+					            </condition>
+					          </fail>
+					          <copy file="${project.build.directory}/terra-architect-linux-gtk-x86_64.zip"
+					                todir="${project.build.directory}/dist"
+					                overwrite="true"/>
+					          <copy file="${project.build.directory}/terra-architect-macosx-cocoa-x86_64.zip"
+					                todir="${project.build.directory}/dist"
+					                overwrite="true"/>
+					          <copy file="${project.build.directory}/terra-architect-win32-x86_64.zip"
+					                todir="${project.build.directory}/dist"
+					                overwrite="true"/>
+					        </target>
+					      </configuration>
+					    </execution>
+					  </executions>
+					</plugin>
 			
 			 </plugins>
 		   </build>
@@ -86,6 +140,58 @@
 						    </execution>
 						  </executions>
 						</plugin>
+					<plugin>
+					  <groupId>org.apache.maven.plugins</groupId>
+					  <artifactId>maven-antrun-plugin</artifactId>
+					  <version>3.1.0</version>
+					  <executions>
+					    <execution>
+					      <id>stage-upload-zips</id>
+					      <phase>package</phase>
+					      <goals>
+					        <goal>run</goal>
+					      </goals>
+					      <configuration>
+					        <target>
+					          <mkdir dir="${project.build.directory}/dist"/>
+					          <delete includeemptydirs="false">
+					            <fileset dir="${project.build.directory}/dist"/>
+					          </delete>
+					          <fail message="Missing ${project.build.directory}/terra-architect-linux-gtk-x86_64.zip">
+					            <condition>
+					              <not>
+					                <available file="${project.build.directory}/terra-architect-linux-gtk-x86_64.zip"/>
+					              </not>
+					            </condition>
+					          </fail>
+					          <fail message="Missing ${project.build.directory}/terra-architect-macosx-cocoa-x86_64.zip">
+					            <condition>
+					              <not>
+					                <available file="${project.build.directory}/terra-architect-macosx-cocoa-x86_64.zip"/>
+					              </not>
+					            </condition>
+					          </fail>
+					          <fail message="Missing ${project.build.directory}/terra-architect-win32-x86_64.zip">
+					            <condition>
+					              <not>
+					                <available file="${project.build.directory}/terra-architect-win32-x86_64.zip"/>
+					              </not>
+					            </condition>
+					          </fail>
+					          <copy file="${project.build.directory}/terra-architect-linux-gtk-x86_64.zip"
+					                todir="${project.build.directory}/dist"
+					                overwrite="true"/>
+					          <copy file="${project.build.directory}/terra-architect-macosx-cocoa-x86_64.zip"
+					                todir="${project.build.directory}/dist"
+					                overwrite="true"/>
+					          <copy file="${project.build.directory}/terra-architect-win32-x86_64.zip"
+					                todir="${project.build.directory}/dist"
+					                overwrite="true"/>
+					        </target>
+					      </configuration>
+					    </execution>
+					  </executions>
+					</plugin>
 						
 			  <plugin>
 				    <groupId>com.github.davidmoten</groupId>
@@ -101,7 +207,7 @@
 			        </executions>
 				    <configuration>
 				        <region>us-east-2</region>		        
-				        <inputDirectory>upload-image/target</inputDirectory>
+				        <inputDirectory>upload-image/target/dist</inputDirectory>
 				        <bucketName>terraarch.net</bucketName>
 				        <outputBasePath>new-build-image</outputBasePath>
 				        
@@ -138,6 +244,58 @@
 						    </execution>
 						  </executions>
 			</plugin>
+					<plugin>
+					  <groupId>org.apache.maven.plugins</groupId>
+					  <artifactId>maven-antrun-plugin</artifactId>
+					  <version>3.1.0</version>
+					  <executions>
+					    <execution>
+					      <id>stage-upload-zips</id>
+					      <phase>package</phase>
+					      <goals>
+					        <goal>run</goal>
+					      </goals>
+					      <configuration>
+					        <target>
+					          <mkdir dir="${project.build.directory}/dist"/>
+					          <delete includeemptydirs="false">
+					            <fileset dir="${project.build.directory}/dist"/>
+					          </delete>
+					          <fail message="Missing ${project.build.directory}/terra-architect-linux-gtk-x86_64.zip">
+					            <condition>
+					              <not>
+					                <available file="${project.build.directory}/terra-architect-linux-gtk-x86_64.zip"/>
+					              </not>
+					            </condition>
+					          </fail>
+					          <fail message="Missing ${project.build.directory}/terra-architect-macosx-cocoa-x86_64.zip">
+					            <condition>
+					              <not>
+					                <available file="${project.build.directory}/terra-architect-macosx-cocoa-x86_64.zip"/>
+					              </not>
+					            </condition>
+					          </fail>
+					          <fail message="Missing ${project.build.directory}/terra-architect-win32-x86_64.zip">
+					            <condition>
+					              <not>
+					                <available file="${project.build.directory}/terra-architect-win32-x86_64.zip"/>
+					              </not>
+					            </condition>
+					          </fail>
+					          <copy file="${project.build.directory}/terra-architect-linux-gtk-x86_64.zip"
+					                todir="${project.build.directory}/dist"
+					                overwrite="true"/>
+					          <copy file="${project.build.directory}/terra-architect-macosx-cocoa-x86_64.zip"
+					                todir="${project.build.directory}/dist"
+					                overwrite="true"/>
+					          <copy file="${project.build.directory}/terra-architect-win32-x86_64.zip"
+					                todir="${project.build.directory}/dist"
+					                overwrite="true"/>
+					        </target>
+					      </configuration>
+					    </execution>
+					  </executions>
+					</plugin>
 	  		
 			  <plugin>
 				    <groupId>com.github.davidmoten</groupId>
@@ -153,7 +311,7 @@
 			        </executions>
 				    <configuration>
 				        <region>us-east-2</region>		        
-				        <inputDirectory>upload-image/target</inputDirectory>
+				        <inputDirectory>upload-image/target/dist</inputDirectory>
 				        <bucketName>terraarch.net</bucketName>
 				        <outputBasePath>update-image</outputBasePath>
 				         <!-- path>build-product/target/${project.artifactId}-${project.version}-win32-win32-x86_64.zip</path -->
@@ -188,6 +346,58 @@
 						    </execution>
 						  </executions>
 			</plugin>
+					<plugin>
+					  <groupId>org.apache.maven.plugins</groupId>
+					  <artifactId>maven-antrun-plugin</artifactId>
+					  <version>3.1.0</version>
+					  <executions>
+					    <execution>
+					      <id>stage-upload-zips</id>
+					      <phase>package</phase>
+					      <goals>
+					        <goal>run</goal>
+					      </goals>
+					      <configuration>
+					        <target>
+					          <mkdir dir="${project.build.directory}/dist"/>
+					          <delete includeemptydirs="false">
+					            <fileset dir="${project.build.directory}/dist"/>
+					          </delete>
+					          <fail message="Missing ${project.build.directory}/terra-architect-linux-gtk-x86_64.zip">
+					            <condition>
+					              <not>
+					                <available file="${project.build.directory}/terra-architect-linux-gtk-x86_64.zip"/>
+					              </not>
+					            </condition>
+					          </fail>
+					          <fail message="Missing ${project.build.directory}/terra-architect-macosx-cocoa-x86_64.zip">
+					            <condition>
+					              <not>
+					                <available file="${project.build.directory}/terra-architect-macosx-cocoa-x86_64.zip"/>
+					              </not>
+					            </condition>
+					          </fail>
+					          <fail message="Missing ${project.build.directory}/terra-architect-win32-x86_64.zip">
+					            <condition>
+					              <not>
+					                <available file="${project.build.directory}/terra-architect-win32-x86_64.zip"/>
+					              </not>
+					            </condition>
+					          </fail>
+					          <copy file="${project.build.directory}/terra-architect-linux-gtk-x86_64.zip"
+					                todir="${project.build.directory}/dist"
+					                overwrite="true"/>
+					          <copy file="${project.build.directory}/terra-architect-macosx-cocoa-x86_64.zip"
+					                todir="${project.build.directory}/dist"
+					                overwrite="true"/>
+					          <copy file="${project.build.directory}/terra-architect-win32-x86_64.zip"
+					                todir="${project.build.directory}/dist"
+					                overwrite="true"/>
+					        </target>
+					      </configuration>
+					    </execution>
+					  </executions>
+					</plugin>
 			  <plugin>
 				    <groupId>com.github.davidmoten</groupId>
 				    <artifactId>aws-maven-plugin</artifactId>
@@ -212,7 +422,7 @@
 			        </executions>
 				    <configuration>
 				        <region>us-east-2</region>
-				        <inputDirectory>upload-image/target</inputDirectory>
+				        <inputDirectory>upload-image/target/dist</inputDirectory>
 				        <bucketName>terraarch.net</bucketName>
 				    </configuration>
 				</plugin>

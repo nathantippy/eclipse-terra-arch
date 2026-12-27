@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>net.terraarch</groupId>
     <artifactId>terra-architect</artifactId>
-    <version>1.2.0</version>
+    <version>1.2.1</version>
     <packaging>pom</packaging>
 
     <!-- Maven version prerequisite (updated to 3.9.0 for Tycho 4.0.13 compatibility) -->
@@ -54,8 +54,8 @@
         <!--
             HOW TO UPDATE THE VERSION:
             
-            mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.2.0-SNAPSHOT
-            mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.2.0
+            mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.2.1-SNAPSHOT
+            mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.2.1
        -->            
 
     
