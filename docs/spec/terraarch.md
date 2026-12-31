@@ -43,7 +43,7 @@ r[module.git-source]
 StructureDataModuleProposals resolves a git module source to the checked out module. A git source starts with git::, github.com/, https://github.com/, or git@. This includes the SCP ssh form git@host:org/repo.git, git::ssh:// URLs, and git::https:// URLs on a custom host. The lookup removes a ?ref= query and checks out that ref. The lookup removes a //subdir path from the clone URL and indexes that subdir inside the checkout. The // of the scheme and the third slash of file:/// are not a subdir. When the subdir is not a folder, the module is not indexed. A registry source such as hashicorp/consul/aws is not a git source.
 
 r[registry.long-key]
-ProvidersCapture.parse reads registry JSON into provider records and the next page path. The reader grows its buffers when JSON keys or nested paths need more space. A long key does not stop the reader from reading the provider fields and the next page path after that key. The reader rejects bad JSON with UnsupportedOperationException.
+ProvidersCapture.parse reads registry JSON into provider records and the next page path. JSONVisitorAdapter allocates fixed 128-byte buffers at construction. The reader does not grow those buffers. The supported ceiling is 64 bytes for a key and for a path. Real registry keys are at most 17 bytes, and real paths are at most 34 bytes. A key or path longer than 64 bytes is not supported. The reader logs that rejection and throws RegistryJsonNotSupportedException. GenerateProviderList.collectProviders does not return a partial provider list for that rejection. The reader rejects bad JSON with UnsupportedOperationException.
 
 ## Content assist
 
