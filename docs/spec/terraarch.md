@@ -4,6 +4,7 @@ Status: APPROVED, 2026-12-18. Approved by Nathan Tippy. Version: 1.3.0.
 Scope: the Eclipse plugin (this repo, `terra-arch/src/main`) and the parser library
 (repo terraform-accumulator, `accumulator/src/main`, shipped as `terra-arch/lib/terraform-parser.jar`).
 Tags: `r[impl <id>]` marks the owner code. `r[verify <id>]` marks a behavior test.
+Changes: 2026-12-30. Version 1.3.0 adds r[module.git-source] for issue 15.
 Status command: `tools/spec-status.sh` (see the end of this file).
 
 ## Editor and file types
@@ -36,6 +37,9 @@ ParseBuffer.tokenizeDocument does not throw to the caller for any byte input. On
 
 r[parse.known-names]
 The parser does not paint a valid name red. This includes provider names from required_providers, provider aliases, dynamic block iterators, and command = plan or apply in a run block.
+
+r[module.git-source]
+StructureDataModuleProposals resolves a git module source to the checked out module. A git source starts with git::, github.com/, https://github.com/, or git@. This includes the SCP ssh form git@host:org/repo.git, git::ssh:// URLs, and git::https:// URLs on a custom host. The lookup removes a ?ref= query and checks out that ref. The lookup removes a //subdir path from the clone URL and indexes that subdir inside the checkout. The // of the scheme and the third slash of file:/// are not a subdir. When the subdir is not a folder, the module is not indexed. A registry source such as hashicorp/consul/aws is not a git source.
 
 ## Content assist
 
