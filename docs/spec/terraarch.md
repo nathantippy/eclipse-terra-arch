@@ -5,6 +5,7 @@ Scope: the Eclipse plugin (this repo, `terra-arch/src/main`) and the parser libr
 (repo terraform-accumulator, `accumulator/src/main`, shipped as `terra-arch/lib/terraform-parser.jar`).
 Tags: `r[impl <id>]` marks the owner code. `r[verify <id>]` marks a behavior test.
 Changes: 2026-12-30. Version 1.3.0 adds r[module.git-source] for issue 15.
+Changes: 2026-12-30. Version 1.3.0 adds r[registry.long-key] for issue 16.
 Status command: `tools/spec-status.sh` (see the end of this file).
 
 ## Editor and file types
@@ -40,6 +41,9 @@ The parser does not paint a valid name red. This includes provider names from re
 
 r[module.git-source]
 StructureDataModuleProposals resolves a git module source to the checked out module. A git source starts with git::, github.com/, https://github.com/, or git@. This includes the SCP ssh form git@host:org/repo.git, git::ssh:// URLs, and git::https:// URLs on a custom host. The lookup removes a ?ref= query and checks out that ref. The lookup removes a //subdir path from the clone URL and indexes that subdir inside the checkout. The // of the scheme and the third slash of file:/// are not a subdir. When the subdir is not a folder, the module is not indexed. A registry source such as hashicorp/consul/aws is not a git source.
+
+r[registry.long-key]
+ProvidersCapture.parse reads registry JSON into provider records and the next page path. The reader grows its buffers when JSON keys or nested paths need more space. A long key does not stop the reader from reading the provider fields and the next page path after that key. The reader rejects bad JSON with UnsupportedOperationException.
 
 ## Content assist
 
