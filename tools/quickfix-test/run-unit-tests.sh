@@ -23,4 +23,5 @@ timeout 60 java -cp "$OUT:$CP" org.junit.runner.JUnitCore \
   net.terraarch.quickfix.ProviderVersionChoiceTest \
   net.terraarch.quickfix.LockFileVersionsTest \
   net.terraarch.quickfix.JsonVersionQuickFixEditTest \
-  net.terraarch.quickfix.JsonVersionQuickFixMutationTest
+  net.terraarch.quickfix.JsonVersionQuickFixMutationTest \
+  net.terraarch.quickfix.JsonVersionQuickFixScanGapTest
