@@ -147,6 +147,15 @@ public class RenameRefactorBatch extends Refactoring {
 		MultiTextEdit fileChangeRootEdit = new MultiTextEdit();
 		result.setEdit( fileChangeRootEdit );
 		
+		if (com.javanut.terraform.structure.ConfigFiles.isJsonConfigName(file.getName())) {
+			RenameFieldGatherJson.collectCharEdits(data, transientRequest, (off, len, txt) -> {
+				fileChangeRootEdit.addChild(new ReplaceEdit(off, len, txt));
+			});
+			if (fileChangeRootEdit.getChildrenSize() > 0) {
+				cc.add(result);
+			}
+			return;
+		}
 		RenameFieldGatherParse rfgp = new RenameFieldGatherParse(transientRequest, (off,len,txt)-> {
 			fileChangeRootEdit.addChild( new ReplaceEdit(off,len,txt) );
 		});

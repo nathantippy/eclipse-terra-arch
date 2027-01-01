@@ -201,4 +201,28 @@ public class JumpToDefLookupTest {
 		org.junit.Assert.assertNotNull(hit);
 		assertEquals("vars.tf.json", hit.filePath);
 	}
+
+	// r[verify editor.json]
+	@Test
+	public void jumpFromInsideJsonToTfAndJsonDefinitions() throws Exception {
+		java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("ta-jump-from-json-");
+		java.io.File tfFile = dir.resolve("vars.tf").toFile();
+		java.io.File jsonFile = dir.resolve("main.tf.json").toFile();
+		byte[] tfBytes = "variable \"tf_v\" {}\n".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+		String jsonStr = "{\"locals\":{\"jl\":1},\"output\":{\"a\":{\"value\":\"${var.tf_v}\"},\"b\":{\"value\":\"${local.jl}\"}}}";
+		byte[] jsonBytes = jsonStr.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+		java.nio.file.Files.write(tfFile.toPath(), tfBytes);
+		java.nio.file.Files.write(jsonFile.toPath(), jsonBytes);
+		com.javanut.terraform.structure.StructureDataModule m = new com.javanut.terraform.structure.StructureDataModule(0, dir.toFile());
+		m.indexInMemoryData(tfBytes, tfFile, null);
+		m.indexInMemoryData(jsonBytes, jsonFile, null);
+		int tfVarPos = jsonStr.indexOf("var.tf_v") + 4;
+		JumpToDefLookup.Hit h1 = JumpToDefLookup.lookupForFile(m, jsonFile, jsonBytes, tfVarPos);
+		org.junit.Assert.assertNotNull(h1);
+		assertEquals("vars.tf", h1.filePath);
+		int jLocalPos = jsonStr.indexOf("local.jl") + 6;
+		JumpToDefLookup.Hit h2 = JumpToDefLookup.lookupForFile(m, jsonFile, jsonBytes, jLocalPos);
+		org.junit.Assert.assertNotNull(h2);
+		assertEquals("main.tf.json", h2.filePath);
+	}
 }

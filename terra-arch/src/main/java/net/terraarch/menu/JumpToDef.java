@@ -58,7 +58,7 @@ public class JumpToDef extends AbstractHandler {
 			if (null != extractModuleFileService) {
 				int cursorPosition = ((ITextSelection) selection).getOffset();
 				byte[] bodyBytes = document.get().getBytes();
-				Hit hit = JumpToDefLookup.lookup(extractModuleFileService.module, bodyBytes, cursorPosition);
+				Hit hit = JumpToDefLookup.lookupForFile(extractModuleFileService.module, extractModuleFileService.rawAbsoluteFile, bodyBytes, cursorPosition);
 				if (null != hit) {
 					IFile iFile = TerraArchActivator.getIFile(hit.sdr);
 					try {

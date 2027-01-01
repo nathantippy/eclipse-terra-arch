@@ -7,6 +7,10 @@ package net.terraarch.menu;
 import java.io.File;
 
 import com.javanut.terraform.parse.ParseBuffer;
+import com.javanut.terraform.parse.BlockType;
+import com.javanut.terraform.structure.ConfigFiles;
+import com.javanut.terraform.structure.JsonConfigReader;
+import com.javanut.terraform.structure.JsonConfigSink;
 import com.javanut.terraform.structure.GatherProposals;
 import com.javanut.terraform.structure.GatheredFieldType;
 import com.javanut.terraform.structure.IndexNodeDefinition;
@@ -72,6 +76,63 @@ public final class JumpToDefLookup {
 	}
 
 	// r[impl menu.jump-to-def]
+	// r[impl menu.jump-to-def] r[impl editor.json]
+	public static Hit lookupForFile(StructureDataModule module, File file, byte[] bodyBytes, int cursorPosition) {
+		if (file != null && ConfigFiles.isJsonConfigName(file.getName())) {
+			return lookupJson(module, bodyBytes, cursorPosition);
+		}
+		return lookup(module, bodyBytes, cursorPosition);
+	}
+
+	// r[impl menu.jump-to-def] r[impl editor.json]
+	public static Hit lookupJson(StructureDataModule module, byte[] bodyBytes, int cursorPosition) {
+		if (module == null || bodyBytes == null || cursorPosition < 0 || cursorPosition > bodyBytes.length) {
+			return null;
+		}
+		final BlockType[] hitType = new BlockType[1];
+		final byte[][] hitCat = new byte[1][];
+		final byte[][] hitName = new byte[1][];
+		JsonConfigReader.read(bodyBytes, new JsonConfigSink() {
+			@Override
+			public void onReference(BlockType type,
+					byte[] category, int catLen, int catStart, int catEnd,
+					byte[] name, int nameLen, int nameStart, int nameEnd,
+					byte[] attr, int attrLen, int attrStart, int attrEnd,
+					int lineNumber) {
+				if (hitType[0] != null || type == null || name == null || nameLen <= 0) {
+					return;
+				}
+				boolean inName = cursorPosition >= nameStart && cursorPosition <= nameEnd;
+				boolean inCat = catLen > 0 && cursorPosition >= catStart && cursorPosition <= catEnd;
+				if (inName || inCat) {
+					hitType[0] = type;
+					if (catLen > 0) {
+						hitCat[0] = java.util.Arrays.copyOf(category, catLen);
+					}
+					hitName[0] = java.util.Arrays.copyOf(name, nameLen);
+				}
+			}
+		});
+		if (hitType[0] == null || hitName[0] == null) {
+			return null;
+		}
+		final Hit[] found = new Hit[1];
+		module.visitRecords(new RecordVisitor<StructureDataFile>() {
+			@Override
+			public boolean accept(StructureDataFile sdr) {
+				IndexNodeDefinition def = (!hitType[0].isCatigorized || hitCat[0] == null)
+						? sdr.lookupDef(hitType[0], hitName[0])
+						: sdr.lookupDef(hitType[0], hitCat[0], hitName[0]);
+				if (def != null) {
+					found[0] = new Hit(pathWithinModule(module, sdr.getFile()), def.blockPositionStart(), def.blockPositionEnd() - def.blockPositionStart(), sdr);
+					return false;
+				}
+				return true;
+			}
+		});
+		return found[0];
+	}
+
 	public static Hit lookup(StructureDataModule module, byte[] bodyBytes, int cursorPosition) {
 		final GatherSelection visitor = new KeepScanning();
 		final boolean collectDefinitions = true; // we only go to def if this is a usage

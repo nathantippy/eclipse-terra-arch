@@ -82,6 +82,31 @@ public final class CompletionEngine {
 		return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' || (c >= '0' && c <= '9') || c == '-';
 	}
 
+	// r[impl editor.json]
+	private Result computeJson(String text, int offset, File currentFile) {
+		JsonCompletionHelper.Context jctx = JsonCompletionHelper.analyze(text, offset);
+		if (jctx.mode == JsonCompletionHelper.Mode.NONE) {
+			return none(false, offset, null);
+		}
+		if (jctx.mode == JsonCompletionHelper.Mode.ROOT_KEY) {
+			String prefix = text.substring(jctx.prefixStart, offset);
+			String lp = prefix.toLowerCase(java.util.Locale.ROOT);
+			List<Candidate> items = new ArrayList<>();
+			for (String kw : JsonCompletionHelper.ROOT_BLOCKS) {
+				if (kw.startsWith(lp)) {
+					items.add(new Candidate(kw, "top-level block", Kind.KEYWORD));
+				}
+			}
+			return new Result(true, jctx.prefixStart, offset - jctx.prefixStart, items, null);
+		}
+		String synth = "locals { _ = " + jctx.exprText;
+		int synthOffset = synth.length();
+		Result inner = compute(synth, synthOffset, currentFile == null ? null : new File(currentFile.getParentFile(), "_json_virtual.tf"));
+		int delta = offset - synthOffset;
+		int mappedStart = Math.max(jctx.prefixStart, inner.replaceStart + delta);
+		return new Result(inner.recognized, mappedStart, inner.replaceLength, inner.items, inner.note);
+	}
+
 	private static Result none(boolean recognized, int off, String note) {
 		return new Result(recognized, off, 0, new ArrayList<>(), note);
 	}
@@ -97,6 +122,9 @@ public final class CompletionEngine {
 			return none(false, 0, null);
 		}
 		offset = Math.max(0, Math.min(offset, text.length()));
+		if (JsonCompletionHelper.isJsonConfigFile(currentFile)) {
+			return computeJson(text, offset, currentFile);
+		}
 		HclLexer lx = HclLexer.scan(text, offset, null);
 		if (!lx.inCode()) {
 			return none(false, offset, null);
