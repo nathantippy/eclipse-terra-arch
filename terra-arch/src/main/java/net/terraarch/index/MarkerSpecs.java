@@ -9,6 +9,8 @@ import java.util.List;
 
 import com.javanut.terraform.parse.doc.DocumentTokenMap;
 import com.javanut.terraform.parse.doc.TokenSelector;
+import com.javanut.terraform.structure.JsonConfigReader;
+import com.javanut.terraform.structure.JsonConfigSink;
 
 /**
  * Which problem markers a parse should show.
@@ -73,6 +75,18 @@ public final class MarkerSpecs {
 			}
 		}
 
+		return specs;
+	}
+
+	// r[impl editor.markers] r[impl editor.json]
+	public static List<MarkerSpec> specsForJson(byte[] data) {
+		final List<MarkerSpec> specs = new ArrayList<MarkerSpec>();
+		JsonConfigReader.read(data, new JsonConfigSink() {
+			@Override
+			public void onError(String message, int start, int stop, int lineNumber) {
+				specs.add(new MarkerSpec(message, start, stop, lineNumber));
+			}
+		});
 		return specs;
 	}
 }

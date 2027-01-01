@@ -27,6 +27,7 @@ import com.javanut.terraform.parse.doc.ProviderConstraintImpl;
 import com.javanut.terraform.structure.IndexNodeUsage;
 import com.javanut.terraform.structure.StructureDataFile;
 import com.javanut.terraform.structure.StructureDataModule;
+import com.javanut.terraform.structure.ConfigFiles;
 
 import net.terraarch.TerraArchActivator;
 import net.terraarch.preferences.TerraPreferences;
@@ -162,6 +163,14 @@ public class DynamicMarkerSet {
 		
 
 		 
+		if (ifile != null && ConfigFiles.isJsonConfigName(ifile.getName())) {
+			List<MarkerSpecs.MarkerSpec> jsonSpecs = MarkerSpecs.specsForJson(data);
+			for (MarkerSpecs.MarkerSpec spec : jsonSpecs) {
+				DynamicMarkerSet.newMarker(ifile, spec.message, spec.charStart, spec.charStop, spec.lineNumber, markerRev, true, IMarker.SEVERITY_ERROR, null);
+			}
+			deleteOtherMarkers(ifile, markerRev);
+			return tokenMap;
+		}
 		ParseBuffer marksBuffer = new ParseBuffer();	
 		
 		final boolean parsedToEnd = marksBuffer.tokenizeDocument(data, tokenMap);

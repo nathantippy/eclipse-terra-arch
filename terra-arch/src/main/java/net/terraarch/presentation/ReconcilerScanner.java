@@ -27,6 +27,10 @@ import com.javanut.terraform.parse.doc.TokenCollector;
 import com.javanut.terraform.parse.doc.TokenSelector;
 import com.javanut.terraform.parse.doc.TypeColors;
 import com.javanut.terraform.structure.StructureDataModule;
+import java.io.File;
+import com.javanut.terraform.structure.ConfigFiles;
+import com.javanut.terraform.structure.JsonConfigReader;
+import com.javanut.terraform.structure.JsonConfigSink;
 
 import net.terraarch.TerraArchActivator;
 import net.terraarch.index.IndexModuleFile;
@@ -203,6 +207,9 @@ public final class ReconcilerScanner implements ITokenScanner {
 				dtm.fileStart(null, fileStart);
 			}						
 			
+			if (fileStart != null && ConfigFiles.isJsonConfigName(new File(fileStart).getName())) {
+				return parseJson(data);
+			}
 			final boolean isClean = buffer.tokenizeDocument(data, dtm);
 			lastParseClean = isClean;
 			//System.out.println("start paint "+activeFileServce.file+" module "+activeFileServce.module.toString());
@@ -216,6 +223,48 @@ public final class ReconcilerScanner implements ITokenScanner {
 		 * The old tokens move by the change in document size. Only tokens that
 		 * start after the last new token and end inside the document are added.
 		 */
+		// r[impl editor.json]
+		private TokenCollector parseJson(byte[] data) {
+			final TokenCollector tc = new TokenCollector();
+			final int[] lastStop = new int[] { 0 };
+			final boolean isClean = JsonConfigReader.read(data, new JsonConfigSink() {
+				private void emit(int colorOrdinal, int start, int stop, int lineNumber) {
+					if (stop <= start || start < 0 || stop > data.length) {
+						return;
+					}
+					int s = Math.max(start, lastStop[0]);
+					if (stop <= s) {
+						return;
+					}
+					tc.tokenBlocks().add(new TokenSelector(Math.max(0, lineNumber - 1), s, stop, colorOrdinal));
+					lastStop[0] = stop;
+				}
+				@Override
+				public void onToken(int kind, int start, int stop, int lineNumber) {
+					int color;
+					switch (kind) {
+					case TOKEN_BLOCK: color = TypeColors.BLOCK.ordinal(); break;
+					case TOKEN_LABEL: color = TypeColors.BLOCK_LABEL.ordinal(); break;
+					case TOKEN_KEY: color = TypeColors.IDENT_ASSIGN.ordinal(); break;
+					case TOKEN_STRING: color = TypeColors.TEXT.ordinal(); break;
+					case TOKEN_NUMBER:
+					case TOKEN_LITERAL: color = TypeColors.NUMBER_OR_LITERAL.ordinal(); break;
+					case TOKEN_COMMENT: color = TypeColors.COMMENT.ordinal(); break;
+					case TOKEN_REF: color = TypeColors.IDENT_USAGE.ordinal(); break;
+					default: return;
+					}
+					emit(color, start, stop, lineNumber);
+				}
+				@Override
+				public void onError(String message, int start, int stop, int lineNumber) {
+					int endPos = Math.max(stop, Math.min(start + 1, data.length));
+					emit(TypeColors.UNDEFINED.ordinal(), start, endPos, lineNumber);
+				}
+			});
+			lastParseClean = isClean;
+			return tc;
+		}
+
 		private List<TokenSelector> withLastGoodTail(List<TokenSelector> blocks, int dataSize, boolean addTail) {
 			final int delta = dataSize - lastGoodSize;
 			// After an early stop, closing tokens can be added out of order (for example a

@@ -111,4 +111,19 @@ public class MarkerSpecsTest {
 		assertEquals(1, specs.size());
 		assertSpec(specs.get(0), "Missing closing brace", 21, 22, 3);
 	}
+
+	// r[verify editor.json]
+	@Test
+	public void jsonCleanFileHasNoMarkers() {
+		List<MarkerSpec> specs = MarkerSpecs.specsForJson("{\"variable\":{\"x\":{\"default\":1}}}".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+		assertTrue(specs.isEmpty());
+	}
+
+	// r[verify editor.json]
+	@Test
+	public void jsonMalformedFileProducesMarker() {
+		List<MarkerSpec> specs = MarkerSpecs.specsForJson("{\"variable\":{\"x\":}}".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+		assertTrue(!specs.isEmpty());
+		assertTrue(specs.get(0).lineNumber >= 1);
+	}
 }

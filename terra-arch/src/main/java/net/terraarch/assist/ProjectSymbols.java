@@ -57,7 +57,13 @@ public final class ProjectSymbols {
 	}
 
 	public static boolean isTerraformFile(String name) {
-		return name.endsWith(".tf") || name.endsWith(".tofu");
+		if (name.equals("override.tf") || name.endsWith("_override.tf")
+				|| name.equals("override.tofu") || name.endsWith("_override.tofu")
+				|| name.equals("override.tf.json") || name.endsWith("_override.tf.json")
+				|| name.equals("override.tofu.json") || name.endsWith("_override.tofu.json")) {
+			return false;
+		}
+		return name.endsWith(".tf") || name.endsWith(".tofu") || name.endsWith(".tf.json") || name.endsWith(".tofu.json");
 	}
 
 	/**
@@ -73,12 +79,12 @@ public final class ProjectSymbols {
 		if (list != null) {
 			Arrays.sort(list);
 			for (File f : list) {
-				if (!f.isFile() || !isTerraformFile(f.getName())) {
+				if (!f.isFile() || !isTerraformFile(f.getName()) || isHiddenByTofuTwin(f)) {
 					continue;
 				}
 				if (currentText != null && f.getAbsolutePath().equals(currentPath)) {
 					currentSeen = true;
-					ps.add(FileSymbols.scan(currentText));
+					ps.add(scanFile(f.getName(), currentText));
 				} else {
 					FileSymbols fs = cached(f);
 					if (fs != null) {
@@ -88,9 +94,33 @@ public final class ProjectSymbols {
 			}
 		}
 		if (currentText != null && !currentSeen) {
-			ps.add(FileSymbols.scan(currentText)); // a new file that is not saved yet
+			ps.add(scanFile(currentFile == null ? "" : currentFile.getName(), currentText)); // a new file that is not saved yet
 		}
 		return ps;
+	}
+
+	private static boolean isJsonFile(String name) {
+		return name != null && (name.endsWith(".tf.json") || name.endsWith(".tofu.json"));
+	}
+
+	private static boolean isHiddenByTofuTwin(File f) {
+		String name = f.getName();
+		File parent = f.getParentFile();
+		if (parent == null) {
+			return false;
+		}
+		if (name.endsWith(".tf")) {
+			return new File(parent, name.substring(0, name.length() - 3) + ".tofu").isFile();
+		}
+		if (name.endsWith(".tf.json")) {
+			return new File(parent, name.substring(0, name.length() - 8) + ".tofu.json").isFile();
+		}
+		return false;
+	}
+
+	// r[impl editor.json]
+	private static FileSymbols scanFile(String name, String text) {
+		return isJsonFile(name) ? JsonFileSymbols.scan(text) : FileSymbols.scan(text);
 	}
 
 	private static FileSymbols cached(File f) {
@@ -102,7 +132,7 @@ public final class ProjectSymbols {
 			return c.symbols;
 		}
 		try {
-			FileSymbols fs = FileSymbols.scan(new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8));
+			FileSymbols fs = scanFile(f.getName(), new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8));
 			CACHE.put(key, new Cached(m, l, fs));
 			return fs;
 		} catch (IOException | RuntimeException e) {

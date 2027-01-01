@@ -182,4 +182,23 @@ public class JumpToDefLookupTest {
 		assertEquals('m', bBytes[name]);
 		assertNull(JumpToDefLookup.lookup(module, bBytes, name));
 	}
+
+	// r[verify editor.json]
+	@Test
+	public void jumpFromTfToJsonVariableDefinition() throws Exception {
+		java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("ta-jump-json-");
+		java.io.File jsonFile = dir.resolve("vars.tf.json").toFile();
+		java.io.File tfFile = dir.resolve("main.tf").toFile();
+		byte[] jsonBytes = "{\"variable\":{\"jvar\":{\"default\":\"ok\"}}}".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+		byte[] tfBytes = "locals { a = var.jvar }\n".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+		java.nio.file.Files.write(jsonFile.toPath(), jsonBytes);
+		java.nio.file.Files.write(tfFile.toPath(), tfBytes);
+		com.javanut.terraform.structure.StructureDataModule m = new com.javanut.terraform.structure.StructureDataModule(0, dir.toFile());
+		m.indexInMemoryData(jsonBytes, jsonFile, null);
+		m.indexInMemoryData(tfBytes, tfFile, null);
+		int nameAt = new String(tfBytes, java.nio.charset.StandardCharsets.UTF_8).indexOf("var.jvar") + 4;
+		JumpToDefLookup.Hit hit = JumpToDefLookup.lookup(m, tfBytes, nameAt);
+		org.junit.Assert.assertNotNull(hit);
+		assertEquals("vars.tf.json", hit.filePath);
+	}
 }

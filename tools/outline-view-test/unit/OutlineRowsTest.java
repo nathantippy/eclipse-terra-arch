@@ -221,4 +221,18 @@ public class OutlineRowsTest {
 		assertEquals(-2, span.start);
 		assertFalse(span.enabled);
 	}
+
+	// r[verify editor.json]
+	@Test
+	public void jsonFileDefinitionsAppearInOutlineRows() throws Exception {
+		java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("ta-outline-json-");
+		java.io.File jsonFile = dir.resolve("main.tf.json").toFile();
+		byte[] jsonBytes = "{\"variable\":{\"ov\":{}},\"locals\":{\"ol\":1}}".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+		java.nio.file.Files.write(jsonFile.toPath(), jsonBytes);
+		com.javanut.terraform.structure.StructureDataModule m = new com.javanut.terraform.structure.StructureDataModule(0, dir.toFile());
+		m.indexInMemoryData(jsonBytes, jsonFile, null);
+		List<Row> roots = OutlineRows.topLevel(m);
+		assertTrue(roots.stream().anyMatch(r -> r.type == BlockType.VARIABLE && "ov".equals(new String(r.name, StandardCharsets.UTF_8))));
+		assertTrue(roots.stream().anyMatch(r -> r.type == BlockType.LOCALS && "ol".equals(new String(r.name, StandardCharsets.UTF_8))));
+	}
 }
