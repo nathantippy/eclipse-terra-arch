@@ -7,12 +7,13 @@ Tags: `r[impl <id>]` marks the owner code. `r[verify <id>]` marks a behavior tes
 Changes: 2026-12-30. Version 1.3.0 adds r[module.git-source] for issue 15.
 Changes: 2026-12-30. Version 1.3.0 adds r[registry.long-key] for issue 16.
 Changes: 2027-01-01. Version 1.3.0 adds *.tfquery.hcl to r[editor.file-types], and adds r[parse.language-syntax] and r[assist.top-keywords] for issues 5 and 6.
+Changes: 2027-01-01. Version 1.3.0 adds *.policy.hcl to r[editor.file-types], adds r[parse.policy-files], and adds the policy blocks to r[assist.top-keywords] for issue 6.
 Status command: `tools/spec-status.sh` (see the end of this file).
 
 ## Editor and file types
 
 r[editor.file-types]
-The plugin opens files with the extensions .tf, .tofu, .tpl, .tfvars, and the names *.tftest.hcl, *.tofutest.hcl and *.tfquery.hcl, in the Terra Architect editor.
+The plugin opens files with the extensions .tf, .tofu, .tpl, .tfvars, and the names *.tftest.hcl, *.tofutest.hcl, *.tfquery.hcl and *.policy.hcl, in the Terra Architect editor.
 
 r[editor.markers]
 The plugin shows each parse error of a file as a problem marker on the line of the error.
@@ -43,6 +44,9 @@ The parser does not paint a valid name red. This includes provider names from re
 r[parse.language-syntax]
 The parser accepts the language additions of OpenTofu 1.11 to 1.13 and Terraform 1.12 to 1.17 with no marker. An output block accepts deprecated and type. A lifecycle block accepts the action_trigger block. The top-level blocks language, action and list are block keywords, and action and list take two labels. A *.tfquery.hcl file is a configuration file and is indexed.
 
+r[parse.policy-files]
+The parser reads Terraform policy files named *.policy.hcl. Such a file is a configuration file and is indexed. The top-level block keywords are policy with no label, input with one label, and resource_policy, provider_policy and module_policy with two labels. The parser marks a block with a different number of labels. policy accepts required_providers, terraform_config and plugins. input accepts type, description, default, sensitive and nullable. resource_policy, provider_policy and module_policy accept enforce, enforcement_level, filter and locals. resource_policy also accepts operations. The parser marks any other attribute directly inside these blocks. The parser accepts the core:: function names listed in the HashiCorp policy functions reference. A nested block inside another block can have the same name as a policy block, such as input. The parser does not apply the policy label counts to that nested block.
+
 r[module.git-source]
 StructureDataModuleProposals resolves a git module source to the checked out module. A git source starts with git::, github.com/, https://github.com/, or git@. This includes the SCP ssh form git@host:org/repo.git, git::ssh:// URLs, and git::https:// URLs on a custom host. The lookup removes a ?ref= query and checks out that ref. The lookup removes a //subdir path from the clone URL and indexes that subdir inside the checkout. The // of the scheme and the third slash of file:/// are not a subdir. When the subdir is not a folder, the module is not indexed. A registry source such as hashicorp/consul/aws is not a git source.
 
@@ -69,7 +73,7 @@ The plugin runs tofu with the arguments providers, schema, and -json. When tofu 
 ## Outline, rename and quick fix
 
 r[assist.top-keywords]
-When a block is left open while typing, HclLexer closes it at a new top-level block that starts in column 0. The top-level block keywords for this recovery are resource, data, variable, output, module, locals, provider, terraform, moved, import, removed, check, ephemeral, action, list and language.
+When a block is left open while typing, HclLexer closes it at a new top-level block that starts in column 0. The top-level block keywords for this recovery are resource, data, variable, output, module, locals, provider, terraform, moved, import, removed, check, ephemeral, action, list, language, policy, resource_policy, provider_policy, module_policy and input.
 
 r[outline.path-marks]
 The outline marks each container on the path from the file to the active item. A loop in the data does not stop the search. The search stops after 150 ms and keeps the marks found so far.
