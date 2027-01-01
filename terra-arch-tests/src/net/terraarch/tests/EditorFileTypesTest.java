@@ -28,7 +28,8 @@ public class EditorFileTypesTest {
 			"main.tpl",
 			"main.tfvars",
 			"module.tftest.hcl",
-			"module.tofutest.hcl"
+			"module.tofutest.hcl",
+			"main.tfquery.hcl"
 	};
 
 	// r[verify editor.file-types]
@@ -37,7 +38,7 @@ public class EditorFileTypesTest {
 		IContentType type = terraArchType();
 		assertEquals(CONTENT_TYPE_ID, type.getId());
 		assertEquals(fileSet("tf", "tofu", "tpl", "tfvars"), specs(type, IContentType.FILE_EXTENSION_SPEC));
-		assertEquals(fileSet("*.tftest.hcl", "*.tofutest.hcl"), specs(type, IContentType.FILE_PATTERN_SPEC));
+		assertEquals(fileSet("*.tftest.hcl", "*.tofutest.hcl", "*.tfquery.hcl"), specs(type, IContentType.FILE_PATTERN_SPEC));
 	}
 
 	// r[verify editor.file-types]

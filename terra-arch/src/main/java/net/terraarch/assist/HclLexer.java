@@ -475,8 +475,10 @@ public final class HclLexer {
 		return true;
 	}
 
+	// r[impl assist.top-keywords]
 	private static final java.util.Set<String> TOP_KEYWORDS = new java.util.HashSet<>(java.util.Arrays.asList(
-			"resource", "data", "variable", "output", "module", "locals", "provider", "terraform", "moved", "import", "removed", "check"));
+			"resource", "data", "variable", "output", "module", "locals", "provider", "terraform", "moved", "import", "removed", "check",
+			"ephemeral", "action", "list", "language"));
 
 	/** True when a top-level block header (resource "x", locals {, ...) starts at text position i. */
 	private boolean topLevelKeywordAt(int i, int limit) {
