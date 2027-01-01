@@ -17,9 +17,12 @@ timeout 120 javac -d "$OUT" -cp "$CP" \
   "$HERE/terra-arch/src/main/java/net/terraarch/refactor/rename/RenameRequests.java" \
   "$HERE/terra-arch/src/main/java/net/terraarch/refactor/rename/RenameFieldGatherParse.java" \
   "$HERE/terra-arch/src/main/java/net/terraarch/refactor/rename/RenameFieldGatherJson.java" \
+  "$HERE/terra-arch/src/main/java/net/terraarch/refactor/rename/JsonRenameSelection.java" \
   "$HERE"/tools/rename-test/unit/*.java
 timeout 60 java -Dorg.slf4j.simpleLogger.defaultLogLevel=error -cp "$OUT:$CP" org.junit.runner.JUnitCore \
   net.terraarch.refactor.rename.RenameReferencesTest \
   net.terraarch.refactor.rename.RenameBatchTest \
   net.terraarch.refactor.rename.RenameModuleTest \
-  net.terraarch.refactor.rename.JsonRenameTest
+  net.terraarch.refactor.rename.JsonRenameTest \
+  net.terraarch.refactor.rename.JsonRenameSelectionTest \
+  net.terraarch.refactor.rename.JsonRenameMutationTest

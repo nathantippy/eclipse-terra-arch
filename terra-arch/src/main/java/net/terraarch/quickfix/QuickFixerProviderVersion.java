@@ -89,7 +89,11 @@ public class QuickFixerProviderVersion implements IMarkerResolutionGenerator {
 					   String body = doc.get();
 					   //   module. isValidTerraformVersion
 					   //TODO: B REFACTOR THIS INTO THE COMMON LIB
-					   VersionQuickFixEdit.Edit edit = VersionQuickFixEdit.editFor(body, provider, version, useNew);
+					   JsonVersionQuickFixEdit.Edit jsonEdit = com.javanut.terraform.structure.ConfigFiles.isJsonConfigName(iFile.getName())
+						   ? JsonVersionQuickFixEdit.editFor(body, provider, version, useNew) : null;
+					   VersionQuickFixEdit.Edit edit = jsonEdit != null
+						   ? new VersionQuickFixEdit.Edit(jsonEdit.offset, jsonEdit.length, jsonEdit.newText)
+						   : VersionQuickFixEdit.editFor(body, provider, version, useNew);
 
 					   try {
 						   doc.replace(edit.offset, edit.length, edit.newText);

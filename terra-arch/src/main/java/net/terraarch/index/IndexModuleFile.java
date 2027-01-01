@@ -234,6 +234,8 @@ public class IndexModuleFile implements IDocumentListener {
 						
 							sdr.setTerraformConstraints(resultsMap.terraformVersionConstraints());
 							sdr.setDefinedProviders(resultsMap.definedProviders());	
+							// r[impl editor.json]
+							net.terraarch.quickfix.JsonVersionQuickFixEdit.applyJsonVersionFacts(sdr, iFile.getName(), document.get().getBytes(java.nio.charset.StandardCharsets.UTF_8));
 						}
 					} catch (Throwable t) {
 						logger.error("open editor: "+iTextEditor.getTitle(),t);

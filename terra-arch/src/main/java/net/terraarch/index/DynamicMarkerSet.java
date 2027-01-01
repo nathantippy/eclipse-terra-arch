@@ -218,6 +218,8 @@ public class DynamicMarkerSet {
 					
 					sdr.setTerraformConstraints(results.terraformVersionConstraints());
 					sdr.setDefinedProviders(results.definedProviders());
+					// r[impl editor.json]
+					net.terraarch.quickfix.JsonVersionQuickFixEdit.applyJsonVersionFacts(sdr, ifile.getName(), builder.toBytes());
 					
 				} catch (Throwable e) {
 					logger.error("unable to read IFile "+ifile+" "+e.getMessage());

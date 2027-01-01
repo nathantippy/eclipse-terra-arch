@@ -19,7 +19,7 @@ r[editor.markers]
 The plugin shows each parse error of a file as a problem marker on the line of the error.
 
 r[editor.json]
-The editor opens *.tf.json and *.tofu.json files with syntax colors from JsonConfigReader, problem markers from MarkerSpecs.specsForJson, outline rows from the shared module index, completion from .tf and .tofu files to JSON names, completion inside JSON files (root block keys, ${...} and %{...} template expressions, and direct-reference strings, with no proposals in plain strings or "//" comments), Jump To Definition from .tf and from inside JSON files, and Rename Field across HCL and JSON files using exact byte-to-char edits with JSON string escaping and zero edits on malformed JSON.
+The editor opens *.tf.json and *.tofu.json files with syntax colors from JsonConfigReader, problem markers from MarkerSpecs.specsForJson, outline rows from the shared module index, completion from .tf and .tofu files to JSON names, completion inside JSON files (root block keys, ${...} and %{...} template expressions, and direct-reference strings, with no proposals in plain strings or "//" comments), Jump To Definition from .tf and from inside JSON files, Rename Field across HCL and JSON files, including when the caret is inside a JSON file, and the required_version and required_providers version quick fixes inside JSON files. Rename and the version quick fixes use exact byte-to-char edits with JSON string escaping and make zero edits on malformed JSON.
 
 ## Parser (terraform-accumulator)
 

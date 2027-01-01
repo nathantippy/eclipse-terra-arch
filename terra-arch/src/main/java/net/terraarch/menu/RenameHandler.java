@@ -59,6 +59,23 @@ public class RenameHandler extends AbstractHandler {
 					final StructureDataModule module = extractModuleFileService.module;
 			    		
 			    		GatherSelection visitor = new GatherSelection();
+					// r[impl editor.json]
+					if (com.javanut.terraform.structure.ConfigFiles.isJsonConfigName(extractModuleFileService.rawAbsoluteFile.getName())) {
+						String jsonText = document.get();
+						if (net.terraarch.refactor.rename.JsonRenameSelection.select(jsonText.getBytes(java.nio.charset.StandardCharsets.UTF_8), jsonText, tsel.getOffset(), visitor)) {
+							GatheredFieldType jsonType = visitor.getType();
+							if (null != jsonType && jsonType.supportsRename) {
+								try {
+									RefactoringWizard jsonWizard = new RenameWizard(new RenameRefactor(tsel, visitor, module), visitor);
+									RefactoringWizardOpenOperation jsonOp = new RefactoringWizardOpenOperation(jsonWizard);
+									jsonOp.run(HandlerUtil.getActiveShell(event), "Rename " + jsonType);
+								} catch (InterruptedException e) {
+									// refactoring got cancelled
+								}
+							}
+						}
+						return null;
+					}
 						GatherInBoundProposals<GatherSelection> gp = new GatherInBoundProposals<GatherSelection>(
 								                        module, tsel.getOffset(), visitor, true, 
 								                        TerraArchActivator.getDefault().sdmm);
